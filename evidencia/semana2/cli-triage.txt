@@ -1,0 +1,1 @@
+﻿{"incident_id": "INC-1001", "severity": "P0", "component": "payments-gateway", "rationale": "Se�ales de impacto y s�ntoma: gateway_502; revisar si el texto es ambiguo.", "consistency_ratio": 1.0, "recommended_team": "Backend-Core", "duplicate_group_key": "payments-gateway:gateway_502"}

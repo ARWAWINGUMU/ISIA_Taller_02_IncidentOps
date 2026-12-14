@@ -1,0 +1,10 @@
+﻿INC-1001 | P0 | payments-gateway | Backend-Core | payments-gateway:gateway_502
+INC-1002 | P2 | auth-identity | Security-IAM | auth-identity:account_access
+INC-1003 | P2 | reporting-api | Backend-Core | reporting-api:large_dataset_latency
+INC-1004 | P3 | frontend-ui | Backend-Core | frontend-ui:visual_change
+INC-1005 | P1 | database-cluster | Data-DBA | database-cluster:connection_saturation
+INC-1006 | P0 | payments-gateway | Backend-Core | payments-gateway:gateway_502
+INC-1007 | P0 | auth-identity | Security-IAM | auth-identity:cross_tenant_exposure
+INC-1008 | P2 | reporting-api | Backend-Core | reporting-api:large_dataset_latency
+INC-1009 | P2 | reporting-api | Backend-Core | reporting-api:export_latency
+INC-1010 | P3 | infra-certificates | Platform-SRE | infra-certificates:certificate_expiry

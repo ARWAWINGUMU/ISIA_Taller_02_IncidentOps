@@ -1,0 +1,8 @@
+﻿extend = "../../pyproject.toml"
+
+[lint.flake8-tidy-imports.banned-api]
+"fastapi" = { msg = "Aplicación no depende de HTTP." }
+"typer" = { msg = "Aplicación no depende de CLI." }
+"sqlite3" = { msg = "Aplicación depende de puertos." }
+"psycopg" = { msg = "Aplicación depende de puertos." }
+"src.adapters" = { msg = "Aplicación no depende de adaptadores." }

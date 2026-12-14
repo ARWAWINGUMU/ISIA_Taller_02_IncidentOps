@@ -1,0 +1,109 @@
+﻿====================================================================================
+ AUDITORÍA DE CONTEXT ENGINEERING: Símbolo objetivo `classify_incident_report`
+ Tokenizador activo: tiktoken (o200k_base)
+====================================================================================
+Estrategia                             | Alcance            | Caracteres | Tokens
+------------------------------------------------------------------------------------
+1. Fuerza Bruta (glob + read todo)     | 9 archivos         | 33509      | 8505 tokens
+2. Búsqueda Textual (grep + read .py)  | 2 archivos .py     | 4565       | 1181 tokens
+3. Semántica vía LSP (AST/Symbols)     | Definición+Refs    | 4618       | 1277 tokens
+------------------------------------------------------------------------------------
+-> Reducción LSP vs. Fuerza Bruta (`glob` + `read`): 85.0% menos tokens
+-> Reducción LSP vs. Búsqueda (`grep` + `read` .py): -8.1% menos tokens
+
+=== Payload Semántico Extraído estilo LSP (Listo para inyectar al LLM) ===
+<lsp_context symbol="classify_incident_report">
+  <!-- 1. Definiciones de Tipos y Políticas (LSP Hover / Type Definition) -->
+# [LSP textDocument/hover type] src\models.py:12
+class SLARule:
+    """Define el acuerdo de nivel de servicio (SLA) para un nivel de severidad."""
+
+    severity: SeverityLevel
+    max_resolution_minutes: int
+    operates_24x7: bool
+    escalation_threshold_ratio: float = 0.75
+
+# [LSP textDocument/hover type] src\models.py:22
+class Incident:
+    """Representa un incidente registrado en la plataforma IncidentOps."""
+
+    incident_id: str
+    title: str
+    component: str
+    severity: SeverityLevel
+    status: IncidentStatus
+    created_at: datetime
+    resolved_at: Optional[datetime] = None
+
+# [LSP textDocument/hover type] src\models.py:35
+class SLAEvaluation:
+    """Resultado determinista de la evaluación de SLA de un incidente."""
+
+    incident_id: str
+    severity: SeverityLevel
+    elapsed_minutes: int
+    allowed_minutes: int
+    remaining_minutes: int
+    is_breached: bool
+    requires_escalation: bool
+
+# [LSP textDocument/hover type] src\models.py:48
+class TriageResult:
+    """Resultado estructurado producido por el clasificador de triaje con IA."""
+
+    incident_id: str
+    severity: SeverityLevel
+    component: str
+    rationale: str
+    consistency_ratio: float = 1.0
+    recommended_team: str = "Backend-Core"
+    duplicate_group_key: str = ""
+
+# [LSP textDocument/hover symbol] src\sla_calculator.py:6
+SLA_POLICY_TABLE: Dict[SeverityLevel, SLARule] = {
+    'P0': SLARule('P0', 60, True), 'P1': SLARule('P1', 240, True),
+    'P2': SLARule('P2', 480, False), 'P3': SLARule('P3', 1440, False),
+}
+
+  <!-- 2. Definición Exacta del Símbolo (LSP GoToDefinition) -->
+# [LSP textDocument/definition] src\triage_rules.py:10
+def classify_incident_report(incident_id: str, raw_text: str) -> TriageResult:
+    """Clasifica por indicios explícitos; desconocidos requieren revisión humana."""
+    text = ''.join(c for c in unicodedata.normalize('NFKD', raw_text.lower()) if not unicodedata.combining(c))
+    has = lambda *words: any(w in text for w in words)
+    security = has('company_id', 'otra organizacion', 'otra empresa', 'otros clientes', 'cross-tenant') and has('factura', 'visualiz', 'datos', 'acceso', 'reporte')
+    if security:
+        component, team, symptom, severity = 'auth-identity', 'Security-IAM', 'cross_tenant_exposure', 'P0'
+    elif has('pago', 'cobro', 'tarjeta', 'pasarela'):
+        component, team = 'payments-gateway', 'Backend-Core'
+        symptom = 'gateway_502' if '502' in text else 'payment_failure'
+        severity = 'P0' if has('502', 'ningun comercio', 'todas las transacciones', 'caida global') else 'P2'
+    elif has('postgresql', 'postgres', 'pool de conexiones', 'base de datos'):
+        component, team, symptom = 'database-cluster', 'Data-DBA', 'connection_saturation'
+        severity = 'P1' if has('timeout', 'satur', '94%', 'agotad') else 'P2'
+    elif has('certificado', 'tls'):
+        component, team, symptom = 'infra-certificates', 'Platform-SRE', 'certificate_expiry'
+        severity = 'P3' if has('staging', 'programad', 'vencera') else 'P1'
+    elif has('cuenta', 'ingresar', 'autenticacion', 'inicio de sesion'):
+        component, team, symptom = 'auth-identity', 'Security-IAM', 'account_access'
+        severity = 'P0' if has('todos los usuarios', 'nadie puede', 'caida global') else 'P2'
+    elif has('boton', 'color', 'estilo'):
+        component, team, symptom, severity = 'frontend-ui', 'Backend-Core', 'visual_change', 'P3'
+    else:
+        component, team = 'reporting-api', 'Backend-Core'
+        if has('excel', 'exportacion', 'exportar'):
+            symptom, severity = 'export_latency', 'P2'
+        elif has('lenta', 'lento', 'tarda', 'segundos', 'latencia'):
+            symptom, severity = 'large_dataset_latency', 'P2'
+        else:
+            symptom, severity = 'unclassified', 'P3'
+    return TriageResult(incident_id=incident_id, severity=severity, component=component,
+        rationale=f'Señales de impacto y síntoma: {symptom}; revisar si el texto es ambiguo.',
+        recommended_team=team, duplicate_group_key=f'{component}:{symptom}')
+
+  <!-- 3. Referencias de Invocación en el Proyecto (LSP FindReferences) -->
+# [LSP textDocument/references] src\triage_rules.py:46
+  L45:     for item in json.loads(SAMPLE_DATA_PATH.read_text(encoding='utf-8')):
+  L46:         result = classify_incident_report(item['id'], item['raw_text'])
+  L47:         print(f'{result.incident_id} | {result.severity} | {result.component} | {result.recommended_team} | {result.duplicate_group_key}')
+</lsp_context>

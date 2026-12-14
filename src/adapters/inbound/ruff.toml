@@ -1,0 +1,7 @@
+﻿extend = "../../../pyproject.toml"
+
+[lint.flake8-tidy-imports.banned-api]
+"sqlite3" = { msg = "Entrada no accede a drivers." }
+"psycopg" = { msg = "Entrada no accede a drivers." }
+"src.adapters.outbound.sqlite_repository" = { msg = "Usar la factoría." }
+"src.adapters.outbound.postgres_repository" = { msg = "Usar la factoría." }

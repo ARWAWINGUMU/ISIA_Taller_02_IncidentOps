@@ -1,0 +1,9 @@
+﻿extend = "../../pyproject.toml"
+
+[lint.flake8-tidy-imports.banned-api]
+"fastapi" = { msg = "El dominio no depende de FastAPI." }
+"typer" = { msg = "El dominio no depende de Typer." }
+"sqlite3" = { msg = "El dominio no depende de persistencia." }
+"psycopg" = { msg = "El dominio no depende de persistencia." }
+"src.application" = { msg = "El dominio no depende de aplicación." }
+"src.adapters" = { msg = "El dominio no depende de adaptadores." }

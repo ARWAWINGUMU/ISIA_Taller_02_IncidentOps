@@ -1,0 +1,8 @@
+﻿P0/P1 cuentan tiempo continuo; P2/P3 solo lunes a viernes 08:00–18:00.
+Calcular la intersección del intervalo con cada jornada hábil, en O(D).
+Viernes 18:30 a lunes 08:30 suma 30 minutos hábiles.
+Sábado 12:00 a lunes 08:30 suma 30 minutos hábiles.
+Acumular segundos y truncar una sola vez a minutos completos.
+El límite exacto no implica incumplimiento; superarlo sí.
+Escalar desde el 75 % inclusive y después del incumplimiento si sigue abierto.
+Sin festivos ni DST; documentar los supuestos horarios y validar fechas.

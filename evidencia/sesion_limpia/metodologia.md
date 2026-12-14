@@ -1,0 +1,5 @@
+﻿# Nota metodológica
+
+Revisión posterior en contexto limpio solicitada por el estudiante y realizada en esta sesión de Codex. El usuario indicó que inició una conversación nueva; no se verificó independencia técnica adicional. Codex recuperó exclusivamente el bloque LSP y la plantilla mediante acceso limitado a los dos archivos autorizados, en lugar de recibirlos pegados manualmente. Se usó además el resumen incluido en la solicitud. Esta revisión no antecede a la implementación existente ni reproduce exactamente el flujo manual de la guía.
+
+La solicitud completa está disponible en la interfaz de esta conversación, pero no se dispone aquí de una exportación literal verificable de todos sus mensajes; no se reconstruye una transcripción. Se conservan los contenidos de contexto utilizados y la respuesta generada. La interpretación propuesta compara el incumplimiento con minutos completos, como hace la firma contextualizada; el comportamiento ante segundos adicionales requiere contrastarse explícitamente.
