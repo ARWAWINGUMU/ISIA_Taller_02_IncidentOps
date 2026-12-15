@@ -7,3 +7,4 @@
 | 003 | Registrar incidentes, alertar duplicados y auditar SLA. |
 | 004 | Operar con persistencia relacional dedicada y comprobar conectividad. |
 | 005 | Clasificar con apoyo de incidentes similares y respaldo determinista en todos los canales. |
+| 006 | Comparar reglas y agentes con evaluaciones reproducibles, métricas exactas y juez LLM en una plataforma local aislada, calibrada contra juicio humano. |
