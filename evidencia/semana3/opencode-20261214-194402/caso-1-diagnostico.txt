@@ -1,0 +1,18 @@
+timestamp=2026-12-15T00:44:05.049Z level=INFO run=62bcfffe message="creating instance" directory="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3"
+timestamp=2026-12-15T00:44:05.054Z level=INFO run=62bcfffe message=fromDirectory directory="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3"
+timestamp=2026-12-15T00:44:05.651Z level=INFO run=62bcfffe message=bootstrapping directory="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3"
+timestamp=2026-12-15T00:44:05.675Z level=INFO run=62bcfffe message=loading path="C:\\Users\\USER\\.config\\opencode\\config.json"
+timestamp=2026-12-15T00:44:05.680Z level=INFO run=62bcfffe message=loading path="C:\\Users\\USER\\.config\\opencode\\opencode.json"
+timestamp=2026-12-15T00:44:05.713Z level=INFO run=62bcfffe message=loading path="C:\\Users\\USER\\.config\\opencode\\opencode.jsonc"
+timestamp=2026-12-15T00:44:05.733Z level=INFO run=62bcfffe message=loading path="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-validation.json"
+timestamp=2026-12-15T00:44:05.749Z level=INFO run=62bcfffe message=loading path="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\opencode.json"
+timestamp=2026-12-15T00:44:05.801Z level=INFO run=62bcfffe message=loading path="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\opencode.json"
+timestamp=2026-12-15T00:44:05.803Z level=INFO run=62bcfffe message=loading path="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\opencode.jsonc"
+timestamp=2026-12-15T00:44:06.585Z level=INFO run=62bcfffe message="all LSPs are disabled"
+timestamp=2026-12-15T00:44:06.588Z level=INFO run=62bcfffe message="all formatters are disabled"
+timestamp=2026-12-15T00:44:06.588Z level=INFO run=62bcfffe message=init
+timestamp=2026-12-15T00:44:07.602Z level=INFO run=62bcfffe message=created id=ses_d88d7e1cfffeTcR3CCuQd2TEmt slug=gentle-forest version=1.19.6 projectID=1fab5136361343e044ea1501dc8c28a15346a9da directory="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3" path="" workspaceID=undefined parentID=undefined title="Semana 3: validación MCP 20261214-194402" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1797295447602 time.updated=1797295447602
+timestamp=2026-12-15T00:44:08.298Z level=INFO run=62bcfffe message="event connected"
+timestamp=2026-12-15T00:44:08.561Z level=INFO run=62bcfffe message=loop session.id=ses_d88d7e1cfffeTcR3CCuQd2TEmt step=0
+timestamp=2026-12-15T00:44:15.478Z level=INFO run=62bcfffe message=tracking hash=c29a514a9b75c4af6b88949548526255e5db1b68 cwd="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3" git="C:\\Users\\USER\\.local\\share\\opencode\\snapshot\\1fab5136361343e044ea1501dc8c28a15346a9da\\50e47bfa9e7aa043799ceecce8dc4cbc23944184"
+timestamp=2026-12-15T00:44:15.557Z level=INFO run=62bcfffe message="shell tool using shell" shell="C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE"

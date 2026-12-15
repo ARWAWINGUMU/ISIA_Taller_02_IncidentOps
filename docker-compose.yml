@@ -1,10 +1,12 @@
 services:
   db:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:pg16
     environment:
       POSTGRES_DB: incidentops
       POSTGRES_USER: incidentops
       POSTGRES_PASSWORD: incidentops
+    ports:
+      - "127.0.0.1:${INCIDENTOPS_DB_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -16,8 +18,11 @@ services:
     build: .
     environment:
       DATABASE_URL: postgresql://incidentops:incidentops@db:5432/incidentops
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
     ports:
-      - "8000:8000"
+      - "${INCIDENTOPS_PORT:-8000}:8000"
     depends_on:
       db:
         condition: service_healthy

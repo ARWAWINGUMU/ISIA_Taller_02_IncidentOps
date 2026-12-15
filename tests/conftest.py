@@ -1,0 +1,10 @@
+"""La suite usa dobles y bases locales, incluso con claves en la terminal."""
+import os
+
+
+def pytest_configure(config):
+    # Se aplica antes de importar los módulos de prueba y crear la API global.
+    # Los scripts de integración en vivo se ejecutan fuera de pytest.
+    os.environ.pop('GEMINI_API_KEY', None)
+    os.environ.pop('GOOGLE_API_KEY', None)
+    os.environ['DATABASE_URL'] = 'sqlite:///:memory:'

@@ -1,0 +1,7 @@
+﻿Herramientas: triage_incident, create_incident
+{"caso": "MCP-W3-01", "herramienta": "create_incident", "error": false, "contenido": null}
+{"caso": "MCP-W3-02", "herramienta": "create_incident", "error": false, "contenido": null}
+{"caso": "MCP-W3-03", "herramienta": "triage_incident", "error": false, "contenido": null}
+{"caso": "MCP-W3-04", "herramienta": "triage_incident", "error": false, "contenido": null}
+{"caso": "MCP-W3-05", "herramienta": "triage_incident", "error": false, "contenido": null}
+{"caso": "MCP-W3-06", "herramienta": "triage_incident", "error": false, "contenido": null}

@@ -1,0 +1,23 @@
+{
+  "sessionID": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+  "exit_code": 0,
+  "events": [
+    {
+      "type": "tool_use",
+      "sessionID": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+      "tool": "incidentops_triage_incident",
+      "status": "completed",
+      "input": {
+        "incident_id": "OC-20261214-202610-3",
+        "raw_text": "Mi usuario personal quedó bloqueado tras 3 intentos fallidos y necesito entrar hoy mismo para descargar mi certificado."
+      },
+      "output": "{\n  \"incident_id\": \"OC-20261214-202610-3\",\n  \"severity\": \"P2\",\n  \"component\": \"auth-identity\",\n  \"rationale\": \"El usuario reporta un bloqueo de cuenta personal tras 3 intentos fallidos, lo cual representa un impacto individual relacionado con autenticación.\",\n  \"consistency_ratio\": 1.0,\n  \"recommended_team\": \"Security-IAM\",\n  \"duplicate_group_key\": \"auth-identity:user-account-locked\",\n  \"strategy\": \"langgraph_agent\",\n  \"similar_incident_ids\": [\n    \"OC-20261214-202610-1\",\n    \"OC-20261214-202610-2\"\n  ]\n}",
+      "error": null
+    },
+    {
+      "type": "text",
+      "sessionID": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+      "text": "{\n  \"incident_id\": \"OC-20261214-202610-3\",\n  \"severity\": \"P2\",\n  \"component\": \"auth-identity\",\n  \"rationale\": \"El usuario reporta un bloqueo de cuenta personal tras 3 intentos fallidos, lo cual representa un impacto individual relacionado con autenticación.\",\n  \"consistency_ratio\": 1.0,\n  \"recommended_team\": \"Security-IAM\",\n  \"duplicate_group_key\": \"auth-identity:user-account-locked\",\n  \"strategy\": \"langgraph_agent\",\n  \"similar_incident_ids\": [\n    \"OC-20261214-202610-1\",\n    \"OC-20261214-202610-2\"\n  ]\n}"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+INFO  2026-12-15T01:06:03 +1732ms service=default version=1.2.27 args=["run","--format","json","--print-logs","--log-level","INFO","--model","google/gemini-3.5-flash-lite","--agent","mcp-validation","--title","Semana 3: validaciÃ³n MCP 20261214-200559","Invoca directamente la herramienta MCP incidentops_create_incident con estos argumentos JSON: {\"incident_id\": \"OC-20261214-200559-1\", \"raw_text\": \"URGENTE: El gateway de pagos devuelve HTTP 502 Bad Gateway en todas las transacciones con tarjeta.\", \"title\": \"Gateway\"}. Usa solo esa herramienta, sin consultar archivos ni ejecutar comandos. Devuelve su resultado completo, sin inventar resultados."] opencode
+INFO  2026-12-15T01:06:03 +189ms service=default directory=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3 creating instance
+INFO  2026-12-15T01:06:03 +2ms service=project directory=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3 fromDirectory
+INFO  2026-12-15T01:06:04 +836ms service=db path=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.tools\opencode-stable-data\opencode\opencode.db opening database
+INFO  2026-12-15T01:06:04 +57ms service=db count=9 mode=bundled applying migrations
+INFO  2026-12-15T01:06:04 +52ms service=default directory=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3 bootstrapping
+INFO  2026-12-15T01:06:04 +153ms service=config path=C:\Users\USER\.config\opencode\config.json loading
+INFO  2026-12-15T01:06:04 +3ms service=config path=C:\Users\USER\.config\opencode\opencode.json loading
+INFO  2026-12-15T01:06:04 +1ms service=config path=C:\Users\USER\.config\opencode\opencode.jsonc loading
+INFO  2026-12-15T01:06:04 +26ms service=config path=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.tools\opencode-validation.json loading
+INFO  2026-12-15T01:06:04 +20ms service=config path=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\opencode.json loading
+INFO  2026-12-15T01:06:04 +33ms service=bun cmd=["C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable\\node_modules\\opencode-windows-x64\\bin\\opencode.exe","install"] cwd=C:\Users\USER\.config\opencode running
+INFO  2026-12-15T01:06:04 +34ms service=config path=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.opencode\opencode.jsonc loading
+INFO  2026-12-15T01:06:04 +2ms service=config path=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.opencode\opencode.json loading
+INFO  2026-12-15T01:06:05 +84ms service=plugin name=CodexAuthPlugin loading internal plugin
+INFO  2026-12-15T01:06:05 +1ms service=plugin name=CopilotAuthPlugin loading internal plugin
+INFO  2026-12-15T01:06:05 +1ms service=plugin name=gitlabAuthPlugin loading internal plugin
+INFO  2026-12-15T01:06:05 +1ms service=plugin path=opencode-anthropic-auth@0.0.13 loading plugin
+INFO  2026-12-15T01:06:10 +4997ms service=bun code=0 stdout=bun install v1.3.10 (30e609e0)
+
++ @opencode-ai/plugin@1.2.27 (v1.19.6 available)
+
+3 packages installed [4.88s]
+ stderr=Resolving dependencies
+Resolved, downloaded and extracted [12]
+Saved lockfile
+ done
+INFO  2026-12-15T01:06:10 +2ms service=bun cmd=["C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable\\node_modules\\opencode-windows-x64\\bin\\opencode.exe","install"] cwd=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.opencode running
+INFO  2026-12-15T01:06:10 +559ms service=bun code=0 stdout=bun install v1.3.10 (30e609e0)
+
++ @opencode-ai/plugin@1.2.27 (v1.19.6 available)
+
+3 packages installed [427.00ms]
+ stderr=Saved lockfile
+ done
+INFO  2026-12-15T01:06:10 +4ms service=bun pkg=opencode-anthropic-auth version=0.0.13 installing package using Bun's default registry resolution
+INFO  2026-12-15T01:06:10 +0ms service=bun cmd=["C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable\\node_modules\\opencode-windows-x64\\bin\\opencode.exe","add","--force","--exact","--cwd","C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-cache\\opencode","opencode-anthropic-auth@0.0.13"] cwd=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.tools\opencode-stable-cache\opencode running
+INFO  2026-12-15T01:06:19 +8739ms service=bun code=0 stdout=bun add v1.3.10 (30e609e0)
+
+installed opencode-anthropic-auth@0.0.13
+
+13 packages installed [8.55s]
+ stderr=Resolving dependencies
+Resolved, downloaded and extracted [50]
+Saved lockfile
+ done
+INFO  2026-12-15T01:06:19 +558ms service=bus type=* subscribing
+INFO  2026-12-15T01:06:19 +1ms service=bus type=session.updated subscribing
+INFO  2026-12-15T01:06:19 +0ms service=bus type=message.updated subscribing
+INFO  2026-12-15T01:06:19 +1ms service=bus type=message.part.updated subscribing
+INFO  2026-12-15T01:06:19 +0ms service=bus type=session.diff subscribing
+INFO  2026-12-15T01:06:19 +0ms service=format init
+INFO  2026-12-15T01:06:19 +1ms service=bus type=file.edited subscribing
+INFO  2026-12-15T01:06:19 +4ms service=lsp serverIds=deno, typescript, vue, eslint, oxlint, biome, gopls, ruby-lsp, pyright, elixir-ls, zls, csharp, fsharp, sourcekit-lsp, rust, clangd, svelte, astro, jdtls, kotlin-ls, yaml-ls, lua-ls, php intelephense, prisma, dart, ocaml-lsp, bash, terraform, texlab, dockerfile, gleam, clojure-lsp, nixd, tinymist, haskell-language-server, julials enabled LSP servers
+INFO  2026-12-15T01:06:19 +3ms service=file.watcher init
+INFO  2026-12-15T01:06:19 +55ms service=scheduler id=snapshot.cleanup run
+INFO  2026-12-15T01:06:19 +5ms service=scheduler id=tool.truncation.cleanup run
+INFO  2026-12-15T01:06:19 +18ms service=bus type=command.executed subscribing
+INFO  2026-12-15T01:06:19 +1ms service=file.watcher platform=win32 backend=windows watcher backend
+INFO  2026-12-15T01:06:20 +427ms service=vcs branch=main initialized
+INFO  2026-12-15T01:06:20 +0ms service=bus type=file.watcher.updated subscribing
+INFO  2026-12-15T01:06:20 +243ms service=server method=POST path=/session request
+INFO  2026-12-15T01:06:20 +0ms service=server status=started method=POST path=/session request
+INFO  2026-12-15T01:06:20 +19ms service=session id=ses_d88c38a77ffej1FTXrPorZMA05 slug=lucky-canyon version=1.2.27 projectID=1fab5136361343e044ea1501dc8c28a15346a9da directory=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3 title=Semana 3: validaciÃ³n MCP 20261214-200559 permission=[{"permission":"question","pattern":"*","action":"deny"},{"permission":"plan_enter","pattern":"*","action":"deny"},{"permission":"plan_exit","pattern":"*","action":"deny"}] time={"created":1797296780681,"updated":1797296780681} created
+INFO  2026-12-15T01:06:20 +9ms service=bus type=session.created publishing
+INFO  2026-12-15T01:06:20 +4ms service=bus type=session.updated publishing
+INFO  2026-12-15T01:06:20 +6ms service=server status=completed duration=38 method=POST path=/session request
+INFO  2026-12-15T01:06:20 +2ms service=server method=GET path=/config request
+INFO  2026-12-15T01:06:20 +0ms service=server status=started method=GET path=/config request
+INFO  2026-12-15T01:06:20 +11ms service=server status=completed duration=10 method=GET path=/config request
+INFO  2026-12-15T01:06:20 +9ms service=server method=GET path=/event request
+INFO  2026-12-15T01:06:20 +1ms service=server status=started method=GET path=/event request
+INFO  2026-12-15T01:06:20 +0ms service=server method=POST path=/session/ses_d88c38a77ffej1FTXrPorZMA05/message request
+INFO  2026-12-15T01:06:20 +1ms service=server status=started method=POST path=/session/ses_d88c38a77ffej1FTXrPorZMA05/message request
+INFO  2026-12-15T01:06:20 +5ms service=server event connected
+INFO  2026-12-15T01:06:20 +19ms service=bus type=* subscribing
+INFO  2026-12-15T01:06:20 +48ms service=bus type=message.updated publishing
+INFO  2026-12-15T01:06:20 +1ms service=server status=completed duration=74 method=GET path=/event request
+INFO  2026-12-15T01:06:20 +10ms service=provider status=started state
+INFO  2026-12-15T01:06:20 +10ms service=bus type=message.part.updated publishing
+INFO  2026-12-15T01:06:20 +9ms service=bus type=session.updated publishing
+INFO  2026-12-15T01:06:20 +13ms service=bus type=session.status publishing
+INFO  2026-12-15T01:06:20 +1ms service=session.prompt step=0 sessionID=ses_d88c38a77ffej1FTXrPorZMA05 loop
+INFO  2026-12-15T01:06:20 +25ms service=server status=completed duration=142 method=POST path=/session/ses_d88c38a77ffej1FTXrPorZMA05/message request
+INFO  2026-12-15T01:06:21 +364ms service=provider init
+INFO  2026-12-15T01:06:21 +29ms service=provider providerID=openai found
+INFO  2026-12-15T01:06:21 +1ms service=provider providerID=google found
+INFO  2026-12-15T01:06:21 +0ms service=provider providerID=opencode found
+INFO  2026-12-15T01:06:21 +1ms service=provider status=completed duration=454 state
+INFO  2026-12-15T01:06:21 +11ms service=bus type=message.updated publishing
+INFO  2026-12-15T01:06:21 +3ms service=session.prompt status=started resolveTools
+INFO  2026-12-15T01:06:21 +10ms service=tool.registry status=started invalid
+INFO  2026-12-15T01:06:21 +1ms service=tool.registry status=started question
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=started bash
+INFO  2026-12-15T01:06:21 +22ms service=bash-tool shell=C:\Program Files\Git\bin\bash.exe bash tool using shell
+INFO  2026-12-15T01:06:21 +1ms service=tool.registry status=started read
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=started glob
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=started grep
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=started edit
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=started write
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=started task
+INFO  2026-12-15T01:06:21 +1ms service=tool.registry status=started webfetch
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=started todowrite
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=started skill
+INFO  2026-12-15T01:06:21 +2ms service=permission permission=skill pattern=bdd-acceptance ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-data\\opencode\\tool-output\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\bdd-acceptance\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\hexagonal-architecture\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\adr-writer\\*","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"plan_enter","action":"deny","pattern":"*"},{"permission":"plan_exit","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"ask"},{"permission":"read","pattern":"*.env.*","action":"ask"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"*","action":"deny","pattern":"*"},{"permission":"incidentops_*","action":"allow","pattern":"*"},{"permission":"*","action":"deny","pattern":"*"},{"permission":"incidentops_*","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-data\\opencode\\tool-output\\*","action":"allow"}] evaluate
+INFO  2026-12-15T01:06:21 +1ms service=permission permission=skill pattern=hexagonal-architecture ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-data\\opencode\\tool-output\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\bdd-acceptance\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\hexagonal-architecture\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\adr-writer\\*","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"plan_enter","action":"deny","pattern":"*"},{"permission":"plan_exit","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"ask"},{"permission":"read","pattern":"*.env.*","action":"ask"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"*","action":"deny","pattern":"*"},{"permission":"incidentops_*","action":"allow","pattern":"*"},{"permission":"*","action":"deny","pattern":"*"},{"permission":"incidentops_*","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-data\\opencode\\tool-output\\*","action":"allow"}] evaluate
+INFO  2026-12-15T01:06:21 +0ms service=permission permission=skill pattern=adr-writer ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-data\\opencode\\tool-output\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\bdd-acceptance\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\hexagonal-architecture\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\adr-writer\\*","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"plan_enter","action":"deny","pattern":"*"},{"permission":"plan_exit","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"ask"},{"permission":"read","pattern":"*.env.*","action":"ask"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"*","action":"deny","pattern":"*"},{"permission":"incidentops_*","action":"allow","pattern":"*"},{"permission":"*","action":"deny","pattern":"*"},{"permission":"incidentops_*","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-data\\opencode\\tool-output\\*","action":"allow"}] evaluate
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=completed duration=28 invalid
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=completed duration=27 question
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=completed duration=4 read
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=completed duration=4 glob
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=completed duration=4 grep
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=completed duration=4 edit
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=completed duration=4 write
+INFO  2026-12-15T01:06:21 +2ms service=tool.registry status=completed duration=5 webfetch
+INFO  2026-12-15T01:06:21 +1ms service=tool.registry status=completed duration=6 todowrite
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=completed duration=30 bash
+INFO  2026-12-15T01:06:21 +0ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-data\\opencode\\tool-output\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\bdd-acceptance\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\hexagonal-architecture\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\adr-writer\\*","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"plan_enter","action":"deny","pattern":"*"},{"permission":"plan_exit","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"ask"},{"permission":"read","pattern":"*.env.*","action":"ask"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"*","action":"deny","pattern":"*"},{"permission":"incidentops_*","action":"allow","pattern":"*"},{"permission":"*","action":"deny","pattern":"*"},{"permission":"incidentops_*","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-data\\opencode\\tool-output\\*","action":"allow"}] evaluate
+INFO  2026-12-15T01:06:21 +0ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-data\\opencode\\tool-output\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\bdd-acceptance\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\hexagonal-architecture\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\adr-writer\\*","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"plan_enter","action":"deny","pattern":"*"},{"permission":"plan_exit","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"ask"},{"permission":"read","pattern":"*.env.*","action":"ask"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"*","action":"deny","pattern":"*"},{"permission":"incidentops_*","action":"allow","pattern":"*"},{"permission":"*","action":"deny","pattern":"*"},{"permission":"incidentops_*","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-data\\opencode\\tool-output\\*","action":"allow"}] evaluate
+INFO  2026-12-15T01:06:21 +0ms service=tool.registry status=completed duration=6 skill
+INFO  2026-12-15T01:06:21 +1ms service=tool.registry status=completed duration=8 task
+INFO  2026-12-15T01:06:21 +23ms service=mcp key=incidentops type=local found
+INFO  2026-12-15T01:06:27 +6152ms service=mcp key=incidentops toolCount=2 create() successfully created client
+INFO  2026-12-15T01:06:27 +8ms service=session.prompt status=completed duration=6225 resolveTools
+INFO  2026-12-15T01:06:27 +25ms service=bus type=session.updated publishing
+INFO  2026-12-15T01:06:27 +3ms service=bus type=message.updated publishing
+INFO  2026-12-15T01:06:27 +8ms service=storage index=0 running migration
+INFO  2026-12-15T01:06:27 +14ms service=session.processor process
+INFO  2026-12-15T01:06:27 +5ms service=llm providerID=google modelID=gemini-3.5-flash-lite sessionID=ses_d88c38a77ffej1FTXrPorZMA05 small=false agent=mcp-validation mode=primary stream
+INFO  2026-12-15T01:06:27 +3ms service=provider status=started providerID=google getSDK
+INFO  2026-12-15T01:06:27 +6ms service=provider providerID=google pkg=@ai-sdk/google using bundled provider
+INFO  2026-12-15T01:06:27 +0ms service=provider status=completed duration=6 providerID=google getSDK
+INFO  2026-12-15T01:06:27 +27ms service=bus type=session.status publishing
+INFO  2026-12-15T01:06:27 +44ms service=storage index=1 running migration
+INFO  2026-12-15T01:06:27 +8ms service=bus type=session.diff publishing
+INFO  2026-12-15T01:06:31 +3853ms service=snapshot initialized
+INFO  2026-12-15T01:06:32 +1295ms service=permission permission=incidentops_create_incident pattern=* ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-data\\opencode\\tool-output\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\bdd-acceptance\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\hexagonal-architecture\\*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\skills\\adr-writer\\*","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"plan_enter","pattern":"*","action":"deny"},{"permission":"plan_exit","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"ask"},{"permission":"read","pattern":"*.env.*","action":"ask"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"*","pattern":"*","action":"deny"},{"permission":"incidentops_*","pattern":"*","action":"allow"},{"permission":"*","pattern":"*","action":"deny"},{"permission":"incidentops_*","pattern":"*","action":"allow"},{"permission":"external_directory","pattern":"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.tools\\opencode-stable-data\\opencode\\tool-output\\*","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"plan_enter","pattern":"*","action":"deny"},{"permission":"plan_exit","pattern":"*","action":"deny"}] evaluate
+INFO  2026-12-15T01:06:32 +1ms service=permission permission=incidentops_create_incident pattern=* action={"permission":"incidentops_*","pattern":"*","action":"allow"} evaluated
+INFO  2026-12-15T01:06:34 +1341ms service=snapshot hash=74c7e0b936bfa24e0093fa194d03eec607d034e7
+ cwd=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3 git=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.tools\opencode-stable-data\opencode\snapshot\1fab5136361343e044ea1501dc8c28a15346a9da tracking
+INFO  2026-12-15T01:06:34 +8ms service=bus type=message.part.updated publishing
+INFO  2026-12-15T01:06:34 +9ms service=bus type=message.part.updated publishing
+{"type":"step_start","timestamp":1797296794152,"sessionID":"ses_d88c38a77ffej1FTXrPorZMA05","part":{"id":"prt_2773caa16001ZqeTUmXbBRHwL7","sessionID":"ses_d88c38a77ffej1FTXrPorZMA05","messageID":"msg_2773c77cf001m7NxAPx5L1XAWS","type":"step-start","snapshot":"74c7e0b936bfa24e0093fa194d03eec607d034e7"}}
+INFO  2026-12-15T01:06:34 +8ms service=bus type=message.part.delta publishing
+INFO  2026-12-15T01:06:34 +11ms service=bus type=message.part.updated publishing
+INFO  2026-12-15T01:06:34 +7ms service=bus type=message.part.updated publishing
+INFO  2026-12-15T01:06:34 +9ms service=bus type=message.part.updated publishing
+INFO  2026-12-15T01:06:53 +19167ms service=mcp key=incidentops mcp stderr: [12/14/26 20:06:53] INFO     HTTP Request: POST                 _client.py:1025
+                             https://generativelanguage.googlea                
+                             pis.com/v1beta/models/gemini-embed                
+                             ding-001:batchEmbedContents                       
+                             "HTTP/1.1 200 OK"                                 

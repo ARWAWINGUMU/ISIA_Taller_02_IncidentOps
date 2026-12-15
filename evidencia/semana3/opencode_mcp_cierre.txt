@@ -1,0 +1,8 @@
+T  MCP Servers
+|
+•  ✓ incidentops [90mconnected
+|      [90muv run --no-sync python -m src.adapters.inbound.mcp_server
+|
+—  1 server(s)
+
+[0m

@@ -1,6 +1,28 @@
-﻿from datetime import datetime
+from datetime import datetime
 from typing import Literal
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, Field, field_validator
+
+
+class TriageResponse(BaseModel):
+    incident_id: str
+    severity: Literal['P0', 'P1', 'P2', 'P3']
+    component: str
+    rationale: str
+    consistency_ratio: float
+    recommended_team: str
+    duplicate_group_key: str
+    strategy: str = 'heuristic'
+    similar_incident_ids: list[str] = Field(default_factory=list, max_length=3)
+
+
+class IncidentCreatedResponse(TriageResponse):
+    title: str
+    status: str
+    created_at: datetime
+    resolved_at: datetime | None = None
+    is_duplicate: bool
+    duplicate_of: list[str]
+    triage_strategy: str
 
 
 class TriageRequest(BaseModel):

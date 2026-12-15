@@ -1,0 +1,20 @@
+{
+  "files_checked": 255,
+  "credentials_found": false,
+  "history_checked": true,
+  "zip_integrity": "OK",
+  "sample_data_included": true,
+  "excluded": [
+    "*.db",
+    ".env",
+    ".git",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".token_cache",
+    ".tools",
+    ".venv",
+    "__pycache__",
+    "node_modules"
+  ],
+  "archive": "ISIA_2026_IncidentOps_Semana3_entrega.zip"
+}

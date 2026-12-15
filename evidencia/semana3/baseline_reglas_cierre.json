@@ -1,0 +1,112 @@
+[
+  {
+    "case": 1,
+    "input": {
+      "title": "Gateway",
+      "incident_id": "OC-20261214-202610-1",
+      "raw_text": "URGENTE: El gateway de pagos devuelve HTTP 502 Bad Gateway en todas las transacciones con tarjeta."
+    },
+    "result": {
+      "incident_id": "OC-20261214-202610-1",
+      "severity": "P0",
+      "component": "payments-gateway",
+      "rationale": "Señales de impacto y síntoma: gateway_502; revisar si el texto es ambiguo.",
+      "consistency_ratio": 1.0,
+      "recommended_team": "Backend-Core",
+      "duplicate_group_key": "payments-gateway:gateway_502",
+      "strategy": "heuristic",
+      "similar_incident_ids": []
+    }
+  },
+  {
+    "case": 2,
+    "input": {
+      "title": "Checkout",
+      "incident_id": "OC-20261214-202610-2",
+      "raw_text": "Los usuarios no logran finalizar compras con tarjeta en el checkout de la tienda web; toda la facturación está caída desde hace 15 minutos."
+    },
+    "result": {
+      "incident_id": "OC-20261214-202610-2",
+      "severity": "P2",
+      "component": "payments-gateway",
+      "rationale": "Señales de impacto y síntoma: payment_failure; revisar si el texto es ambiguo.",
+      "consistency_ratio": 1.0,
+      "recommended_team": "Backend-Core",
+      "duplicate_group_key": "payments-gateway:payment_failure",
+      "strategy": "heuristic",
+      "similar_incident_ids": []
+    }
+  },
+  {
+    "case": 3,
+    "input": {
+      "incident_id": "OC-20261214-202610-3",
+      "raw_text": "Mi usuario personal quedó bloqueado tras 3 intentos fallidos y necesito entrar hoy mismo para descargar mi certificado."
+    },
+    "result": {
+      "incident_id": "OC-20261214-202610-3",
+      "severity": "P1",
+      "component": "infra-certificates",
+      "rationale": "Señales de impacto y síntoma: certificate_expiry; revisar si el texto es ambiguo.",
+      "consistency_ratio": 1.0,
+      "recommended_team": "Platform-SRE",
+      "duplicate_group_key": "infra-certificates:certificate_expiry",
+      "strategy": "heuristic",
+      "similar_incident_ids": []
+    }
+  },
+  {
+    "case": 4,
+    "input": {
+      "raw_text": "Al cambiar el parámetro tenant_id en el endpoint de facturas PDF se muestran documentos financieros de otras empresas.",
+      "incident_id": "OC-20261214-202610-4"
+    },
+    "result": {
+      "incident_id": "OC-20261214-202610-4",
+      "severity": "P3",
+      "component": "reporting-api",
+      "rationale": "Señales de impacto y síntoma: unclassified; revisar si el texto es ambiguo.",
+      "consistency_ratio": 1.0,
+      "recommended_team": "Backend-Core",
+      "duplicate_group_key": "reporting-api:unclassified",
+      "strategy": "heuristic",
+      "similar_incident_ids": []
+    }
+  },
+  {
+    "case": 5,
+    "input": {
+      "incident_id": "OC-20261214-202610-5",
+      "raw_text": "Sigue fallando el cobro en carrito para clientes retail, mismo síntoma en checkout."
+    },
+    "result": {
+      "incident_id": "OC-20261214-202610-5",
+      "severity": "P2",
+      "component": "payments-gateway",
+      "rationale": "Señales de impacto y síntoma: payment_failure; revisar si el texto es ambiguo.",
+      "consistency_ratio": 1.0,
+      "recommended_team": "Backend-Core",
+      "duplicate_group_key": "payments-gateway:payment_failure",
+      "strategy": "heuristic",
+      "similar_incident_ids": []
+    }
+  },
+  {
+    "case": 6,
+    "input": {
+      "incident_id": "FALLBACK-20261214-202610",
+      "raw_text": "Mi cuenta personal está bloqueada."
+    },
+    "result": {
+      "incident_id": "FALLBACK-20261214-202610",
+      "severity": "P2",
+      "component": "auth-identity",
+      "rationale": "Señales de impacto y síntoma: account_access; revisar si el texto es ambiguo.",
+      "consistency_ratio": 1.0,
+      "recommended_team": "Security-IAM",
+      "duplicate_group_key": "auth-identity:account_access",
+      "strategy": "heuristic",
+      "similar_incident_ids": []
+    }
+  }
+]

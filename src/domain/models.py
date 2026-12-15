@@ -1,4 +1,4 @@
-﻿"""Entidades de dominio y tipos de datos para IncidentOps."""
+"""Entidades de dominio y tipos de datos para IncidentOps."""
 
 from dataclasses import dataclass
 from datetime import datetime
@@ -57,5 +57,22 @@ class TriageResult:
     consistency_ratio: float = 1.0
     recommended_team: str = "Backend-Core"
     duplicate_group_key: str = ""
+    strategy: str = "heuristic"
+    similar_incident_ids: tuple[str, ...] = ()
 
 
+
+
+
+@dataclass(frozen=True)
+class SimilarIncidentMatch:
+    incident_id: str
+    similarity: float
+    raw_text: str = ""
+
+
+@dataclass(frozen=True)
+class DuplicateDetectionResult:
+    is_duplicate: bool
+    duplicate_of: tuple[str, ...] = ()
+    strategy: str = "semantic"

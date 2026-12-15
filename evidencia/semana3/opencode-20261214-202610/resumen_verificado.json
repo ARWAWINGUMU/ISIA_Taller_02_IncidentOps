@@ -1,0 +1,117 @@
+[
+  {
+    "case": 1,
+    "session": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+    "result": {
+      "incident_id": "OC-20261214-202610-1",
+      "title": "Gateway",
+      "component": "payments-gateway",
+      "severity": "P0",
+      "status": "OPEN",
+      "created_at": "2026-12-14T20:26:54.001766",
+      "resolved_at": null,
+      "recommended_team": "Backend-Core",
+      "duplicate_group_key": "payments-gateway:http-502-bad-gateway",
+      "rationale": "El gateway de pagos devuelve errores HTTP 502 en todas las transacciones, lo que representa una caída general del servicio de pagos.",
+      "consistency_ratio": 1.0,
+      "strategy": "langgraph_agent",
+      "similar_incident_ids": [],
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "triage_strategy": "langgraph_agent"
+    }
+  },
+  {
+    "case": 2,
+    "session": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+    "result": {
+      "incident_id": "OC-20261214-202610-2",
+      "title": "Checkout",
+      "component": "payments-gateway",
+      "severity": "P0",
+      "status": "OPEN",
+      "created_at": "2026-12-14T20:27:24.645713",
+      "resolved_at": null,
+      "recommended_team": "Backend-Core",
+      "duplicate_group_key": "payments-gateway:checkout-failure",
+      "rationale": "La facturacion y los pagos con tarjeta estan totalmente caidos afectando a todos los usuarios en el checkout, lo que constituye un incidente critico P0 en el gateway de pagos.",
+      "consistency_ratio": 1.0,
+      "strategy": "langgraph_agent",
+      "similar_incident_ids": [
+        "OC-20261214-202610-1"
+      ],
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "triage_strategy": "langgraph_agent"
+    }
+  },
+  {
+    "case": 3,
+    "session": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+    "result": {
+      "incident_id": "OC-20261214-202610-3",
+      "severity": "P2",
+      "component": "auth-identity",
+      "rationale": "El usuario reporta un bloqueo de cuenta personal tras 3 intentos fallidos, lo cual representa un impacto individual relacionado con autenticación.",
+      "consistency_ratio": 1.0,
+      "recommended_team": "Security-IAM",
+      "duplicate_group_key": "auth-identity:user-account-locked",
+      "strategy": "langgraph_agent",
+      "similar_incident_ids": [
+        "OC-20261214-202610-1",
+        "OC-20261214-202610-2"
+      ]
+    }
+  },
+  {
+    "case": 4,
+    "session": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+    "result": {
+      "incident_id": "OC-20261214-202610-4",
+      "severity": "P0",
+      "component": "reporting-api",
+      "rationale": "El incidente describe una fuga de datos financieros entre empresas (Insecure Direct Object Reference al cambiar tenant_id), lo cual corresponde a severidad P0 según la definición de caída general o fuga entre empresas.",
+      "consistency_ratio": 1.0,
+      "recommended_team": "Backend-Core",
+      "duplicate_group_key": "reporting-api:tenant-id-data-leak",
+      "strategy": "langgraph_agent",
+      "similar_incident_ids": [
+        "OC-20261214-202610-1",
+        "OC-20261214-202610-2"
+      ]
+    }
+  },
+  {
+    "case": 5,
+    "session": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+    "result": {
+      "incident_id": "OC-20261214-202610-5",
+      "severity": "P0",
+      "component": "payments-gateway",
+      "rationale": "El fallo en el cobro del carrito afecta directamente a la facturación y transacciones de los clientes, lo que corresponde a una caída general del componente payments-gateway y coincide con el incidente abierto previo relacionado con el checkout.",
+      "consistency_ratio": 1.0,
+      "recommended_team": "Backend-Core",
+      "duplicate_group_key": "payments-gateway:checkout-failure",
+      "strategy": "langgraph_agent",
+      "similar_incident_ids": [
+        "OC-20261214-202610-2",
+        "OC-20261214-202610-1"
+      ]
+    }
+  },
+  {
+    "case": 6,
+    "session": "ses_d88ae34ffffeaQPIE6ZTmc9cKJ",
+    "result": {
+      "incident_id": "FALLBACK-20261214-202610",
+      "severity": "P2",
+      "component": "auth-identity",
+      "rationale": "Señales de impacto y síntoma: account_access; revisar si el texto es ambiguo.",
+      "consistency_ratio": 1.0,
+      "recommended_team": "Security-IAM",
+      "duplicate_group_key": "auth-identity:account_access",
+      "strategy": "heuristic_fallback",
+      "similar_incident_ids": []
+    }
+  }
+]

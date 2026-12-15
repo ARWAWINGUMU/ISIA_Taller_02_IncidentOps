@@ -1,0 +1,1 @@
+Invoca incidentops_triage_incident con incident_id FALLBACK-20261214-201521 y raw_text Mi cuenta personal estÃ¡ bloqueada. Usa solo esa herramienta y devuelve su respuesta completa.

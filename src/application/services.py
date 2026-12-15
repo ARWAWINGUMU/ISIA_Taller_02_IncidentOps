@@ -1,4 +1,4 @@
-﻿from dataclasses import asdict
+from dataclasses import asdict
 from datetime import datetime
 from uuid import uuid4
 from src.domain.models import Incident
@@ -11,12 +11,17 @@ class IncidentNotFoundError(Exception):
 
 
 class IncidentService:
-    def __init__(self, repository=None):
+    def __init__(self, repository=None, triage_classifier=None, semantic_store=None, duplicate_detector=None):
         self.repository = repository
+        self.triage_classifier = triage_classifier
+        self.semantic_store = semantic_store
+        self.duplicate_detector = duplicate_detector
 
     def triage_incident(self, incident_id, raw_text):
         if not incident_id.strip() or not raw_text.strip():
             raise ValueError('El identificador y el texto son obligatorios')
+        if self.triage_classifier is not None:
+            return self.triage_classifier.classify(incident_id.strip(), raw_text.strip())
         return classify_incident_report(incident_id.strip(), raw_text.strip())
 
     def create_incident(self, title, raw_text, incident_id=None, created_at=None, status='OPEN'):
@@ -27,9 +32,20 @@ class IncidentService:
             raise ValueError('Identificador inválido o duplicado')
         triage = self.triage_incident(incident_id, raw_text)
         matches = self.repository.find_open_duplicates(triage.duplicate_group_key, incident_id)
+        if self.duplicate_detector is not None:
+            try:
+                semantic = self.duplicate_detector.detect(incident_id, raw_text)
+                matches = sorted(set(matches).union(semantic.duplicate_of))
+            except Exception:
+                pass  # Coincidencia exacta sigue disponible.
         incident = Incident(incident_id, title.strip(), triage.component, triage.severity, status, created_at or datetime.now(), None, triage.recommended_team, triage.duplicate_group_key)
         self.repository.save_incident(incident)
-        return {**asdict(incident), **asdict(triage), 'is_duplicate': bool(matches), 'duplicate_of': matches}
+        if self.semantic_store is not None:
+            try:
+                self.semantic_store.index(incident_id, raw_text)
+            except Exception:
+                pass  # El índice es opcional; la persistencia no se revierte.
+        return {**asdict(incident), **asdict(triage), 'is_duplicate': bool(matches), 'duplicate_of': matches, 'triage_strategy': triage.strategy}
 
     def evaluate_incident_sla(self, incident_id, reference_time=None):
         incident = self.repository.get_incident(incident_id)
@@ -47,5 +63,3 @@ class IncidentService:
 
     def check_health(self):
         return self.repository.check_health()
-
-

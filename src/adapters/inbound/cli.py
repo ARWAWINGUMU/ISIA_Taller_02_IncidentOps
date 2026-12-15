@@ -1,9 +1,9 @@
-﻿import json
+import json
 from dataclasses import asdict
 from datetime import datetime
 import typer
-from src.adapters.outbound.factory import create_repository
-from src.application.services import IncidentNotFoundError, IncidentService
+from src.adapters.outbound.factory import create_incident_service
+from src.application.services import IncidentNotFoundError
 
 app = typer.Typer(no_args_is_help=True)
 
@@ -18,7 +18,7 @@ def emit(value):
 
 
 def service():
-    return IncidentService(create_repository())
+    return create_incident_service()
 
 
 @app.command()

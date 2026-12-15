@@ -1,0 +1,10 @@
+{
+  "sessionID": null,
+  "exit_code": 1,
+  "events": [
+    {
+      "type": "timeout",
+      "seconds": 300
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "sessionID": "ses_d88ae34ffffeaQPIE6ZTmc9cKJ",
+  "exit_code": 0,
+  "events": [
+    {
+      "type": "tool_use",
+      "sessionID": "ses_d88ae34ffffeaQPIE6ZTmc9cKJ",
+      "tool": "incidentops_triage_incident",
+      "status": "completed",
+      "input": {
+        "incident_id": "FALLBACK-20261214-202610",
+        "raw_text": "Mi cuenta personal está bloqueada."
+      },
+      "output": "{\n  \"incident_id\": \"FALLBACK-20261214-202610\",\n  \"severity\": \"P2\",\n  \"component\": \"auth-identity\",\n  \"rationale\": \"Señales de impacto y síntoma: account_access; revisar si el texto es ambiguo.\",\n  \"consistency_ratio\": 1.0,\n  \"recommended_team\": \"Security-IAM\",\n  \"duplicate_group_key\": \"auth-identity:account_access\",\n  \"strategy\": \"heuristic_fallback\",\n  \"similar_incident_ids\": []\n}",
+      "error": null
+    },
+    {
+      "type": "text",
+      "sessionID": "ses_d88ae34ffffeaQPIE6ZTmc9cKJ",
+      "text": "{\n  \"incident_id\": \"FALLBACK-20261214-202610\",\n  \"severity\": \"P2\",\n  \"component\": \"auth-identity\",\n  \"rationale\": \"Señales de impacto y síntoma: account_access; revisar si el texto es ambiguo.\",\n  \"consistency_ratio\": 1.0,\n  \"recommended_team\": \"Security-IAM\",\n  \"duplicate_group_key\": \"auth-identity:account_access\",\n  \"strategy\": \"heuristic_fallback\",\n  \"similar_incident_ids\": []\n}"
+    }
+  ]
+}

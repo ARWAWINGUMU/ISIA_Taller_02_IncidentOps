@@ -91,3 +91,32 @@ Tras instalar tiktoken se volvió a extraer el archivo original intacto y se rep
 ## 6. Revisión posterior en contexto limpio
 El estudiante declara haber iniciado una conversación nueva; no se verificó independencia técnica adicional. Codex recuperó el bloque LSP inicial y la plantilla mediante acceso limitado y utilizó el resumen proporcionado. La propuesta, el contexto y la metodología están en evidencia/sesion_limpia. Es una revisión posterior a la implementación, no una reproducción del flujo manual de la guía ni tres consultas independientes. La comparación detectó que superar el límite por segundos no activaba incumplimiento; se corrigió y se añadió una prueba. Las mediciones anteriores permanecen como instantáneas históricas de su alcance y fecha; el código cambió después y no se ha realizado una medición adicional.
 
+# Actualización de Semana 3 — 2026-12-14
+
+## Cierre posterior para entrega
+
+Se ejecutó en OpenCode la tubería constitution → specify → clarify → plan → tasks
+→ analyze → implement como revisión posterior del código existente. Las respuestas
+se conservan en evidencia/semana3/speckit-*; los contratos documentales incorrectos
+generados en un primer intento se corrigieron contra el código y se repitieron
+analyze e implement. La auditoría final tuvo cero hallazgos críticos o altos; se
+corrigieron sus dos observaciones menores. No se acredita un orden anterior a la
+implementación ni una ratificación académica no recibida.
+
+La verificación final registró 25 pruebas y 17 subpruebas aprobadas, Ruff sobre
+src y sobre el proyecto sin errores, MCP conectado y API Docker con PostgreSQL
+conectado. Se añadieron contratos Pydantic de respuesta, prueba de paridad de los
+tres canales, aislamiento offline de pytest y propagación de Gemini a Compose.
+El análisis de TRIAGE_AGENT_LOG.md es apoyo técnico redactado con Codex, no una
+transcripción ni una reflexión personal inventada del estudiante.
+
+Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo.
+
+Codex ejecutó seis casos reales mediante OpenCode en sesiones nuevas: cinco
+clasificaciones con Gemini y una sesión con MCP sin clave. Las respuestas están
+en [la batería final](./evidencia/semana3/opencode-20261214-202610/), y el alcance
+metodológico está en [TRIAGE_AGENT_LOG.md](./TRIAGE_AGENT_LOG.md). No se atribuye
+esta automatización al trabajo manual en ChatGPT declarado por el estudiante.
+No se ejecutó nuevamente context_audit: las mediciones históricas siguientes
+conservan sus fechas y alcances originales y no representan el proyecto ampliado.
+

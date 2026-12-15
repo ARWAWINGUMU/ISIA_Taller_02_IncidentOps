@@ -13,3 +13,7 @@ venv/
 .coverage
 htmlcov/
 
+
+.tools/
+node_modules/
+

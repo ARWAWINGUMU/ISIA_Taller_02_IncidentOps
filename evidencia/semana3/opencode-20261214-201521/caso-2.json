@@ -1,0 +1,24 @@
+{
+  "sessionID": "ses_d88bb291effeXrqqivdHI1jcLs",
+  "exit_code": 0,
+  "events": [
+    {
+      "type": "tool_use",
+      "sessionID": "ses_d88bb291effeXrqqivdHI1jcLs",
+      "tool": "incidentops_create_incident",
+      "status": "completed",
+      "input": {
+        "incident_id": "OC-20261214-201521-2",
+        "title": "Checkout",
+        "raw_text": "Los usuarios no logran finalizar compras con tarjeta en el checkout de la tienda web; toda la facturaciÃ³n estÃ¡ caÃ­da desde hace 15 minutos."
+      },
+      "output": "{\n  \"incident_id\": \"OC-20261214-201521-2\",\n  \"title\": \"Checkout\",\n  \"component\": \"payments-gateway\",\n  \"severity\": \"P0\",\n  \"status\": \"OPEN\",\n  \"created_at\": \"2026-12-14T20:16:54.977841\",\n  \"resolved_at\": null,\n  \"recommended_team\": \"Backend-Core\",\n  \"duplicate_group_key\": \"payments-gateway:http-502-bad-gateway\",\n  \"rationale\": \"El reporte indica que toda la facturación está caída y no se pueden finalizar compras en el checkout, lo cual constituye una caída general de los pagos.\",\n  \"consistency_ratio\": 1.0,\n  \"strategy\": \"langgraph_agent\",\n  \"similar_incident_ids\": [\n    \"MCP-W3-REAL-02\",\n    \"MCP-W3-REAL-01\",\n    \"OC-20261214-200559-1\"\n  ],\n  \"is_duplicate\": true,\n  \"duplicate_of\": [\n    \"MCP-W3-REAL-01\",\n    \"MCP-W3-REAL-02\",\n    \"OC-20261214-200559-1\"\n  ],\n  \"triage_strategy\": \"langgraph_agent\"\n}",
+      "error": null
+    },
+    {
+      "type": "text",
+      "sessionID": "ses_d88bb291effeXrqqivdHI1jcLs",
+      "text": "{\n  \"incident_id\": \"OC-20261214-201521-2\",\n  \"title\": \"Checkout\",\n  \"component\": \"payments-gateway\",\n  \"severity\": \"P0\",\n  \"status\": \"OPEN\",\n  \"created_at\": \"2026-12-14T20:16:54.977841\",\n  \"resolved_at\": null,\n  \"recommended_team\": \"Backend-Core\",\n  \"duplicate_group_key\": \"payments-gateway:http-502-bad-gateway\",\n  \"rationale\": \"El reporte indica que toda la facturación está caída y no se pueden finalizar compras en el checkout, lo cual constituye una caída general de los pagos.\",\n  \"consistency_ratio\": 1.0,\n  \"strategy\": \"langgraph_agent\",\n  \"similar_incident_ids\": [\n    \"MCP-W3-REAL-02\",\n    \"MCP-W3-REAL-01\",\n    \"OC-20261214-200559-1\"\n  ],\n  \"is_duplicate\": true,\n  \"duplicate_of\": [\n    \"MCP-W3-REAL-01\",\n    \"MCP-W3-REAL-02\",\n    \"OC-20261214-200559-1\"\n  ],\n  \"triage_strategy\": \"langgraph_agent\"\n}"
+    }
+  ]
+}

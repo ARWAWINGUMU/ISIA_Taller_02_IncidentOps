@@ -1,0 +1,72 @@
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+from zipfile import ZipFile
+from dotenv import load_dotenv
+
+root = Path(__file__).resolve().parents[1]
+load_dotenv(root / '.env')
+env = dict(os.environ)
+env.update(PYTHONUTF8='1', SPECIFY_FEATURE='005-langgraph-triage-agent',
+           SPECIFY_FEATURE_DIRECTORY='specs/005-langgraph-triage-agent',
+           SPECIFY_FEATURE_NO_PERSIST='1',
+           XDG_DATA_HOME=str(root / '.tools/opencode-stable-data'),
+           XDG_CACHE_HOME=str(root / '.tools/opencode-stable-cache'))
+env['PATH'] = str(root / '.venv/Scripts') + os.pathsep + str(root.parent / '.venv/Scripts') + os.pathsep + env['PATH']
+for name in ('SSL_CERT_FILE', 'NODE_EXTRA_CA_CERTS'):
+    env[name] = str(root / '.tools/windows-roots.pem')
+config = {'lsp': False, 'formatter': False, 'mcp': {'incidentops': {'enabled': False}}, 'agent': {'sdd-review': {
+    'mode': 'primary', 'description': 'Revisión posterior SDD',
+    'tools': {'task': False},
+    'prompt': 'Trabaja tú mismo; no delegues. Nunca leas .env, credenciales ni .tools. Es una revisión posterior, no la implementación histórica. No inventes transcripciones ni opiniones personales.'}},
+    'permission': {'*': 'allow', 'task': 'deny', 'read': {'*.env': 'deny', '*.env.*': 'deny', '*.env.example': 'allow'}}}
+env['OPENCODE_CONFIG_CONTENT'] = json.dumps(config)
+out = root / 'evidencia/semana3' / ('speckit-' + time.strftime('%Y%m%d-%H%M%S'))
+out.mkdir()
+with ZipFile(out / 'gobernanza_antes.zip', 'w') as z:
+    for directory in ('.specify/memory', 'specs/005-langgraph-triage-agent', 'docs/adr'):
+        for p in (root / directory).rglob('*.md'):
+            z.write(p, str(p.relative_to(root)))
+base = ('Revisión posterior autorizada del hito 005 ya implementado. Autor: Yeiner Arwawingumu Zapata Vallejo. '
+        'Usa exclusivamente la feature existente specs/005-langgraph-triage-agent; no crees otra feature ni rama. '
+        'El contexto se fija con SPECIFY_FEATURE_DIRECTORY. Consulta docs/ROADMAP.md, ADR-005, las skills locales pertinentes y la implementación existente. '
+        'El objetivo es cerrar honestamente la tubería SDD ahora, con evidencia posterior, sin afirmar orden histórico previo al código. '
+        'Conserva evidencias originales y contratos. No leas .env ni credenciales ni herramientas .tools. No hagas commit ni push. '
+        'Resuelve elecciones técnicas con los requisitos existentes; no inventes respuestas del estudiante. '
+        'Aplica el comando al estado existente y deja artefactos completos, con requisitos numerados, escenarios BDD, criterios medibles, contratos, plan y tareas verificables. ')
+exe = root / '.tools/opencode-stable/node_modules/opencode-windows-x64/bin/opencode.exe'
+commands = ('constitution', 'specify', 'clarify', 'plan', 'tasks', 'analyze', 'implement')
+commands = commands[commands.index(os.getenv('SDD_START', 'constitution')):]
+for command in commands:
+    prompt = base
+    if command != 'implement':
+        prompt += ' Limita la revisión a documentos de gobernanza y specs/005; no ejecutes pruebas ni recorras el código completo en esta etapa. Termina una vez actualizado el artefacto de este comando.'
+    if command == 'clarify':
+        prompt += ('Las reglas ya fijadas son máximo3 IDs, only_open=False, limit=3, min_similarity=0.45; '
+                   'fallo recuperación continúa; fallo/timeout/salida inválida/sin clave => fallback; entradas vacías rechazadas antes de I/O; '
+                   'strategy por defecto heuristic y tuple IDs en dominio; paridad REST/CLI/MCP. Documenta esto sin preguntas inventadas.')
+    if command == 'analyze':
+        prompt += 'ESTA ETAPA ES ESTRICTAMENTE SOLO LECTURA. Devuelve el informe, sin modificar archivos.'
+    if command == 'implement':
+        prompt += 'Verifica las tareas contra el código existente, ejecuta pruebas offline y Ruff; corrige solo defectos comprobables y marca [x] solo tareas técnicas verificadas. No inventes reflexión personal.'
+    (out / (command + '-prompt.txt')).write_text(prompt, encoding='utf-8')
+    args = [str(exe), 'run', '--format', 'json', '--model', 'google/gemini-3.5-flash-lite',
+            '--agent', 'sdd-review', '--command', 'speckit.' + command, prompt]
+    print('Iniciando /speckit.' + command, flush=True)
+    process = subprocess.Popen(args, cwd=root, env=env, stdin=subprocess.DEVNULL,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    try:
+        output, _ = process.communicate(timeout=480)
+    except subprocess.TimeoutExpired:
+        subprocess.run(['taskkill', '/PID', str(process.pid), '/T', '/F'], capture_output=True)
+        output, _ = process.communicate()
+        (out / (command + '.jsonl')).write_bytes(output.replace(env['GEMINI_API_KEY'].encode(), b'[REDACTADO]'))
+        raise RuntimeError('Tiempo agotado: ' + command)
+    output = output.replace(env['GEMINI_API_KEY'].encode(), b'[REDACTADO]')
+    (out / (command + '.jsonl')).write_bytes(output)
+    if process.returncode:
+        raise RuntimeError('Error de comando: ' + command)
+    print('Terminó /speckit.' + command, flush=True)
+print('Evidencia SDD: ' + str(out), flush=True)

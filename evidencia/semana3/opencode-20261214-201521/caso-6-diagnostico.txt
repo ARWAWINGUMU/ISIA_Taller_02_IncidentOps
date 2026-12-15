@@ -1,0 +1,15 @@
+INFO  2026-12-15T01:19:14 +2531ms service=default version=1.2.27 args=["run","--format","json","--print-logs","--log-level","INFO","--model","google/gemini-3.5-flash-lite","--agent","mcp-validation","--title","Semana 3: validaciÃ³n MCP 20261214-201521","Invoca incidentops_triage_incident con incident_id FALLBACK-20261214-201521 y raw_text Mi cuenta personal estÃ¡ bloqueada. Usa solo esa herramienta y devuelve su respuesta completa."] opencode
+INFO  2026-12-15T01:19:14 +215ms service=default directory=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3 creating instance
+INFO  2026-12-15T01:19:14 +2ms service=project directory=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3 fromDirectory
+INFO  2026-12-15T01:19:15 +505ms service=db path=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.tools\opencode-stable-data\opencode\opencode.db opening database
+INFO  2026-12-15T01:19:15 +41ms service=db count=9 mode=bundled applying migrations
+INFO  2026-12-15T01:19:15 +26ms service=default directory=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3 bootstrapping
+INFO  2026-12-15T01:19:15 +34ms service=config path=C:\Users\USER\.config\opencode\config.json loading
+INFO  2026-12-15T01:19:15 +0ms service=config path=C:\Users\USER\.config\opencode\opencode.json loading
+INFO  2026-12-15T01:19:15 +1ms service=config path=C:\Users\USER\.config\opencode\opencode.jsonc loading
+INFO  2026-12-15T01:19:15 +15ms service=config path=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.tools\opencode-fallback.json loading
+ERROR 2026-12-15T01:19:15 +43ms service=default path=C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.tools\opencode-fallback.json issues=[{"code":"invalid_union","errors":[[{"code":"invalid_union","errors":[],"note":"No matching discriminator","discriminator":"type","path":["type"],"message":"Invalid input"}],[{"expected":"boolean","code":"invalid_type","path":["enabled"],"message":"Invalid input: expected boolean, received undefined"},{"code":"unrecognized_keys","keys":["environment"],"path":[],"message":"Unrecognized key: \"environment\""}]],"path":["mcp","incidentops"],"message":"Invalid input"}] name=ConfigInvalidError message=ConfigInvalidError stack=ConfigInvalidError: ConfigInvalidError
+    at load (B:/~BUN/root/src/index.js:244414:36)
+    at processTicksAndRejections (native:7:39) fatal
+[91m[1mError: [0mConfiguration is invalid at C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.tools\opencode-fallback.json
+↳ Invalid input mcp.incidentops

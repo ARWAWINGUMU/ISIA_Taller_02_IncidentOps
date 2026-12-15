@@ -1,0 +1,24 @@
+{
+  "sessionID": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+  "exit_code": 0,
+  "events": [
+    {
+      "type": "tool_use",
+      "sessionID": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+      "tool": "incidentops_create_incident",
+      "status": "completed",
+      "input": {
+        "title": "Gateway",
+        "incident_id": "OC-20261214-202610-1",
+        "raw_text": "URGENTE: El gateway de pagos devuelve HTTP 502 Bad Gateway en todas las transacciones con tarjeta."
+      },
+      "output": "{\n  \"incident_id\": \"OC-20261214-202610-1\",\n  \"title\": \"Gateway\",\n  \"component\": \"payments-gateway\",\n  \"severity\": \"P0\",\n  \"status\": \"OPEN\",\n  \"created_at\": \"2026-12-14T20:26:54.001766\",\n  \"resolved_at\": null,\n  \"recommended_team\": \"Backend-Core\",\n  \"duplicate_group_key\": \"payments-gateway:http-502-bad-gateway\",\n  \"rationale\": \"El gateway de pagos devuelve errores HTTP 502 en todas las transacciones, lo que representa una caída general del servicio de pagos.\",\n  \"consistency_ratio\": 1.0,\n  \"strategy\": \"langgraph_agent\",\n  \"similar_incident_ids\": [],\n  \"is_duplicate\": false,\n  \"duplicate_of\": [],\n  \"triage_strategy\": \"langgraph_agent\"\n}",
+      "error": null
+    },
+    {
+      "type": "text",
+      "sessionID": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+      "text": "{\n  \"incident_id\": \"OC-20261214-202610-1\",\n  \"title\": \"Gateway\",\n  \"component\": \"payments-gateway\",\n  \"severity\": \"P0\",\n  \"status\": \"OPEN\",\n  \"created_at\": \"2026-12-14T20:26:54.001766\",\n  \"resolved_at\": null,\n  \"recommended_team\": \"Backend-Core\",\n  \"duplicate_group_key\": \"payments-gateway:http-502-bad-gateway\",\n  \"rationale\": \"El gateway de pagos devuelve errores HTTP 502 en todas las transacciones, lo que representa una caída general del servicio de pagos.\",\n  \"consistency_ratio\": 1.0,\n  \"strategy\": \"langgraph_agent\",\n  \"similar_incident_ids\": [],\n  \"is_duplicate\": false,\n  \"duplicate_of\": [],\n  \"triage_strategy\": \"langgraph_agent\"\n}"
+    }
+  ]
+}

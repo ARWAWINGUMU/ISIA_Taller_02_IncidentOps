@@ -1,4 +1,4 @@
-﻿from typing import Protocol, runtime_checkable
+from typing import Protocol, runtime_checkable
 from src.domain.models import Incident
 
 
@@ -9,3 +9,18 @@ class IncidentRepositoryPort(Protocol):
     def find_open_duplicates(self, key: str, exclude_id: str) -> list[str]: ...
     def list_active_incidents(self, component: str | None = None) -> list[Incident]: ...
     def check_health(self) -> bool: ...
+
+
+@runtime_checkable
+class TriageClassifierPort(Protocol):
+    def classify(self, incident_id: str, raw_text: str): ...
+
+
+@runtime_checkable
+class IncidentSemanticSearchPort(Protocol):
+    def search(self, query: str, *, only_open: bool, limit: int, min_similarity: float): ...
+
+
+@runtime_checkable
+class DuplicateDetectorPort(Protocol):
+    def detect(self, incident_id: str, raw_text: str): ...

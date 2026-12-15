@@ -1,0 +1,239 @@
+﻿{
+  "info": {
+    "id": "ses_d8c498b6cffeEOggt8m4cPAMxA",
+    "slug": "lucky-rocket",
+    "projectID": "1fab5136361343e044ea1501dc8c28a15346a9da",
+    "directory": "[redacted:session-directory:ses_d8c498b6cffeEOggt8m4cPAMxA]",
+    "path": "",
+    "title": "[redacted:session-title:ses_d8c498b6cffeEOggt8m4cPAMxA]",
+    "agent": "build",
+    "model": {
+      "id": "gemini-3.5-flash-lite",
+      "providerID": "google",
+      "variant": "default"
+    },
+    "version": "1.19.6",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0.00529929,
+    "tokens": {
+      "input": 13506,
+      "output": 206,
+      "reasoning": 220,
+      "cache": {
+        "read": 6083,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1797237666964,
+      "updated": 1797237702289
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1797237667194
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "google",
+          "modelID": "gemini-3.5-flash-lite"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_273b6757a001Vwit13TgFD25WQ",
+        "sessionID": "ses_d8c498b6cffeEOggt8m4cPAMxA"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "[redacted:text:prt_273b67595001E37NmgFjzWik6C]",
+          "id": "prt_273b67595001E37NmgFjzWik6C",
+          "sessionID": "ses_d8c498b6cffeEOggt8m4cPAMxA",
+          "messageID": "msg_273b6757a001Vwit13TgFD25WQ"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_273b6757a001Vwit13TgFD25WQ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "[redacted:cwd:msg_273b67f6b001i9s3NjKGjbx5mH]",
+          "root": "[redacted:root:msg_273b67f6b001i9s3NjKGjbx5mH]"
+        },
+        "cost": 0.0033258,
+        "tokens": {
+          "total": 9788,
+          "input": 9611,
+          "output": 40,
+          "reasoning": 137,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "gemini-3.5-flash-lite",
+        "providerID": "google",
+        "time": {
+          "created": 1797237669739,
+          "completed": 1797237696895
+        },
+        "finish": "tool-calls",
+        "id": "msg_273b67f6b001i9s3NjKGjbx5mH",
+        "sessionID": "ses_d8c498b6cffeEOggt8m4cPAMxA"
+      },
+      "parts": [
+        {
+          "snapshot": "[redacted:snapshot:prt_273b6adff0015v1q0cACfZ5Jhp]",
+          "type": "step-start",
+          "id": "prt_273b6adff0015v1q0cACfZ5Jhp",
+          "sessionID": "ses_d8c498b6cffeEOggt8m4cPAMxA",
+          "messageID": "msg_273b67f6b001i9s3NjKGjbx5mH"
+        },
+        {
+          "type": "tool",
+          "tool": "incidentops_triage_incident",
+          "callID": "McCHjNI4mIkTNxvQ",
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:prt_273b6ae0e001xdlKYqA213mPZO"
+            },
+            "output": "[redacted:tool-output:prt_273b6ae0e001xdlKYqA213mPZO]",
+            "metadata": {
+              "redacted": "tool-state-metadata:prt_273b6ae0e001xdlKYqA213mPZO"
+            },
+            "title": "",
+            "time": {
+              "start": 1797237681709,
+              "end": 1797237694828
+            }
+          },
+          "metadata": {
+            "redacted": "tool-metadata:prt_273b6ae0e001xdlKYqA213mPZO"
+          },
+          "id": "prt_273b6ae0e001xdlKYqA213mPZO",
+          "sessionID": "ses_d8c498b6cffeEOggt8m4cPAMxA",
+          "messageID": "msg_273b67f6b001i9s3NjKGjbx5mH"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "[redacted:snapshot:prt_273b6e3ff001stIWbdqjXrzGtk]",
+          "type": "step-finish",
+          "tokens": {
+            "total": 9788,
+            "input": 9611,
+            "output": 40,
+            "reasoning": 137,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0.0033258,
+          "id": "prt_273b6e3ff001stIWbdqjXrzGtk",
+          "sessionID": "ses_d8c498b6cffeEOggt8m4cPAMxA",
+          "messageID": "msg_273b67f6b001i9s3NjKGjbx5mH"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_273b6757a001Vwit13TgFD25WQ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "[redacted:cwd:msg_273b6e98d001HRuZNo147Wuj5p]",
+          "root": "[redacted:root:msg_273b6e98d001HRuZNo147Wuj5p]"
+        },
+        "cost": 0.00197349,
+        "tokens": {
+          "total": 10227,
+          "input": 3895,
+          "output": 166,
+          "reasoning": 83,
+          "cache": {
+            "write": 0,
+            "read": 6083
+          }
+        },
+        "modelID": "gemini-3.5-flash-lite",
+        "providerID": "google",
+        "time": {
+          "created": 1797237696909,
+          "completed": 1797237702194
+        },
+        "finish": "stop",
+        "id": "msg_273b6e98d001HRuZNo147Wuj5p",
+        "sessionID": "ses_d8c498b6cffeEOggt8m4cPAMxA"
+      },
+      "parts": [
+        {
+          "snapshot": "[redacted:snapshot:prt_273b6f406001rMwMMTLCnn5uV8]",
+          "type": "step-start",
+          "id": "prt_273b6f406001rMwMMTLCnn5uV8",
+          "sessionID": "ses_d8c498b6cffeEOggt8m4cPAMxA",
+          "messageID": "msg_273b6e98d001HRuZNo147Wuj5p"
+        },
+        {
+          "type": "text",
+          "text": "[redacted:text:prt_273b6f411001uyN7hUWSJw15mq]",
+          "time": {
+            "start": 1797237699601,
+            "end": 1797237699858
+          },
+          "id": "prt_273b6f411001uyN7hUWSJw15mq",
+          "sessionID": "ses_d8c498b6cffeEOggt8m4cPAMxA",
+          "messageID": "msg_273b6e98d001HRuZNo147Wuj5p"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "[redacted:snapshot:prt_273b6f93c001a5kJ2vGrx2t9wA]",
+          "type": "step-finish",
+          "tokens": {
+            "total": 10227,
+            "input": 3895,
+            "output": 166,
+            "reasoning": 83,
+            "cache": {
+              "write": 0,
+              "read": 6083
+            }
+          },
+          "cost": 0.00197349,
+          "id": "prt_273b6f93c001a5kJ2vGrx2t9wA",
+          "sessionID": "ses_d8c498b6cffeEOggt8m4cPAMxA",
+          "messageID": "msg_273b6e98d001HRuZNo147Wuj5p"
+        }
+      ]
+    }
+  ]
+}

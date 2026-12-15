@@ -1,0 +1,23 @@
+{
+  "sessionID": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+  "exit_code": 0,
+  "events": [
+    {
+      "type": "tool_use",
+      "sessionID": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+      "tool": "incidentops_triage_incident",
+      "status": "completed",
+      "input": {
+        "raw_text": "Al cambiar el parámetro tenant_id en el endpoint de facturas PDF se muestran documentos financieros de otras empresas.",
+        "incident_id": "OC-20261214-202610-4"
+      },
+      "output": "{\n  \"incident_id\": \"OC-20261214-202610-4\",\n  \"severity\": \"P0\",\n  \"component\": \"reporting-api\",\n  \"rationale\": \"El incidente describe una fuga de datos financieros entre empresas (Insecure Direct Object Reference al cambiar tenant_id), lo cual corresponde a severidad P0 según la definición de caída general o fuga entre empresas.\",\n  \"consistency_ratio\": 1.0,\n  \"recommended_team\": \"Backend-Core\",\n  \"duplicate_group_key\": \"reporting-api:tenant-id-data-leak\",\n  \"strategy\": \"langgraph_agent\",\n  \"similar_incident_ids\": [\n    \"OC-20261214-202610-1\",\n    \"OC-20261214-202610-2\"\n  ]\n}",
+      "error": null
+    },
+    {
+      "type": "text",
+      "sessionID": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+      "text": "{\n  \"incident_id\": \"OC-20261214-202610-4\",\n  \"severity\": \"P0\",\n  \"component\": \"reporting-api\",\n  \"rationale\": \"El incidente describe una fuga de datos financieros entre empresas (Insecure Direct Object Reference al cambiar tenant_id), lo cual corresponde a severidad P0 según la definición de caída general o fuga entre empresas.\",\n  \"consistency_ratio\": 1.0,\n  \"recommended_team\": \"Backend-Core\",\n  \"duplicate_group_key\": \"reporting-api:tenant-id-data-leak\",\n  \"strategy\": \"langgraph_agent\",\n  \"similar_incident_ids\": [\n    \"OC-20261214-202610-1\",\n    \"OC-20261214-202610-2\"\n  ]\n}"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.11, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.14.17
+collecting ... collected 2 items / 6 errors
+
+=================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_incidentops.py __________________
+ImportError while importing test module 'C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\tests\test_incidentops.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\USER\AppData\Local\Programs\Python\Python310\lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_incidentops.py:5: in <module>
+    from src.models import Incident
+E   ModuleNotFoundError: No module named 'src'
+_______________ ERROR collecting tests/test_spec_001_triage.py ________________
+ImportError while importing test module 'C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\tests\test_spec_001_triage.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\USER\AppData\Local\Programs\Python\Python310\lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_spec_001_triage.py:4: in <module>
+    from src.adapters.inbound.api.app import create_app
+E   ModuleNotFoundError: No module named 'src'
+_______________ ERROR collecting tests/test_spec_002_summary.py _______________
+ImportError while importing test module 'C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\tests\test_spec_002_summary.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\USER\AppData\Local\Programs\Python\Python310\lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_spec_002_summary.py:2: in <module>
+    from src.adapters.inbound.api.app import create_app
+E   ModuleNotFoundError: No module named 'src'
+____________ ERROR collecting tests/test_spec_003_lifecycle_sla.py ____________
+ImportError while importing test module 'C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\tests\test_spec_003_lifecycle_sla.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\USER\AppData\Local\Programs\Python\Python310\lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_spec_003_lifecycle_sla.py:2: in <module>
+    from src.adapters.inbound.api.app import create_app
+E   ModuleNotFoundError: No module named 'src'
+___________ ERROR collecting tests/test_spec_004_runtime_health.py ____________
+ImportError while importing test module 'C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\tests\test_spec_004_runtime_health.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\USER\AppData\Local\Programs\Python\Python310\lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_spec_004_runtime_health.py:3: in <module>
+    from src.adapters.inbound.api.app import create_app
+E   ModuleNotFoundError: No module named 'src'
+____________ ERROR collecting tests/test_spec_005_triage_agent.py _____________
+ImportError while importing test module 'C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\tests\test_spec_005_triage_agent.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\USER\AppData\Local\Programs\Python\Python310\lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_spec_005_triage_agent.py:1: in <module>
+    from src.adapters.outbound.langgraph_triage_agent import LangGraphTriageAgent
+E   ModuleNotFoundError: No module named 'src'
+=========================== short test summary info ===========================
+ERROR tests/test_incidentops.py
+ERROR tests/test_spec_001_triage.py
+ERROR tests/test_spec_002_summary.py
+ERROR tests/test_spec_003_lifecycle_sla.py
+ERROR tests/test_spec_004_runtime_health.py
+ERROR tests/test_spec_005_triage_agent.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!
+============================= 6 errors in 10.81s ==============================

@@ -1,0 +1,17 @@
+timestamp=2026-12-15T00:41:41.789Z level=INFO run=5b5fc2d0 message="creating instance" directory="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3"
+timestamp=2026-12-15T00:41:41.793Z level=INFO run=5b5fc2d0 message=fromDirectory directory="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3"
+timestamp=2026-12-15T00:41:42.235Z level=INFO run=5b5fc2d0 message=bootstrapping directory="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3"
+timestamp=2026-12-15T00:41:42.246Z level=INFO run=5b5fc2d0 message=loading path="C:\\Users\\USER\\.config\\opencode\\config.json"
+timestamp=2026-12-15T00:41:42.248Z level=INFO run=5b5fc2d0 message=loading path="C:\\Users\\USER\\.config\\opencode\\opencode.json"
+timestamp=2026-12-15T00:41:42.249Z level=INFO run=5b5fc2d0 message=loading path="C:\\Users\\USER\\.config\\opencode\\opencode.jsonc"
+timestamp=2026-12-15T00:41:42.256Z level=INFO run=5b5fc2d0 message=loading path="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\opencode.json"
+timestamp=2026-12-15T00:41:42.285Z level=INFO run=5b5fc2d0 message=loading path="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\opencode.json"
+timestamp=2026-12-15T00:41:42.286Z level=INFO run=5b5fc2d0 message=loading path="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.opencode\\opencode.jsonc"
+timestamp=2026-12-15T00:41:42.980Z level=INFO run=5b5fc2d0 message="all LSPs are disabled"
+timestamp=2026-12-15T00:41:42.981Z level=INFO run=5b5fc2d0 message="all formatters are disabled"
+timestamp=2026-12-15T00:41:42.982Z level=INFO run=5b5fc2d0 message=init
+timestamp=2026-12-15T00:41:43.431Z level=INFO run=5b5fc2d0 message=created id=ses_d88da14f9ffeCDkacbUF3iq2Q9 slug=shiny-engine version=1.19.6 projectID=1fab5136361343e044ea1501dc8c28a15346a9da directory="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3" path="" workspaceID=undefined parentID=undefined title="Semana 3: validación MCP 20261214-194139" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1797295303431 time.updated=1797295303431
+timestamp=2026-12-15T00:41:43.454Z level=INFO run=5b5fc2d0 message="event connected"
+timestamp=2026-12-15T00:41:44.102Z level=INFO run=5b5fc2d0 message=loop session.id=ses_d88da14f9ffeCDkacbUF3iq2Q9 step=0
+timestamp=2026-12-15T00:41:47.786Z level=INFO run=5b5fc2d0 message=tracking hash=116678a7f0f459dae4982fffae0fd10cacfa0922 cwd="C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3" git="C:\\Users\\USER\\.local\\share\\opencode\\snapshot\\1fab5136361343e044ea1501dc8c28a15346a9da\\50e47bfa9e7aa043799ceecce8dc4cbc23944184"
+timestamp=2026-12-15T00:41:47.922Z level=INFO run=5b5fc2d0 message="shell tool using shell" shell="C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE"

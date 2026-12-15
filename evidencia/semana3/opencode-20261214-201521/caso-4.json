@@ -1,0 +1,23 @@
+{
+  "sessionID": "ses_d88bb291effeXrqqivdHI1jcLs",
+  "exit_code": 0,
+  "events": [
+    {
+      "type": "tool_use",
+      "sessionID": "ses_d88bb291effeXrqqivdHI1jcLs",
+      "tool": "incidentops_triage_incident",
+      "status": "completed",
+      "input": {
+        "incident_id": "OC-20261214-201521-4",
+        "raw_text": "Al cambiar el parÃ¡metro tenant_id en el endpoint de facturas PDF se muestran documentos financieros de otras empresas."
+      },
+      "output": "{\n  \"incident_id\": \"OC-20261214-201521-4\",\n  \"severity\": \"P3\",\n  \"component\": \"reporting-api\",\n  \"rationale\": \"Señales de impacto y síntoma: unclassified; revisar si el texto es ambiguo.\",\n  \"consistency_ratio\": 1.0,\n  \"recommended_team\": \"Backend-Core\",\n  \"duplicate_group_key\": \"reporting-api:unclassified\",\n  \"strategy\": \"heuristic_fallback\",\n  \"similar_incident_ids\": []\n}",
+      "error": null
+    },
+    {
+      "type": "text",
+      "sessionID": "ses_d88bb291effeXrqqivdHI1jcLs",
+      "text": "{\n  \"incident_id\": \"OC-20261214-201521-4\",\n  \"severity\": \"P3\",\n  \"component\": \"reporting-api\",\n  \"rationale\": \"Señales de impacto y síntoma: unclassified; revisar si el texto es ambiguo.\",\n  \"consistency_ratio\": 1.0,\n  \"recommended_team\": \"Backend-Core\",\n  \"duplicate_group_key\": \"reporting-api:unclassified\",\n  \"strategy\": \"heuristic_fallback\",\n  \"similar_incident_ids\": []\n}"
+    }
+  ]
+}

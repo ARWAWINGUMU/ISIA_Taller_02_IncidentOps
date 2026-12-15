@@ -1,0 +1,1 @@
+Invoca directamente la herramienta MCP incidentops_triage_incident con estos argumentos JSON: {"incident_id": "OC-20261214-202610-5", "raw_text": "Sigue fallando el cobro en carrito para clientes retail, mismo síntoma en checkout."}. Usa solo esa herramienta, sin consultar archivos ni ejecutar comandos. Devuelve su resultado completo, sin inventar resultados.

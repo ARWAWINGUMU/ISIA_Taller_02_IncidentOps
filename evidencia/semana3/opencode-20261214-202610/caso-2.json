@@ -1,0 +1,24 @@
+{
+  "sessionID": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+  "exit_code": 0,
+  "events": [
+    {
+      "type": "tool_use",
+      "sessionID": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+      "tool": "incidentops_create_incident",
+      "status": "completed",
+      "input": {
+        "title": "Checkout",
+        "incident_id": "OC-20261214-202610-2",
+        "raw_text": "Los usuarios no logran finalizar compras con tarjeta en el checkout de la tienda web; toda la facturación está caída desde hace 15 minutos."
+      },
+      "output": "{\n  \"incident_id\": \"OC-20261214-202610-2\",\n  \"title\": \"Checkout\",\n  \"component\": \"payments-gateway\",\n  \"severity\": \"P0\",\n  \"status\": \"OPEN\",\n  \"created_at\": \"2026-12-14T20:27:24.645713\",\n  \"resolved_at\": null,\n  \"recommended_team\": \"Backend-Core\",\n  \"duplicate_group_key\": \"payments-gateway:checkout-failure\",\n  \"rationale\": \"La facturacion y los pagos con tarjeta estan totalmente caidos afectando a todos los usuarios en el checkout, lo que constituye un incidente critico P0 en el gateway de pagos.\",\n  \"consistency_ratio\": 1.0,\n  \"strategy\": \"langgraph_agent\",\n  \"similar_incident_ids\": [\n    \"OC-20261214-202610-1\"\n  ],\n  \"is_duplicate\": false,\n  \"duplicate_of\": [],\n  \"triage_strategy\": \"langgraph_agent\"\n}",
+      "error": null
+    },
+    {
+      "type": "text",
+      "sessionID": "ses_d88b13e36ffeiNi1qw3NRoPWBz",
+      "text": "{\n  \"incident_id\": \"OC-20261214-202610-2\",\n  \"title\": \"Checkout\",\n  \"component\": \"payments-gateway\",\n  \"severity\": \"P0\",\n  \"status\": \"OPEN\",\n  \"created_at\": \"2026-12-14T20:27:24.645713\",\n  \"resolved_at\": null,\n  \"recommended_team\": \"Backend-Core\",\n  \"duplicate_group_key\": \"payments-gateway:checkout-failure\",\n  \"rationale\": \"La facturacion y los pagos con tarjeta estan totalmente caidos afectando a todos los usuarios en el checkout, lo que constituye un incidente critico P0 en el gateway de pagos.\",\n  \"consistency_ratio\": 1.0,\n  \"strategy\": \"langgraph_agent\",\n  \"similar_incident_ids\": [\n    \"OC-20261214-202610-1\"\n  ],\n  \"is_duplicate\": false,\n  \"duplicate_of\": [],\n  \"triage_strategy\": \"langgraph_agent\"\n}"
+    }
+  ]
+}

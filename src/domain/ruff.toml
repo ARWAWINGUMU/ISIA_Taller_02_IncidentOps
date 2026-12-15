@@ -7,3 +7,8 @@
 "psycopg" = { msg = "El dominio no depende de persistencia." }
 "src.application" = { msg = "El dominio no depende de aplicación." }
 "src.adapters" = { msg = "El dominio no depende de adaptadores." }
+"mcp" = { msg = "MCP pertenece a adaptadores." }
+"langgraph" = { msg = "LangGraph pertenece a adaptadores." }
+"langchain_google_genai" = { msg = "Los SDK de IA pertenecen a adaptadores." }
+"langchain_core" = { msg = "Los SDK de IA pertenecen a adaptadores." }
+"pgvector" = { msg = "pgvector pertenece a adaptadores." }
