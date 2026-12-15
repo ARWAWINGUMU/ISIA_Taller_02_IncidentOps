@@ -85,7 +85,10 @@ uv run --env-file .env python -m evals.rejudge_dedup --baseline-run 5c36f882f1df
 ```
 
 Cada nueva corrida registra `predictions_source_run`, `classification_reexecuted=false`
-y `judge_model`. Se limitan a cero los reintentos para no insistir contra una
-cuota diaria agotada. Los snapshots originales quedan intactos. El triaje y
+y `judge_model`. Se limitan a cero los reintentos del harness. El adaptador
+nativo Gemini de MLflow conserva diez reintentos internos y un timeout HTTP
+de 300 segundos: los parámetros LiteLLM no controlan esa ruta. El registro
+inicial `judge_retries=0` solo se refería al harness; se corrigió el nombre del
+parámetro para evitar una interpretación falsa. Los snapshots quedan intactos. El triaje y
 su calibración conservan el juez Gemini 3.5 Flash y su corrida original;
 no mezclar veredictos de modelos distintos en una misma matriz.

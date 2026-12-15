@@ -1,0 +1,27 @@
+﻿Ruff stdin: src/domain/__eval_guard_probe__.py
+TID251 `mlflow` is banned: La evaluación reside fuera del dominio, en evals/.
+ --> src\domain\__eval_guard_probe__.py:1:8
+  |
+1 | import mlflow
+  |        ^^^^^^
+
+Found 1 error.
+Exit code esperado 1, observado: 1
+Ruff stdin: src/application/__eval_guard_probe__.py
+TID251 `mlflow` is banned: La evaluación reside fuera de aplicación, en evals/.
+ --> src\application\__eval_guard_probe__.py:1:8
+  |
+1 | import mlflow
+  |        ^^^^^^
+
+Found 1 error.
+Exit code esperado 1, observado: 1
+Ruff stdin: src/adapters/inbound/__eval_guard_probe__.py
+TID251 `mlflow` is banned: Los adaptadores primarios no dependen del evaluador.
+ --> src\adapters\inbound\__eval_guard_probe__.py:1:8
+  |
+1 | import mlflow
+  |        ^^^^^^
+
+Found 1 error.
+Exit code esperado 1, observado: 1

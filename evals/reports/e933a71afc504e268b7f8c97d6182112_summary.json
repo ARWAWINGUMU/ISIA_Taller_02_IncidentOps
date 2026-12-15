@@ -1,0 +1,14 @@
+{
+  "run_id": "e933a71afc504e268b7f8c97d6182112",
+  "run_name": "triage_rules_baseline",
+  "metrics": {
+    "team_exact_match/mean": 0.9,
+    "severity_exact_match/mean": 0.7,
+    "domain_contract_and_strategy/mean": 0.0,
+    "triage_rationale_quality/mean": 0.0
+  },
+  "predictions": "reports\\e933a71afc504e268b7f8c97d6182112_predictions.json",
+  "results": "reports\\e933a71afc504e268b7f8c97d6182112_results.json",
+  "judge_measured": 10,
+  "judge_skipped": false
+}

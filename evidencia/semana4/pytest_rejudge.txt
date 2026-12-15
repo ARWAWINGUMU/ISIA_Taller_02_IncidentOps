@@ -1,0 +1,56 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.11, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.14.17
+collecting ... collected 44 items
+
+tests/test_incidentops.py::TriageTests::test_new_ids_and_urgency PASSED  [  2%]
+tests/test_incidentops.py::TriageTests::test_samples 
+tests/test_incidentops.py::TriageTests::test_samples PASSED              [  4%]
+tests/test_incidentops.py::SLATests::test_calendar_cases 
+tests/test_incidentops.py::SLATests::test_calendar_cases PASSED          [  6%]
+tests/test_incidentops.py::SLATests::test_invalid_and_rounding PASSED    [  9%]
+tests/test_incidentops.py::SLATests::test_threshold_and_breach PASSED    [ 11%]
+tests/test_spec_001_triage.py::test_bdd_api_valid PASSED                 [ 13%]
+tests/test_spec_001_triage.py::test_bdd_api_empty PASSED                 [ 15%]
+tests/test_spec_001_triage.py::test_bdd_cli_valid PASSED                 [ 18%]
+tests/test_spec_001_triage.py::test_bdd_cli_empty PASSED                 [ 20%]
+tests/test_spec_002_summary.py::test_summary_active_filtered_and_empty PASSED [ 22%]
+tests/test_spec_003_lifecycle_sla.py::test_create_duplicate_and_sla PASSED [ 25%]
+tests/test_spec_003_lifecycle_sla.py::test_cli_create_then_sla_and_duplicate PASSED [ 27%]
+tests/test_spec_003_lifecycle_sla.py::test_upgrade_legacy_sqlite_schema PASSED [ 29%]
+tests/test_spec_003_lifecycle_sla.py::test_aware_sla_reference_and_invalid_mixed PASSED [ 31%]
+tests/test_spec_003_lifecycle_sla.py::test_summary_aware_default_time PASSED [ 34%]
+tests/test_spec_004_runtime_health.py::test_health_and_factory PASSED    [ 36%]
+tests/test_spec_005_triage_agent.py::test_agent_retrieves_and_classifies PASSED [ 38%]
+tests/test_spec_005_triage_agent.py::test_model_failure_falls_back PASSED [ 40%]
+tests/test_spec_005_triage_agent.py::test_factory_fallback_and_mcp PASSED [ 43%]
+tests/test_spec_005_triage_agent.py::test_invalid_model_response_falls_back PASSED [ 45%]
+tests/test_spec_005_triage_agent.py::test_failed_search_still_classifies PASSED [ 47%]
+tests/test_spec_005_triage_agent.py::test_blank_input_does_not_call_classifier PASSED [ 50%]
+tests/test_spec_005_triage_agent.py::test_agent_contract_parity_rest_cli_mcp PASSED [ 52%]
+tests/test_week3_mcp_and_dedup_agent.py::test_mcp_stdio_lists_and_triages_without_key PASSED [ 54%]
+tests/test_week3_mcp_and_dedup_agent.py::test_duplicate_agent_retrieve_and_verify PASSED [ 56%]
+tests/test_week4_dedup_evals.py::test_eight_dedup_cases_are_prepared_benchmark_not_claimed_class_transcript PASSED [ 59%]
+tests/test_week4_dedup_evals.py::test_duplicate_scorers_and_short_circuit PASSED [ 61%]
+tests/test_week4_dedup_evals.py::test_instrumentation_records_real_model_rationale_without_changing_runtime_contract PASSED [ 63%]
+tests/test_week4_dedup_evals.py::test_no_candidates_never_invokes_verifier PASSED [ 65%]
+tests/test_week4_rejudge.py::test_rejudge_preserves_frozen_predictions_and_records_model PASSED [ 68%]
+tests/test_week4_triage_evals.py::test_golden_ten_cases_cover_severities_and_teams PASSED [ 70%]
+tests/test_week4_triage_evals.py::test_exact_scorers_positive_negative_and_strict_contract PASSED [ 72%]
+tests/test_week4_triage_evals.py::test_judge_configuration_offline_and_no_positive_fallback PASSED [ 75%]
+tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@localhost:5432/incidentops] PASSED [ 77%]
+tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@localhost:5433/incidentops] PASSED [ 79%]
+tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@evil:5433/incidentops_eval] PASSED [ 81%]
+tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@localhost:5433/incidentops_eval_fake] PASSED [ 84%]
+tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@localhost:5432/incidentops?application_name=incidentops_eval] PASSED [ 86%]
+tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[] PASSED [ 88%]
+tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[sqlite:///incidentops_eval] PASSED [ 90%]
+tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@localhost:5433/incidentops_eval?host=production&dbname=incidentops] PASSED [ 93%]
+tests/test_week4_triage_evals.py::test_destination_accepts_only_dedicated_eval_endpoint PASSED [ 95%]
+tests/test_week4_triage_evals.py::test_comparison_has_two_real_names_and_does_not_copy_golden PASSED [ 97%]
+tests/test_week4_triage_evals.py::test_calibration_requires_ten_human_and_judge_verdicts PASSED [100%]
+
+=================== 44 passed, 17 subtests passed in 32.15s ===================

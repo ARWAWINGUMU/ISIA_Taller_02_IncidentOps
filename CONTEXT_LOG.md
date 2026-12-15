@@ -91,6 +91,39 @@ Tras instalar tiktoken se volvió a extraer el archivo original intacto y se rep
 ## 6. Revisión posterior en contexto limpio
 El estudiante declara haber iniciado una conversación nueva; no se verificó independencia técnica adicional. Codex recuperó el bloque LSP inicial y la plantilla mediante acceso limitado y utilizó el resumen proporcionado. La propuesta, el contexto y la metodología están en evidencia/sesion_limpia. Es una revisión posterior a la implementación, no una reproducción del flujo manual de la guía ni tres consultas independientes. La comparación detectó que superar el límite por segundos no activaba incumplimiento; se corrigió y se añadió una prueba. Las mediciones anteriores permanecen como instantáneas históricas de su alcance y fecha; el código cambió después y no se ha realizado una medición adicional.
 
+# Actualización de Semana 4 — 2026-12-15
+
+Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo.
+Se inició el hito 006 desde la etiqueta semana-3 en una rama nueva. Roadmap,
+ADR-006 y constitución 1.2.0 quedaron en 5b2c4ce; la tubería de especificación y
+auditoría, en 5a14502, antes de implementar los evaluadores. Se conservan prompts
+y respuestas reales de OpenCode. El primer implement se detuvo por defectos
+verificables y Codex sustituyó el borrador; no se atribuye éxito inexistente a
+ese intento ni se utilizan resultados simulados como evidencia.
+
+Se añadió el perfil eval con pgvector/5433 y MLflow/5000, dos conjuntos golden,
+scorers, jueces y registro por corrida. Las pruebas completas registraron 43
+aprobadas y 17 subpruebas, con Ruff sin errores. Los archivos Python de src/
+no cambian respecto de semana-3; solo se refuerzan sus restricciones Ruff.
+Los resultados reales, limitaciones y pendientes están en
+[EVALS_LOG](./EVALS_LOG.md). Los ocho casos dedup se prepararon en esta sesión,
+porque el corpus original guiado no estaba disponible. La instrumentación
+solicita un campo rationale adicional al verificador y declara esa influencia.
+
+La ampliación posterior para reevaluar salidas congeladas registró 44 pruebas
+y 17 subpruebas aprobadas. El juez inicial agotó su cuota diaria durante dedup;
+se conserva la cobertura parcial y se comprobó Gemini 3.7 Flash para una
+comparación adicional sin reclasificar. El triaje y su calibración mantienen
+el modelo original. Se detectó que los reintentos nativos de MLflow no quedan
+desactivados por la variable del harness y se corrigió esa descripción.
+
+Se solicitó al estudiante valorar diez justificaciones reales del agente,
+ocultando el juicio del modelo en el documento de revisión. No se inventan
+etiquetas humanas ni acuerdo. Las ejecuciones automatizadas de Codex/OpenCode
+se distinguen del trabajo manual de ChatGPT declarado por el estudiante.
+No se ejecutó context_audit: sus instantáneas históricas no se sobrescriben ni
+se presentan como mediciones del repositorio ampliado.
+
 # Actualización de Semana 3 — 2026-12-14
 
 ## Cierre posterior para entrega

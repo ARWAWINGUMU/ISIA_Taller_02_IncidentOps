@@ -1,0 +1,43 @@
+2026/12/15 15:11:05 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3\.venv\lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/15 15:11:11 INFO mlflow.tracking.fluent: Experiment with name 'incidentops-dedup-evals' does not exist. Creating a new experiment.
+dedup_heuristic_baseline 1/8: heuristic_baseline
+dedup_heuristic_baseline 2/8: heuristic_baseline
+dedup_heuristic_baseline 3/8: heuristic_baseline
+dedup_heuristic_baseline 4/8: heuristic_baseline
+dedup_heuristic_baseline 5/8: heuristic_baseline
+dedup_heuristic_baseline 6/8: heuristic_baseline
+dedup_heuristic_baseline 7/8: heuristic_baseline
+dedup_heuristic_baseline 8/8: heuristic_baseline
+2026/12/15 15:11:36 INFO mlflow.models.evaluation.utils.trace: Auto tracing is temporarily enabled during the model evaluation for computing some metrics and debugging. To disable tracing, call `mlflow.autolog(disable=True)`.
+
+Evaluating:   0%|          | 0/8 [Elapsed: 00:00, Remaining: ?]
+Evaluating:  12%|█▎        | 1/8 [Elapsed: 00:46, Remaining: 05:27]
+Evaluating:  25%|██▌       | 2/8 [Elapsed: 01:56, Remaining: 05:50]
+Evaluating:  38%|███▊      | 3/8 [Elapsed: 02:33, Remaining: 04:16]
+Evaluating:  50%|█████     | 4/8 [Elapsed: 05:39, Remaining: 05:39]
+Evaluating:  62%|██████▎   | 5/8 [Elapsed: 08:45, Remaining: 05:15]
+Evaluating:  75%|███████▌  | 6/8 [Elapsed: 09:22, Remaining: 03:07]
+Evaluating:  88%|████████▊ | 7/8 [Elapsed: 12:28, Remaining: 01:46]
+Evaluating: 100%|██████████| 8/8 [Elapsed: 15:36, Remaining: 00:00]
+Evaluating: 100%|██████████| 8/8 [Elapsed: 15:36, Remaining: 00:00] [predict_fn: 0%, scorers: 100%]
+Evaluating: 100%|██████████| 8/8 [Elapsed: 15:36, Remaining: 00:00] [predict_fn: 0%, scorers: 100%]
+2026/12/15 15:27:14 WARNING mlflow.genai.evaluation.harness: Some scorer invocations failed during evaluation. Failure summary: 'dedup_rationale_groundedness': 4/8 failed. Check individual trace assessments for detailed error messages.
+
+✨ Evaluation completed.
+
+Metrics and evaluation results are logged to the MLflow run:
+  Run name: [94mdedup_heuristic_baseline[0m
+  Run ID: [94m5c36f882f1df45b787a1d8be4f002b28[0m
+View the evaluation results at [93mhttp://127.0.0.1:5000/#/experiments/2/evaluation-runs?selectedRunUuid=5c36f882f1df45b787a1d8be4f002b28[0m
+
+{"run_id": "5c36f882f1df45b787a1d8be4f002b28", "run_name": "dedup_heuristic_baseline", "metrics": {"duplicate_decision_exact/mean": 0.75, "short_circuit_strategy/mean": 0.0, "dedup_rationale_groundedness/mean": 0.5}, "predictions": "reports\\5c36f882f1df45b787a1d8be4f002b28_predictions.json", "results": "reports\\5c36f882f1df45b787a1d8be4f002b28_results.json", "judge_measured": 4, "judge_skipped": false}
+dedup_langgraph_agent 1/8: semantic
+dedup_langgraph_agent 2/8: semantic
+dedup_langgraph_agent 3/8: semantic
+dedup_langgraph_agent 4/8: semantic
+dedup_langgraph_agent 5/8: semantic
+dedup_langgraph_agent 6/8: semantic
+dedup_langgraph_agent 7/8: semantic
+dedup_langgraph_agent 8/8: semantic
+
+Evaluating:   0%|          | 0/8 [Elapsed: 00:00, Remaining: ?]

@@ -1,0 +1,53 @@
+[
+  {
+    "run_id": "4771805f5d95424abdb92f5a353890a6",
+    "run_name": "dedup_heuristic_baseline",
+    "status": "RUNNING",
+    "metrics": {},
+    "params": {
+      "dataset_size": "8",
+      "skip_judge": "False",
+      "agent_model": "gemini-3.5-flash-lite",
+      "judge_model": "gemini-3.7-flash",
+      "predictions_source_run": "5c36f882f1df45b787a1d8be4f002b28",
+      "classification_reexecuted": "False",
+      "judge_retries": "0",
+      "eval_db": "incidentops_eval",
+      "dedup_instrumented_rationale": "True"
+    }
+  },
+  {
+    "run_id": "833e87b9d006432aa3678380c6deeb7b",
+    "run_name": "dedup_langgraph_agent",
+    "status": "KILLED",
+    "metrics": {},
+    "params": {
+      "dataset_size": "8",
+      "skip_judge": "False",
+      "agent_model": "gemini-3.5-flash-lite",
+      "judge_model": "gemini-3.5-flash",
+      "eval_db": "incidentops_eval",
+      "dedup_instrumented_rationale": "True"
+    }
+  },
+  {
+    "run_id": "5c36f882f1df45b787a1d8be4f002b28",
+    "run_name": "dedup_heuristic_baseline",
+    "status": "FINISHED",
+    "metrics": {
+      "duplicate_decision_exact/mean": 0.75,
+      "short_circuit_strategy/mean": 0.0,
+      "dedup_rationale_groundedness/mean": 0.5,
+      "rows_total": 8.0,
+      "judge_rows_measured": 4.0
+    },
+    "params": {
+      "dataset_size": "8",
+      "skip_judge": "False",
+      "agent_model": "gemini-3.5-flash-lite",
+      "judge_model": "gemini-3.5-flash",
+      "eval_db": "incidentops_eval",
+      "dedup_instrumented_rationale": "True"
+    }
+  }
+]

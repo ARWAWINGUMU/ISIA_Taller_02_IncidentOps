@@ -1,0 +1,13 @@
+{
+  "run_id": "5c36f882f1df45b787a1d8be4f002b28",
+  "run_name": "dedup_heuristic_baseline",
+  "metrics": {
+    "duplicate_decision_exact/mean": 0.75,
+    "short_circuit_strategy/mean": 0.0,
+    "dedup_rationale_groundedness/mean": 0.5
+  },
+  "predictions": "reports\\5c36f882f1df45b787a1d8be4f002b28_predictions.json",
+  "results": "reports\\5c36f882f1df45b787a1d8be4f002b28_results.json",
+  "judge_measured": 4,
+  "judge_skipped": false
+}

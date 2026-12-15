@@ -23,17 +23,13 @@ def rejudge_comparison(baseline_run, agent_run, judge_model):
         if len(rows) != 8 or len({r["inputs"]["case_id"] for r in rows}) != 8:
             raise ValueError("Se requieren ocho predicciones originales distintas")
         judge = build_dedup_rationale_judge(judge_model)
-        # Evitar reintentos exponenciales contra una cuota diaria agotada.
-        judge.inference_params["retry_policy"] = {
-            "DefaultRetries": 0, "TimeoutErrorRetries": 0, "RateLimitErrorRetries": 0,
-            "InternalServerErrorRetries": 0, "ContentPolicyViolationErrorRetries": 0,
-        }
         observed = []
         with mlflow.start_run(run_name=name) as run:
             mlflow.log_params({"dataset_size": 8, "skip_judge": False,
                 "agent_model": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
                 "judge_model": judge_model, "predictions_source_run": source,
-                "classification_reexecuted": False, "judge_retries": 0,
+                "classification_reexecuted": False, "harness_retries": 0,
+                "native_provider_retries": "MLflow default (10)",
                 "eval_db": "incidentops_eval", "dedup_instrumented_rationale": True})
             snapshot = REPORTS / f"{run.info.run_id}_predictions.json"
             snapshot.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")

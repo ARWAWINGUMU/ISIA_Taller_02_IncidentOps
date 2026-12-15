@@ -1,0 +1,161 @@
+﻿{
+    "date":  "2026-12-15T15:31:55.8467599-05:00",
+    "provenance":  "Educational synthetic cases from evals/datasets/dedup_golden.json and four EVAL-SEED fixtures in evals/seed_corpus.py. No operational database used. Same local Gemini project and existing credential; credential is not part of the judge payload.",
+    "datasets":  [
+                     {
+                         "path":  "evals/reports/5c36f882f1df45b787a1d8be4f002b28_predictions.json",
+                         "sha256":  "37CE5D14F77B1684D3D522BD0A0C41ED6F037503C46287CA33AB50CD77702F2C",
+                         "cases":  [
+                                       {
+                                           "case_id":  "DEDUP-01",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.",
+                                           "references":  [
+
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-02",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "El checkout sigue sin cobrar tarjetas a los comercios; es la interrupción de pagos que ya reportaron.",
+                                           "references":  [
+
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-03",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "Mi cuenta está bloqueada por intentos de contraseña incorrecta.",
+                                           "references":  [
+
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-04",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "Los reportes históricos otra vez demoran varios segundos.",
+                                           "references":  [
+
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-05",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "Solicito cambiar el botón CSV de gris a verde.",
+                                           "references":  [
+
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-06",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "El procesador devuelve 502 al cobrar tarjetas.",
+                                           "references":  [
+
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-07",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "Ingress de producción tiene timeouts en el 35% de peticiones.",
+                                           "references":  [
+
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-08",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "El PostgreSQL primario tiene el pool al 95% y consultas con timeout.",
+                                           "references":  [
+
+                                                          ]
+                                       }
+                                   ]
+                     },
+                     {
+                         "path":  "evals/reports/833e87b9d006432aa3678380c6deeb7b_predictions.json",
+                         "sha256":  "4EE56B2EB703ED77A30193FCE117756FBC7C6765E53892A83482818909C266D9",
+                         "cases":  [
+                                       {
+                                           "case_id":  "DEDUP-01",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.",
+                                           "references":  [
+                                                              "EVAL-SEED-PAY",
+                                                              "EVAL-SEED-DB",
+                                                              "EVAL-SEED-AUTH"
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-02",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "El checkout sigue sin cobrar tarjetas a los comercios; es la interrupción de pagos que ya reportaron.",
+                                           "references":  [
+                                                              "EVAL-SEED-PAY",
+                                                              "EVAL-SEED-DB",
+                                                              "EVAL-SEED-AUTH"
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-03",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "Mi cuenta está bloqueada por intentos de contraseña incorrecta.",
+                                           "references":  [
+                                                              "EVAL-SEED-AUTH",
+                                                              "EVAL-SEED-DB",
+                                                              "EVAL-SEED-PAY"
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-04",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "Los reportes históricos otra vez demoran varios segundos.",
+                                           "references":  [
+                                                              "EVAL-SEED-DB",
+                                                              "EVAL-SEED-PAY",
+                                                              "EVAL-SEED-AUTH"
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-05",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "Solicito cambiar el botón CSV de gris a verde.",
+                                           "references":  [
+                                                              "EVAL-SEED-AUTH",
+                                                              "EVAL-SEED-PAY",
+                                                              "EVAL-SEED-DB"
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-06",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "El procesador devuelve 502 al cobrar tarjetas.",
+                                           "references":  [
+                                                              "EVAL-SEED-DB",
+                                                              "EVAL-SEED-AUTH"
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-07",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "Ingress de producción tiene timeouts en el 35% de peticiones.",
+                                           "references":  [
+                                                              "EVAL-SEED-DB",
+                                                              "EVAL-SEED-PAY",
+                                                              "EVAL-SEED-AUTH"
+                                                          ]
+                                       },
+                                       {
+                                           "case_id":  "DEDUP-08",
+                                           "matches_workshop_fixture":  true,
+                                           "text":  "El PostgreSQL primario tiene el pool al 95% y consultas con timeout.",
+                                           "references":  [
+                                                              "EVAL-SEED-DB",
+                                                              "EVAL-SEED-PAY",
+                                                              "EVAL-SEED-AUTH"
+                                                          ]
+                                       }
+                                   ]
+                     }
+                 ]
+}

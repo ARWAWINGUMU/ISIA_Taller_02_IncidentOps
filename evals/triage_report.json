@@ -1,0 +1,44 @@
+[
+  {
+    "run_id": "269a43d524074d3088f5c33d16c47cdf",
+    "run_name": "triage_langgraph_agent",
+    "status": "FINISHED",
+    "metrics": {
+      "severity_exact_match/mean": 0.9,
+      "team_exact_match/mean": 0.9,
+      "domain_contract_and_strategy/mean": 0.7,
+      "triage_rationale_quality/mean": 0.6,
+      "rows_total": 10.0,
+      "judge_rows_measured": 10.0
+    },
+    "params": {
+      "dataset_size": "10",
+      "skip_judge": "False",
+      "agent_model": "gemini-3.5-flash-lite",
+      "judge_model": "gemini-3.5-flash",
+      "eval_db": "incidentops_eval",
+      "dedup_instrumented_rationale": "False"
+    }
+  },
+  {
+    "run_id": "e933a71afc504e268b7f8c97d6182112",
+    "run_name": "triage_rules_baseline",
+    "status": "FINISHED",
+    "metrics": {
+      "team_exact_match/mean": 0.9,
+      "severity_exact_match/mean": 0.7,
+      "domain_contract_and_strategy/mean": 0.0,
+      "triage_rationale_quality/mean": 0.0,
+      "rows_total": 10.0,
+      "judge_rows_measured": 10.0
+    },
+    "params": {
+      "dataset_size": "10",
+      "skip_judge": "False",
+      "agent_model": "gemini-3.5-flash-lite",
+      "judge_model": "gemini-3.5-flash",
+      "eval_db": "incidentops_eval",
+      "dedup_instrumented_rationale": "False"
+    }
+  }
+]

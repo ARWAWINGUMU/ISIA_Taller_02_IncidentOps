@@ -1,4 +1,13 @@
-# IncidentOps — Semana 3
+# IncidentOps — Semana 4 en preparación
+
+Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo.
+El hito 006 incorpora evaluación aislada de triaje y deduplicación con MLflow.
+Ver [bitácora de Semana 4](./EVALS_LOG.md), [instrucciones de evaluación](./evals/README.md)
+y [ADR-006](./docs/adr/006-plataforma-evaluacion-agentes-mlflow.md).
+La calibración humana exige diez veredictos reales del estudiante sobre
+[estas justificaciones](./evals/REVISION_HUMANA.md); no se sustituye por IA.
+Las versiones publicadas de Semana 2 y 3 conservan sus etiquetas; no hay todavía
+una release de Semana 4 completa.
 
 ## Entregas por semana
 

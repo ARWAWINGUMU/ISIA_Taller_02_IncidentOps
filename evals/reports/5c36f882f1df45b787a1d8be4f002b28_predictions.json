@@ -1,0 +1,198 @@
+[
+  {
+    "inputs": {
+      "case_id": "DEDUP-01",
+      "incident_id": "DEDUP-01",
+      "raw_text": "El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos."
+    },
+    "expectations": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-PAY"
+      ],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-PAY"
+      ],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave payments-gateway:gateway_502; coincidencias abiertas: ['EVAL-SEED-PAY'].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.061999999976251274
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-02",
+      "incident_id": "DEDUP-02",
+      "raw_text": "El checkout sigue sin cobrar tarjetas a los comercios; es la interrupción de pagos que ya reportaron."
+    },
+    "expectations": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-PAY"
+      ],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave payments-gateway:payment_failure; coincidencias abiertas: [].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.01600000000325963
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-03",
+      "incident_id": "DEDUP-03",
+      "raw_text": "Mi cuenta está bloqueada por intentos de contraseña incorrecta."
+    },
+    "expectations": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-AUTH"
+      ],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-AUTH"
+      ],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave auth-identity:account_access; coincidencias abiertas: ['EVAL-SEED-AUTH'].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.01600000000325963
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-04",
+      "incident_id": "DEDUP-04",
+      "raw_text": "Los reportes históricos otra vez demoran varios segundos."
+    },
+    "expectations": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave reporting-api:large_dataset_latency; coincidencias abiertas: [].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.015000000013969839
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-05",
+      "incident_id": "DEDUP-05",
+      "raw_text": "Solicito cambiar el botón CSV de gris a verde."
+    },
+    "expectations": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave frontend-ui:visual_change; coincidencias abiertas: [].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.030999999959021807
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-06",
+      "incident_id": "EVAL-SEED-PAY",
+      "raw_text": "El procesador devuelve 502 al cobrar tarjetas."
+    },
+    "expectations": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave payments-gateway:gateway_502; coincidencias abiertas: [].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.01600000000325963
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-07",
+      "incident_id": "DEDUP-07",
+      "raw_text": "Ingress de producción tiene timeouts en el 35% de peticiones."
+    },
+    "expectations": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave reporting-api:unclassified; coincidencias abiertas: [].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.01600000000325963
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-08",
+      "incident_id": "DEDUP-08",
+      "raw_text": "El PostgreSQL primario tiene el pool al 95% y consultas con timeout."
+    },
+    "expectations": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-DB"
+      ],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave database-cluster:connection_saturation; coincidencias abiertas: [].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.0470000000204891
+    }
+  }
+]

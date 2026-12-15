@@ -1,0 +1,7 @@
+2026/12/15 15:32:58 INFO mlflow.models.evaluation.utils.trace: Auto tracing is temporarily enabled during the model evaluation for computing some metrics and debugging. To disable tracing, call `mlflow.autolog(disable=True)`.
+
+Evaluating:   0%|          | 0/8 [Elapsed: 00:00, Remaining: ?]
+Evaluating:  12%|█▎        | 1/8 [Elapsed: 01:13, Remaining: 08:35]
+Evaluating:  25%|██▌       | 2/8 [Elapsed: 04:10, Remaining: 12:30]
+Evaluating:  38%|███▊      | 3/8 [Elapsed: 08:08, Remaining: 13:33]2026/12/15 15:46:07 WARNING mlflow.genai.scorers.base: Scorer 'dedup_rationale_groundedness' timed out after 300 seconds.
+

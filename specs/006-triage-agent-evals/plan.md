@@ -60,12 +60,15 @@ evals/
 │   ├── triage_golden.json
 │   └── dedup_golden.json
 ├── scorers/
-│   └── triage_scorers.py
-├── runners/
-│   ├── triage_baseline_wrapper.py
-│   └── eval_runners.py
-├── judges/
-│   └── rationale_judge.py
+│   ├── triage_scorers.py
+│   └── dedup_scorers.py
+├── baselines.py
+├── common.py
+├── instrumentation.py
+├── run_triage_eval.py
+├── run_dedup_eval.py
+├── inspect_eval.py
+├── calibrate.py
 └── seed_corpus.py
 
 tests/
@@ -80,3 +83,19 @@ tests/
 > **Fill ONLY if Constitution Check has violations that must be justified**
 
 *No violations. All principles and constraints are fully satisfied.*
+
+## Ajuste del diseño a la implementación — 2026-12-15
+
+Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo.
+La estructura anterior refleja los nombres públicos exigidos por la guía y
+la aclaración previa a implementar. Se agruparon helpers sin crear subcarpetas
+runners/judges. Ruff prohíbe MLflow en dominio, aplicación y adaptadores de
+entrada; la verificación adicional comprueba cero imports MLflow en todo src/.
+No se modificaron archivos Python de producción respecto de semana-3.
+
+Los casos y tests de aceptación se especificaron antes de implementar; los
+archivos ejecutables de tests se escribieron durante la implementación. No se
+afirma un ciclo red/green TDD que no quedó registrado. El corpus dedup de ocho
+casos se reconstruyó porque no estaba disponible el corpus de la práctica
+guiada. El verificador de dedup recibe un campo rationale adicional mediante
+instrumentación de evaluación; esa influencia sobre la generación se declara.

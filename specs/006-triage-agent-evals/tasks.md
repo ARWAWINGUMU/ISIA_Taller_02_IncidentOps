@@ -24,9 +24,9 @@ description: "Task list for Triage Agent Evaluations and Quality Assurance (Hito
 
 **Purpose**: Project initialization and evaluation directory structure setup
 
-- [ ] T001 Create evaluation directory structure (`evals/datasets`, `evals/scorers`, `evals/runners`, `evals/judges`, `tests`) per implementation plan in `evals/`
-- [ ] T002 [P] Configure Ruff linting rules and TID251 restriction prohibiting `mlflow` imports in production source code (`src/`) in `pyproject.toml`
-- [ ] T003 [P] Initialize Docker Compose evaluation profile configuration (`db-eval` on port 5433 and MLflow server) in `docker-compose.yml`
+- [x] T001 Create evaluation directory structure (`evals/datasets`, `evals/scorers`, `evals/reports`, `tests`) per implementation plan in `evals/`
+- [x] T002 [P] Configure Ruff linting rules and TID251 restriction prohibiting `mlflow` imports in production source code (`src/`) in `src/domain/ruff.toml`, `src/application/ruff.toml`, `src/adapters/inbound/ruff.toml`
+- [x] T003 [P] Initialize Docker Compose evaluation profile configuration (`db-eval` on port 5433 and MLflow server) in `docker-compose.yml`
 
 ---
 
@@ -36,9 +36,9 @@ description: "Task list for Triage Agent Evaluations and Quality Assurance (Hito
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Setup isolated evaluation environment database connection validator (`prepare_eval_environment`) targeting `db-eval` in `evals/seed_corpus.py`
-- [ ] T005 [P] Implement test doubles and mock fixtures for offline test suites in `tests/conftest.py`
-- [ ] T006 [P] Configure environment management and fallback handling for evaluation execution in `evals/run_triage_eval.py y evals/run_dedup_eval.py`
+- [x] T004 Setup isolated evaluation environment database connection validator (`prepare_eval_environment`) targeting `db-eval` in `evals/seed_corpus.py`
+- [x] T005 [P] Implement test doubles and mock fixtures for offline test suites in `tests/conftest.py`
+- [x] T006 [P] Configure environment management and fallback handling for evaluation execution in `evals/run_triage_eval.py y evals/run_dedup_eval.py`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -52,12 +52,12 @@ description: "Task list for Triage Agent Evaluations and Quality Assurance (Hito
 
 ### Implementation for User Story 1
 
-- [ ] T007 [P] [US1] Create triage golden dataset with 10 cases conforming to `data-model.md` (`Triage Golden Case.id`, `Triage Golden Case.incident_id`, `Triage Golden Case.title`, `Triage Golden Case.raw_text`, `Triage Golden Case.expected_severity`, `Triage Golden Case.expected_team`, `Triage Golden Case.expected_agent_strategy`) in `evals/datasets/triage_golden.json`
-- [ ] T008 [P] [US1] Implement exact-match severity scorer (`severity_exact_match`) and team scorer (`team_exact_match`) in `evals/scorers/triage_scorers.py`
-- [ ] T009 [US1] Implement domain contract and strategy validator (`domain_contract_and_strategy`) ensuring literal severities (`P0`..`P3`), valid teams, and agent strategy matching in `evals/scorers/triage_scorers.py` (depends on T008)
-- [ ] T010 [P] [US1] Implement heuristic baseline wrapper (`triage_rules_baseline`) with `strategy_name="heuristic_baseline"` citing `Evaluation Run Record.strategy_name` in `evals/baselines.py`
-- [ ] T011 [US1] Implement LLM rationale quality judge (`build_triage_rationale_judge`) using `make_judge` with name `triage_rationale_quality`, model `gemini:/<GEMINI_JUDGE_MODEL>`, `feedback_value_type=Literal[yes, no]`, and `generate_rationale_first=True` in `evals/scorers/triage_scorers.py`
-- [ ] T012 [US1] Implement offline test suite for triage evaluations (`test_week4_triage_evals.py`) in `tests/test_week4_triage_evals.py`
+- [x] T007 [P] [US1] Create triage golden dataset with 10 cases conforming to `data-model.md` (`Triage Golden Case.id`, `Triage Golden Case.incident_id`, `Triage Golden Case.title`, `Triage Golden Case.raw_text`, `Triage Golden Case.expected_severity`, `Triage Golden Case.expected_team`, `Triage Golden Case.expected_agent_strategy`) in `evals/datasets/triage_golden.json`
+- [x] T008 [P] [US1] Implement exact-match severity scorer (`severity_exact_match`) and team scorer (`team_exact_match`) in `evals/scorers/triage_scorers.py`
+- [x] T009 [US1] Implement domain contract and strategy validator (`domain_contract_and_strategy`) ensuring literal severities (`P0`..`P3`), valid teams, and agent strategy matching in `evals/scorers/triage_scorers.py` (depends on T008)
+- [x] T010 [P] [US1] Implement heuristic baseline wrapper (`triage_rules_baseline`) with `strategy_name="heuristic_baseline"` citing `Evaluation Run Record.strategy_name` in `evals/baselines.py`
+- [x] T011 [US1] Implement LLM rationale quality judge (`build_triage_rationale_judge`) using `make_judge` with name `triage_rationale_quality`, model `gemini:/<GEMINI_JUDGE_MODEL>`, `feedback_value_type=Literal[yes, no]`, and `generate_rationale_first=True` in `evals/scorers/triage_scorers.py`
+- [x] T012 [US1] Implement offline test suite for triage evaluations (`test_week4_triage_evals.py`) in `tests/test_week4_triage_evals.py`
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -71,10 +71,10 @@ description: "Task list for Triage Agent Evaluations and Quality Assurance (Hito
 
 ### Implementation for User Story 2
 
-- [ ] T013 [P] [US2] Create deduplication golden dataset with 8 cases conforming to `data-model.md` (`Deduplication Golden Case.id`, `Deduplication Golden Case.title`, `Deduplication Golden Case.raw_text`, `Deduplication Golden Case.expected_is_duplicate`, `Deduplication Golden Case.expected_duplicate_of`) in `evals/datasets/dedup_golden.json`
-- [ ] T014 [P] [US2] Implement exact decision scorers for deduplication evaluation in `evals/scorers/triage_scorers.py`
-- [ ] T015 [US2] Implement deduplication evaluation runners (`dedup_heuristic_baseline`, `dedup_langgraph_agent`) in `evals/run_triage_eval.py y evals/run_dedup_eval.py` (depends on T013, T014)
-- [ ] T016 [US2] Implement offline test suite for deduplication evaluations (`test_week4_dedup_evals.py`) in `tests/test_week4_dedup_evals.py`
+- [x] T013 [P] [US2] Create deduplication golden dataset with 8 cases conforming to `data-model.md` (`Deduplication Golden Case.id`, `Deduplication Golden Case.title`, `Deduplication Golden Case.raw_text`, `Deduplication Golden Case.expected_is_duplicate`, `Deduplication Golden Case.expected_duplicate_of`) in `evals/datasets/dedup_golden.json`
+- [x] T014 [P] [US2] Implement exact decision scorers for deduplication evaluation in `evals/scorers/dedup_scorers.py`
+- [x] T015 [US2] Implement deduplication evaluation runners (`dedup_heuristic_baseline`, `dedup_langgraph_agent`) in `evals/run_triage_eval.py y evals/run_dedup_eval.py` (depends on T013, T014)
+- [x] T016 [US2] Implement offline test suite for deduplication evaluations (`test_week4_dedup_evals.py`) in `tests/test_week4_dedup_evals.py`
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -88,9 +88,9 @@ description: "Task list for Triage Agent Evaluations and Quality Assurance (Hito
 
 ### Implementation for User Story 3
 
-- [ ] T017 [P] [US3] Configure isolated MLflow tracking experiments (`incidentops-triage-evals`, `incidentops-dedup-evals`) and run recording conforming to `Evaluation Run Record.experiment_name` and `Evaluation Run Record.metrics` in `evals/run_triage_eval.py y evals/run_dedup_eval.py`
-- [ ] T018 [P] [US3] Prepare unlabelled human calibration records (10 authentic expert verdicts) conforming to `Human Calibration Record.incident_id`, `Human Calibration Record.agent_rationale`, `Human Calibration Record.human_verdict`, and `Human Calibration Record.confusion_category` in `evals/datasets/human_calibration.json`
-- [ ] T019 [US3] Implement confusion matrix calculation (TP, TN, FP, FN) and agreement rate scoring for human calibration in `evals/scorers/triage_scorers.py` (depends on T018)
+- [x] T017 [P] [US3] Configure isolated MLflow tracking experiments (`incidentops-triage-evals`, `incidentops-dedup-evals`) and run recording conforming to `Evaluation Run Record.experiment_name` and `Evaluation Run Record.metrics` in `evals/run_triage_eval.py y evals/run_dedup_eval.py`
+- [x] T018 [P] [US3] Prepare unlabelled human calibration records (10 authentic expert verdicts) conforming to `Human Calibration Record.incident_id`, `Human Calibration Record.agent_rationale`, `Human Calibration Record.human_verdict`, and `Human Calibration Record.confusion_category` in `evals/datasets/human_calibration.json`
+- [x] T019 [US3] Implement confusion matrix calculation (TP, TN, FP, FN) and agreement rate scoring for human calibration in `evals/calibrate.py` (depends on T018)
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -100,8 +100,8 @@ description: "Task list for Triage Agent Evaluations and Quality Assurance (Hito
 
 **Purpose**: Documentation updates, quickstart validation, and quality assurance checks
 
-- [ ] T020 [P] Update documentation and quickstart validation guide in `specs/006-triage-agent-evals/quickstart.md`
-- [ ] T021 [P] Run Ruff checks and verify zero `mlflow` imports in `src/` codebase
+- [x] T020 [P] Update documentation and quickstart validation guide in `specs/006-triage-agent-evals/quickstart.md`
+- [x] T021 [P] Run Ruff checks and verify zero `mlflow` imports in `src/` codebase
 - [ ] T022 Run complete offline test suites and validate all success criteria (SC-001 to SC-004)
 
 ---
@@ -179,3 +179,7 @@ Task: "Implement exact-match severity scorer and team scorer in evals/scorers/tr
 
 ## Remediación de analyze antes de implementar
 A1: T018 prepara diez registros con human_verdict=null; exclusivamente el estudiante suministra yes/no después de leer rationale reales. No crear veredictos. T019 calcula matriz únicamente si hay diez etiquetas humanas válidas. I1: triage_rules_baseline es nombre de corrida; heuristic_baseline es la estrategia del envoltorio. Son nombres distintos deliberadamente. Los golden tienen inputs y expectations (severity, recommended_team, expected_agent_strategy), según requisitos_guia.md. Los módulos públicos son run_triage_eval.py, run_dedup_eval.py, inspect_eval.py y scorers/dedup_scorers.py. Los helpers pueden ser internos. No se exige duración menor60s para llamadas externas; registrar tiempo observado.
+
+## Estado verificable — 2026-12-15
+Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo.
+T001–T021: infraestructura, código, plantillas de calibración y pruebas implementados. T018 prepara registros sin etiquetar; no acredita diez juicios humanos recibidos. T022 permanece abierto hasta completar las corridas reales y la calibración humana. Las pruebas offline ya registran 43 aprobadas y 17 subpruebas. Los módulos comunes y de instrumentación están en evals/common.py y evals/instrumentation.py; no se crearon subcarpetas runners/judges innecesarias. Los contratos JSON implementados usan inputs/expectations según la aclaración previa a implementar.

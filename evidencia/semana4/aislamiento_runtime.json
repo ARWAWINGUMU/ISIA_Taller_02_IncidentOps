@@ -1,0 +1,16 @@
+﻿{
+    "date":  "2026-12-15T15:19:14.8466429-05:00",
+    "baseline":  "semana-3",
+    "changed_runtime_python":  [
+
+                               ],
+    "mlflow_imports_in_runtime":  [
+
+                                  ],
+    "inspection":  "PowerShell Select-String, rg unavailable",
+    "guard_stdin_paths":  [
+                              "src/domain",
+                              "src/application",
+                              "src/adapters/inbound"
+                          ]
+}

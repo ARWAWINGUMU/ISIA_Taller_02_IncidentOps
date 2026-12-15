@@ -1,4 +1,27 @@
-# Entrega acumulada IncidentOps — Semana 3
+# Entrega acumulada IncidentOps — Semana 4 en preparación
+
+**Estudiante y autor:** Yeiner Arwawingumu Zapata Vallejo.
+
+El trabajo de Semana 4 está en la rama `006-triage-agent-evals`. Se incorporan
+MLflow 3.18, PostgreSQL/pgvector aislado para evaluación, diez casos de triaje,
+ocho de deduplicación, scorers exactos, jueces reales y pruebas offline.
+Consultar [EVALS_LOG](./EVALS_LOG.md), [reproducción](./evals/README.md) y
+[evidencias](./evidencia/semana4/INDICE.md).
+
+La comparación de triaje ya se exportó; la de deduplicación continúa en esta
+sesión. El pendiente humano obligatorio son diez juicios sobre las
+[justificaciones reales](./evals/REVISION_HUMANA.md). No se inventa esa revisión
+ni se considera completa la entrega sin ella. No se publica una release semana-4
+mientras permanezca ese pendiente.
+
+La gobernanza de Semana 4 y la especificación se guardaron antes del código.
+Codex automatizó OpenCode y corrigió su primer borrador de implementación por
+defectos comprobados, preservando las salidas originales. Los ocho casos dedup
+son una reconstrucción declarada, no evidencia de una práctica guiada anterior.
+El código Python runtime de Semana 3 permanece intacto; las modificaciones de
+src/ son reglas Ruff para impedir dependencias del evaluador.
+
+## Versiones anteriores conservadas
 
 Enlace de esta entrega: [Release Semana 3](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-3).
 La [Semana 2](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-2) se conserva por separado en el mismo repositorio.

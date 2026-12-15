@@ -1,0 +1,14 @@
+{
+  "run_id": "269a43d524074d3088f5c33d16c47cdf",
+  "run_name": "triage_langgraph_agent",
+  "metrics": {
+    "severity_exact_match/mean": 0.9,
+    "team_exact_match/mean": 0.9,
+    "domain_contract_and_strategy/mean": 0.7,
+    "triage_rationale_quality/mean": 0.6
+  },
+  "predictions": "reports\\269a43d524074d3088f5c33d16c47cdf_predictions.json",
+  "results": "reports\\269a43d524074d3088f5c33d16c47cdf_results.json",
+  "judge_measured": 10,
+  "judge_skipped": false
+}

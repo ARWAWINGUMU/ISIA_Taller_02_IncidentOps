@@ -1,0 +1,26 @@
+﻿{
+    "captured_at":  "2026-12-15T15:18:07.5022377-05:00",
+    "baseline_runtime":  "1d06e3479a33839bd195a011bf6989b3de46a270",
+    "files":  [
+                  {
+                      "path":  "evals/datasets/triage_golden.json",
+                      "sha256":  "065839ebe9c20478ba44a985464ed66004fd619f1b2ec52a3ada8c823f0c7a63"
+                  },
+                  {
+                      "path":  "evals/datasets/dedup_golden.json",
+                      "sha256":  "6a236720ad9f8120fa61d3073ad3ed7e86768e5dd87aec3dbf04286e2837b4f1"
+                  },
+                  {
+                      "path":  "evals/reports/269a43d524074d3088f5c33d16c47cdf_predictions.json",
+                      "sha256":  "ef0d2ed5659c615db57a1a532328d67498719693fd4c0ff03ab3f59f5146f368"
+                  },
+                  {
+                      "path":  "uv.lock",
+                      "sha256":  "744dd08217d9e876e4c8ea0710f661a9dcbc1d1e69a99f7bff0a029490486669"
+                  },
+                  {
+                      "path":  "pyproject.toml",
+                      "sha256":  "1e50e9202aee578f7eb396d5303da21528030924480aab57881fd8a3468c9cce"
+                  }
+              ]
+}
