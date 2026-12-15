@@ -117,6 +117,14 @@ comparación adicional sin reclasificar. El triaje y su calibración mantienen
 el modelo original. Se detectó que los reintentos nativos de MLflow no quedan
 desactivados por la variable del harness y se corrigió esa descripción.
 
+La auditoría posterior contrastó los assessments aceptados por MLflow y detectó
+un retorno tardío contado después de timeout. Se preservaron los archivos y
+métricas originales; una instantánea reconciliada documenta cobertura baseline
+6/8 y agente 3/8. El código de exportación usa ahora result_df como fuente
+autoritativa. La suite ampliada pasó 45 pruebas y 17 subpruebas. Las diez
+valoraciones de apoyo enviadas por el usuario se conservaron con esa condición,
+pendientes de confirmar su adopción personal antes de calcular la matriz humana.
+
 Se solicitó al estudiante valorar diez justificaciones reales del agente,
 ocultando el juicio del modelo en el documento de revisión. No se inventan
 etiquetas humanas ni acuerdo. Las ejecuciones automatizadas de Codex/OpenCode

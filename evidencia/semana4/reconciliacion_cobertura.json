@@ -1,0 +1,18 @@
+[
+  {
+    "run_id": "4771805f5d95424abdb92f5a353890a6",
+    "original_observer_coverage": 7,
+    "accepted_coverage": 6,
+    "total": 8,
+    "mean": 0.6666666666666666,
+    "original_files_preserved": true
+  },
+  {
+    "run_id": "515d04ff2166464995faccaa07f32000",
+    "original_observer_coverage": 3,
+    "accepted_coverage": 3,
+    "total": 8,
+    "mean": 1.0,
+    "original_files_preserved": true
+  }
+]

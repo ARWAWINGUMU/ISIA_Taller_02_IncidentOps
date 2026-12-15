@@ -14,6 +14,7 @@ from src.adapters.outbound.langgraph_duplicate_detector import LangGraphDuplicat
 from evals.baselines import RuleBasedTriageClassifier, dedup_baseline  # noqa: E402
 from evals.instrumentation import RecordingModel, RecordingStore  # noqa: E402
 from evals.seed_corpus import prepare_eval_environment  # noqa: E402
+from evals.judge_reporting import judgments_from_result  # noqa: E402
 
 BASE = Path(__file__).resolve().parent
 
@@ -90,17 +91,15 @@ def run_comparison(kind, skip_judge=False):
     repo, store, model = build_environment(dedup=kind == "dedup")
     scorers = ([severity_exact_match, team_exact_match, domain_contract_and_strategy] if kind == "triage"
                else [duplicate_decision_exact, short_circuit_strategy])
-    observations = []
     if not skip_judge:
         judge = build_triage_rationale_judge() if kind == "triage" else build_dedup_rationale_judge()
-        scorers.append(numeric_judge(judge, observations))
+        scorers.append(numeric_judge(judge))
     runs = []
     destination = BASE / "reports"
     destination.mkdir(exist_ok=True)
     for mode in ("baseline", "agent"):
         name = ("triage_rules_baseline" if kind == "triage" else "dedup_heuristic_baseline") if mode == "baseline" else f"{kind}_langgraph_agent"
         rows = []
-        observations.clear()
         with mlflow.start_run(run_name=name) as run:
             mlflow.log_params({"dataset_size": len(data), "skip_judge": skip_judge,
                 "agent_model": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
@@ -117,6 +116,7 @@ def run_comparison(kind, skip_judge=False):
             snapshot.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
             mlflow.log_artifact(str(snapshot))
             result = mlflow.genai.evaluate(data=rows, scorers=scorers)
+            observations = [] if skip_judge else judgments_from_result(result, judge.name)
             mlflow.log_metric("rows_total", len(rows))
             mlflow.log_metric("judge_rows_measured", sum(o["judge_verdict"] in {"yes", "no"} for o in observations))
             by_case = {o["case_id"]: o for o in observations}

@@ -21,7 +21,12 @@ def inspect_experiment(experiment, output, run_name=None):
         record = dict(run_id=run.info.run_id, run_name=name, status=run.info.status, metrics=run.data.metrics, params=run.data.params)
         records.append(record)
         lines += [f"## {name} — {run.info.run_id}", "", "```json", json.dumps(record, ensure_ascii=False, indent=2), "```", ""]
-        for artifact in client.list_artifacts(run.info.run_id):
+        artifacts = client.list_artifacts(run.info.run_id)
+        reconciled = [a for a in artifacts if a.path.endswith("_reconciled_results.json")]
+        if reconciled:
+            artifacts = reconciled
+            lines += ["Cobertura y filas reconciliadas contra assessments aceptados por MLflow; el artefacto original se conserva.", ""]
+        for artifact in artifacts:
             if artifact.path.endswith("_results.json"):
                 path = client.download_artifacts(run.info.run_id, artifact.path)
                 rows = json.loads(Path(path).read_text(encoding="utf-8"))

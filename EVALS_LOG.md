@@ -12,8 +12,8 @@ http://127.0.0.1:5000, tracking SQLite en volumen independiente.
 
 | Corrida | duplicate_decision_exact | short_circuit_strategy | dedup_rationale_groundedness | Cobertura juez |
 |---|---:|---:|---:|---:|
-| dedup_heuristic_baseline | 0.75 | 0.0 | 0.5 | 4/8 |
-| dedup_langgraph_agent | en curso | en curso | en curso | en curso |
+| dedup_heuristic_baseline | 0.75 | 0.0 | 0.6666666666666666 | 6/8 |
+| dedup_langgraph_agent | 1.0 | 1.0 | 1.0 | 3/8 |
 
 La exactitud mide la decisión booleana; los IDs propuestos y golden están en
 las filas para inspección adicional. Un cero de contrato baseline es esperable:
@@ -27,6 +27,14 @@ baseline/agente con ese juez, sin volver a ejecutar clasificaciones. La tabla
 principal muestra las últimas corridas terminadas; no comparar medias de jueces
 distintos como si fueran una única condición experimental. La cobertura
 determina cuántos juicios sustentan cada media; los errores no son no.
+La auditoría posterior detectó que una devolución tardía se contó en el
+observador aunque MLflow ya había marcado timeout. La cobertura autoritativa
+del baseline es **6/8**, no 7/8; la del agente es **3/8**. La media 2/3 del
+baseline y 1 del agente solo describen esos subconjuntos aceptados. Los
+artefactos originales y la métrica original permanecen intactos; los archivos
+reconciled y la métrica adicional judge_rows_measured_authoritative documentan
+la corrección. Los runners ahora derivan cobertura y filas de result_df aceptado
+por MLflow, evitando contar callbacks tardíos como valoraciones válidas.
 La configuración de reintentos se revisó contra el SDK instalado: cero aplica
 al harness, mientras el adaptador nativo Gemini conserva diez reintentos y
 timeout HTTP de 300 s. El parámetro inicial judge_retries=0 tenía ese alcance
@@ -61,6 +69,9 @@ golden ni veredictos del juez, en [REVISION_HUMANA](./evals/REVISION_HUMANA.md).
 La predicción evaluada quedó congelada antes de solicitar la revisión, corrida
 `269a43d524074d3088f5c33d16c47cdf`. El JSON de calibración conserva null hasta
 recibir respuestas humanas explícitas. Codex no sustituye al revisor humano.
+El usuario remitió diez valoraciones presentadas como sugerencias de apoyo.
+Se conservaron con esa condición en la evidencia y se solicitó confirmar su
+adopción como revisión personal antes de incorporarlas a la matriz humana.
 
 | Caso | Severidad / equipo agente | Humano | Juez | Acuerdo | Comentario crítico |
 |---|---|---|---|---|---|
@@ -135,56 +146,57 @@ cachedir: .pytest_cache
 rootdir: C:\Users\USER\Documents\2026-2\POSGRADO UNAL\ISIA\incidentops-semana3
 configfile: pyproject.toml
 plugins: anyio-4.16.0, langsmith-0.14.17
-collecting ... collected 44 items
+collecting ... collected 45 items
 
 tests/test_incidentops.py::TriageTests::test_new_ids_and_urgency PASSED  [  2%]
 tests/test_incidentops.py::TriageTests::test_samples 
 tests/test_incidentops.py::TriageTests::test_samples PASSED              [  4%]
 tests/test_incidentops.py::SLATests::test_calendar_cases 
 tests/test_incidentops.py::SLATests::test_calendar_cases PASSED          [  6%]
-tests/test_incidentops.py::SLATests::test_invalid_and_rounding PASSED    [  9%]
+tests/test_incidentops.py::SLATests::test_invalid_and_rounding PASSED    [  8%]
 tests/test_incidentops.py::SLATests::test_threshold_and_breach PASSED    [ 11%]
 tests/test_spec_001_triage.py::test_bdd_api_valid PASSED                 [ 13%]
 tests/test_spec_001_triage.py::test_bdd_api_empty PASSED                 [ 15%]
-tests/test_spec_001_triage.py::test_bdd_cli_valid PASSED                 [ 18%]
+tests/test_spec_001_triage.py::test_bdd_cli_valid PASSED                 [ 17%]
 tests/test_spec_001_triage.py::test_bdd_cli_empty PASSED                 [ 20%]
 tests/test_spec_002_summary.py::test_summary_active_filtered_and_empty PASSED [ 22%]
-tests/test_spec_003_lifecycle_sla.py::test_create_duplicate_and_sla PASSED [ 25%]
-tests/test_spec_003_lifecycle_sla.py::test_cli_create_then_sla_and_duplicate PASSED [ 27%]
-tests/test_spec_003_lifecycle_sla.py::test_upgrade_legacy_sqlite_schema PASSED [ 29%]
+tests/test_spec_003_lifecycle_sla.py::test_create_duplicate_and_sla PASSED [ 24%]
+tests/test_spec_003_lifecycle_sla.py::test_cli_create_then_sla_and_duplicate PASSED [ 26%]
+tests/test_spec_003_lifecycle_sla.py::test_upgrade_legacy_sqlite_schema PASSED [ 28%]
 tests/test_spec_003_lifecycle_sla.py::test_aware_sla_reference_and_invalid_mixed PASSED [ 31%]
-tests/test_spec_003_lifecycle_sla.py::test_summary_aware_default_time PASSED [ 34%]
-tests/test_spec_004_runtime_health.py::test_health_and_factory PASSED    [ 36%]
-tests/test_spec_005_triage_agent.py::test_agent_retrieves_and_classifies PASSED [ 38%]
+tests/test_spec_003_lifecycle_sla.py::test_summary_aware_default_time PASSED [ 33%]
+tests/test_spec_004_runtime_health.py::test_health_and_factory PASSED    [ 35%]
+tests/test_spec_005_triage_agent.py::test_agent_retrieves_and_classifies PASSED [ 37%]
 tests/test_spec_005_triage_agent.py::test_model_failure_falls_back PASSED [ 40%]
-tests/test_spec_005_triage_agent.py::test_factory_fallback_and_mcp PASSED [ 43%]
-tests/test_spec_005_triage_agent.py::test_invalid_model_response_falls_back PASSED [ 45%]
-tests/test_spec_005_triage_agent.py::test_failed_search_still_classifies PASSED [ 47%]
-tests/test_spec_005_triage_agent.py::test_blank_input_does_not_call_classifier PASSED [ 50%]
-tests/test_spec_005_triage_agent.py::test_agent_contract_parity_rest_cli_mcp PASSED [ 52%]
-tests/test_week3_mcp_and_dedup_agent.py::test_mcp_stdio_lists_and_triages_without_key PASSED [ 54%]
-tests/test_week3_mcp_and_dedup_agent.py::test_duplicate_agent_retrieve_and_verify PASSED [ 56%]
-tests/test_week4_dedup_evals.py::test_eight_dedup_cases_are_prepared_benchmark_not_claimed_class_transcript PASSED [ 59%]
-tests/test_week4_dedup_evals.py::test_duplicate_scorers_and_short_circuit PASSED [ 61%]
-tests/test_week4_dedup_evals.py::test_instrumentation_records_real_model_rationale_without_changing_runtime_contract PASSED [ 63%]
-tests/test_week4_dedup_evals.py::test_no_candidates_never_invokes_verifier PASSED [ 65%]
+tests/test_spec_005_triage_agent.py::test_factory_fallback_and_mcp PASSED [ 42%]
+tests/test_spec_005_triage_agent.py::test_invalid_model_response_falls_back PASSED [ 44%]
+tests/test_spec_005_triage_agent.py::test_failed_search_still_classifies PASSED [ 46%]
+tests/test_spec_005_triage_agent.py::test_blank_input_does_not_call_classifier PASSED [ 48%]
+tests/test_spec_005_triage_agent.py::test_agent_contract_parity_rest_cli_mcp PASSED [ 51%]
+tests/test_week3_mcp_and_dedup_agent.py::test_mcp_stdio_lists_and_triages_without_key PASSED [ 53%]
+tests/test_week3_mcp_and_dedup_agent.py::test_duplicate_agent_retrieve_and_verify PASSED [ 55%]
+tests/test_week4_dedup_evals.py::test_eight_dedup_cases_are_prepared_benchmark_not_claimed_class_transcript PASSED [ 57%]
+tests/test_week4_dedup_evals.py::test_duplicate_scorers_and_short_circuit PASSED [ 60%]
+tests/test_week4_dedup_evals.py::test_instrumentation_records_real_model_rationale_without_changing_runtime_contract PASSED [ 62%]
+tests/test_week4_dedup_evals.py::test_no_candidates_never_invokes_verifier PASSED [ 64%]
+tests/test_week4_judge_reporting.py::test_timeout_is_unmeasured_even_if_a_background_judge_later_returns PASSED [ 66%]
 tests/test_week4_rejudge.py::test_rejudge_preserves_frozen_predictions_and_records_model PASSED [ 68%]
-tests/test_week4_triage_evals.py::test_golden_ten_cases_cover_severities_and_teams PASSED [ 70%]
-tests/test_week4_triage_evals.py::test_exact_scorers_positive_negative_and_strict_contract PASSED [ 72%]
+tests/test_week4_triage_evals.py::test_golden_ten_cases_cover_severities_and_teams PASSED [ 71%]
+tests/test_week4_triage_evals.py::test_exact_scorers_positive_negative_and_strict_contract PASSED [ 73%]
 tests/test_week4_triage_evals.py::test_judge_configuration_offline_and_no_positive_fallback PASSED [ 75%]
 tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@localhost:5432/incidentops] PASSED [ 77%]
-tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@localhost:5433/incidentops] PASSED [ 79%]
-tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@evil:5433/incidentops_eval] PASSED [ 81%]
+tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@localhost:5433/incidentops] PASSED [ 80%]
+tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@evil:5433/incidentops_eval] PASSED [ 82%]
 tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@localhost:5433/incidentops_eval_fake] PASSED [ 84%]
 tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@localhost:5432/incidentops?application_name=incidentops_eval] PASSED [ 86%]
 tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[] PASSED [ 88%]
-tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[sqlite:///incidentops_eval] PASSED [ 90%]
+tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[sqlite:///incidentops_eval] PASSED [ 91%]
 tests/test_week4_triage_evals.py::test_destination_guard_rejects_before_connect[postgresql://u:p@localhost:5433/incidentops_eval?host=production&dbname=incidentops] PASSED [ 93%]
 tests/test_week4_triage_evals.py::test_destination_accepts_only_dedicated_eval_endpoint PASSED [ 95%]
 tests/test_week4_triage_evals.py::test_comparison_has_two_real_names_and_does_not_copy_golden PASSED [ 97%]
 tests/test_week4_triage_evals.py::test_calibration_requires_ten_human_and_judge_verdicts PASSED [100%]
 
-=================== 44 passed, 17 subtests passed in 32.15s ===================
+=================== 45 passed, 17 subtests passed in 36.67s ===================
 
 ```
 
@@ -192,10 +204,12 @@ tests/test_week4_triage_evals.py::test_calibration_requires_ten_human_and_judge_
 
 - `triage_rules_baseline`: `e933a71afc504e268b7f8c97d6182112`, juez omitido: `False`, cobertura `10`.
 - `triage_langgraph_agent`: `269a43d524074d3088f5c33d16c47cdf`, juez omitido: `False`, cobertura `10`.
-- `dedup_heuristic_baseline`: `5c36f882f1df45b787a1d8be4f002b28`, juez omitido: `False`, cobertura `4`.
+- `dedup_heuristic_baseline`: `4771805f5d95424abdb92f5a353890a6`, juez omitido: `False`, cobertura `6`.
+- `dedup_langgraph_agent`: `515d04ff2166464995faccaa07f32000`, juez omitido: `False`, cobertura `3`.
 
 La verificación inicial de 43 pruebas se preserva; la ampliación final incorpora
-la prueba de congelación de predicciones: 44 pruebas y 17 subpruebas aprobadas.
+la congelación de predicciones y el descarte de respuestas tardías: 45 pruebas
+y 17 subpruebas aprobadas. Las ejecuciones anteriores se conservan.
 Las salidas completas están en [comparaciones_consola](./evidencia/semana4/comparaciones_consola.md).
 El inspector exporta corridas, parámetros, métricas y filas originales a
 [triage_report](./evals/triage_report.md) y [dedup_report](./evals/dedup_report.md).
@@ -205,6 +219,6 @@ Los IDs y artefactos permiten contrastar los agregados sin reejecutar Gemini.
 
 ## Estado y pendientes reales
 
-La reevaluación de deduplicación todavía está ejecutándose. **Pendiente obligatorio:** diez veredictos humanos reales y su matriz. No se marca completa la entrega ni se publica semana-4 sin esta revisión.
+Las cuatro condiciones reales y la reevaluación de deduplicación finalizaron. **Pendiente obligatorio:** diez veredictos humanos reales y su matriz. No se marca completa la entrega ni se publica semana-4 sin esta revisión.
 No se repitió context_audit; sus mediciones históricas conservan alcance y fecha.
 Las etiquetas publicadas semana-2 y semana-3 permanecen intactas.

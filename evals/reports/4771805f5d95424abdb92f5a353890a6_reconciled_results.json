@@ -1,0 +1,246 @@
+[
+  {
+    "inputs": {
+      "case_id": "DEDUP-01",
+      "incident_id": "DEDUP-01",
+      "raw_text": "El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos."
+    },
+    "expectations": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-PAY"
+      ],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-PAY"
+      ],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave payments-gateway:gateway_502; coincidencias abiertas: ['EVAL-SEED-PAY'].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.061999999976251274
+    },
+    "judge": {
+      "case_id": "DEDUP-01",
+      "judge_verdict": "no",
+      "judge_rationale": "La decisión marca duplicidad basándose únicamente en una coincidencia heurística de clave ('payments-gateway:gateway_502') sin candidatos recuperados en 'retrieved_incidents' ni análisis semántico que distinga si se trata del mismo incidente específico o solo un tema similar, contradiciendo el criterio de que una clave exacta no demuestra equivalencia semántica.",
+      "error": null
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-02",
+      "incident_id": "DEDUP-02",
+      "raw_text": "El checkout sigue sin cobrar tarjetas a los comercios; es la interrupción de pagos que ya reportaron."
+    },
+    "expectations": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-PAY"
+      ],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave payments-gateway:payment_failure; coincidencias abiertas: [].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.01600000000325963
+    },
+    "judge": {
+      "case_id": "DEDUP-02",
+      "judge_verdict": "yes",
+      "judge_rationale": "Al no haber candidatos abiertos recuperados ([]), la decisión de no duplicidad y el cortocircuito heurístico son válidos y están explicados de forma consistente sin inventar identificadores ni causas ajenas.",
+      "error": null
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-03",
+      "incident_id": "DEDUP-03",
+      "raw_text": "Mi cuenta está bloqueada por intentos de contraseña incorrecta."
+    },
+    "expectations": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-AUTH"
+      ],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-AUTH"
+      ],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave auth-identity:account_access; coincidencias abiertas: ['EVAL-SEED-AUTH'].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.01600000000325963
+    },
+    "judge": {
+      "case_id": "DEDUP-03",
+      "judge_verdict": "no",
+      "judge_rationale": "La decisión marca duplicidad basándose únicamente en una coincidencia heurística de clave ('auth-identity:account_access'), sin candidatos recuperados ni análisis semántico que distinga si se trata del mismo incidente o de un simple tema recurrente/similar.",
+      "error": null
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-04",
+      "incident_id": "DEDUP-04",
+      "raw_text": "Los reportes históricos otra vez demoran varios segundos."
+    },
+    "expectations": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave reporting-api:large_dataset_latency; coincidencias abiertas: [].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.015000000013969839
+    },
+    "judge": {
+      "case_id": "DEDUP-04",
+      "judge_verdict": null,
+      "judge_rationale": null,
+      "error": "Scorer 'dedup_rationale_groundedness' timed out after 300 seconds. Set a longer timeout with `@scorer(timeout=...)`, or `timeout=0` to disable the timeout."
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-05",
+      "incident_id": "DEDUP-05",
+      "raw_text": "Solicito cambiar el botón CSV de gris a verde."
+    },
+    "expectations": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave frontend-ui:visual_change; coincidencias abiertas: [].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.030999999959021807
+    },
+    "judge": {
+      "case_id": "DEDUP-05",
+      "judge_verdict": "yes",
+      "judge_rationale": "La decisión de no duplicado se fundamenta correctamente en la ausencia de candidatos abiertos (coincidencias abiertas: []). El sistema operó mediante una regla heurística determinista sin invocar al verificador debido a este cortocircuito válido, sin inventar IDs ni causas.",
+      "error": null
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-06",
+      "incident_id": "EVAL-SEED-PAY",
+      "raw_text": "El procesador devuelve 502 al cobrar tarjetas."
+    },
+    "expectations": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave payments-gateway:gateway_502; coincidencias abiertas: [].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.01600000000325963
+    },
+    "judge": {
+      "case_id": "DEDUP-06",
+      "judge_verdict": "yes",
+      "judge_rationale": "El sistema determina correctamente que no es duplicado al no existir incidentes candidatos recuperados (coincidencias abiertas vacías). La instrucción especifica que ante la ausencia de candidatos es válido no invocar al verificador y documentar dicho cortocircuito heurístico sin inventar datos.",
+      "error": null
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-07",
+      "incident_id": "DEDUP-07",
+      "raw_text": "Ingress de producción tiene timeouts en el 35% de peticiones."
+    },
+    "expectations": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave reporting-api:unclassified; coincidencias abiertas: [].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.01600000000325963
+    },
+    "judge": {
+      "case_id": "DEDUP-07",
+      "judge_verdict": "yes",
+      "judge_rationale": "La decisión de no duplicidad se fundamenta correctamente en la ausencia de candidatos abiertos (coincidencias abiertas: []), lo cual justifica el cortocircuito sin invocar modelos adicionales. No se inventan causas ni identificadores y la explicación es coherente con el resultado y la estrategia heurística empleada.",
+      "error": null
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-08",
+      "incident_id": "DEDUP-08",
+      "raw_text": "El PostgreSQL primario tiene el pool al 95% y consultas con timeout."
+    },
+    "expectations": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-DB"
+      ],
+      "expected_agent_strategy": "semantic"
+    },
+    "outputs": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "strategy": "heuristic_baseline",
+      "rationale": "Comparación exacta de la clave database-cluster:connection_saturation; coincidencias abiertas: [].",
+      "retrieved_incidents": [],
+      "model_calls": 0,
+      "rationale_origin": "deterministic_rule",
+      "model_error": null,
+      "duration_seconds": 0.0470000000204891
+    },
+    "judge": {
+      "case_id": "DEDUP-08",
+      "judge_verdict": null,
+      "judge_rationale": null,
+      "error": "Scorer 'dedup_rationale_groundedness' timed out after 300 seconds. Set a longer timeout with `@scorer(timeout=...)`, or `timeout=0` to disable the timeout."
+    }
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "run_id": "515d04ff2166464995faccaa07f32000",
+  "run_name": "dedup_langgraph_agent",
+  "metrics": {
+    "duplicate_decision_exact/mean": 1.0,
+    "short_circuit_strategy/mean": 1.0,
+    "dedup_rationale_groundedness/mean": 1.0
+  },
+  "judge_model": "gemini-3.7-flash",
+  "predictions_source_run": "833e87b9d006432aa3678380c6deeb7b",
+  "predictions": "reports/515d04ff2166464995faccaa07f32000_predictions.json",
+  "results": "reports/515d04ff2166464995faccaa07f32000_reconciled_results.json",
+  "judge_measured": 3,
+  "judge_skipped": false,
+  "observer_judge_measured_original": 3,
+  "coverage_source": "accepted MLflow trace assessments"
+}

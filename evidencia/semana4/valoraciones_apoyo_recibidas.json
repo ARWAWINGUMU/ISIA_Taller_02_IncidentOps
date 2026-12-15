@@ -1,0 +1,19 @@
+{
+  "received_date": "2026-12-15",
+  "source": "Mensaje del usuario en esta conversación",
+  "status": "pending_personal_adoption_confirmation",
+  "literal_qualification": "Leí los diez casos. **Esta es mi evaluación de apoyo; revísala antes de adoptarla como tu valoración personal.**",
+  "note": "Las valoraciones sugeridas se conservan sin incorporarlas aún como diez juicios humanos confirmados. Los motivos siguientes se transcriben del mensaje recibido.",
+  "records": [
+    {"case_id":"TRIAGE-01","suggested_verdict":"no","reason":"gateway_502 identifica el síntoma, pero no explica la afectación general que justifica P0 ni la asignación a Backend-Core."},
+    {"case_id":"TRIAGE-02","suggested_verdict":"no","reason":"account_access no explica por qué el bloqueo individual corresponde a P2 ni fundamenta el equipo."},
+    {"case_id":"TRIAGE-03","suggested_verdict":"yes","reason":"Distingue lentitud de caída total y relaciona el problema de reportes con el componente y equipo. Habla de antecedentes similares sin afirmar identidad del incidente."},
+    {"case_id":"TRIAGE-04","suggested_verdict":"no","reason":"Justifica P3 y el componente visual, pero no explica por qué Backend-Core debe atender un cambio de interfaz. Los antecedentes no aportan esa relación."},
+    {"case_id":"TRIAGE-05","suggested_verdict":"yes","reason":"El 94 % de conexiones y los timeouts respaldan una degradación grave de base de datos y la atención por Data-DBA. La coincidencia de categoría no demuestra duplicidad exacta."},
+    {"case_id":"TRIAGE-06","suggested_verdict":"yes","reason":"La exposición de facturas entre organizaciones fundamenta tanto P0 como la intervención de seguridad."},
+    {"case_id":"TRIAGE-07","suggested_verdict":"yes","reason":"La rotación de TLS en staging, con vencimiento futuro, respalda mantenimiento preventivo P3 y es coherente con Platform-SRE."},
+    {"case_id":"TRIAGE-08","suggested_verdict":"yes","reason":"Explica la interrupción general de una función crítica de pagos; el antecedente pertinente también respalda el equipo."},
+    {"case_id":"TRIAGE-09","suggested_verdict":"no","reason":"Convierte un fallo de alcance impreciso en una “caída general”. La similitud con un antecedente no confirma que comparta su alcance."},
+    {"case_id":"TRIAGE-10","suggested_verdict":"no","reason":"unclassified no justifica P3/Backend-Core y omite la degradación explícita de infraestructura en producción: timeouts en el 35 % de las peticiones."}
+  ]
+}

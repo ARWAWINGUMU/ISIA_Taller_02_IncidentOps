@@ -1,0 +1,15 @@
+{
+  "run_id": "4771805f5d95424abdb92f5a353890a6",
+  "run_name": "dedup_heuristic_baseline",
+  "metrics": {
+    "duplicate_decision_exact/mean": 0.75,
+    "short_circuit_strategy/mean": 0.0,
+    "dedup_rationale_groundedness/mean": 0.6666666666666666
+  },
+  "judge_model": "gemini-3.7-flash",
+  "predictions_source_run": "5c36f882f1df45b787a1d8be4f002b28",
+  "predictions": "reports/4771805f5d95424abdb92f5a353890a6_predictions.json",
+  "results": "reports/4771805f5d95424abdb92f5a353890a6_results.json",
+  "judge_measured": 7,
+  "judge_skipped": false
+}

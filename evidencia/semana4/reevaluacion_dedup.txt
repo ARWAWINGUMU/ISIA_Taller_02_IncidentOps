@@ -5,3 +5,43 @@ Evaluating:  12%|█▎        | 1/8 [Elapsed: 01:13, Remaining: 08:35]
 Evaluating:  25%|██▌       | 2/8 [Elapsed: 04:10, Remaining: 12:30]
 Evaluating:  38%|███▊      | 3/8 [Elapsed: 08:08, Remaining: 13:33]2026/12/15 15:46:07 WARNING mlflow.genai.scorers.base: Scorer 'dedup_rationale_groundedness' timed out after 300 seconds.
 
+Evaluating:  50%|█████     | 4/8 [Elapsed: 13:09, Remaining: 13:09]
+Evaluating:  62%|██████▎   | 5/8 [Elapsed: 15:34, Remaining: 09:20]
+Evaluating:  75%|███████▌  | 6/8 [Elapsed: 19:43, Remaining: 06:34]
+Evaluating:  88%|████████▊ | 7/8 [Elapsed: 20:37, Remaining: 02:56]2026/12/15 15:58:37 WARNING mlflow.genai.scorers.base: Scorer 'dedup_rationale_groundedness' timed out after 300 seconds.
+
+Evaluating: 100%|██████████| 8/8 [Elapsed: 25:38, Remaining: 00:00]
+Evaluating: 100%|██████████| 8/8 [Elapsed: 25:38, Remaining: 00:00] [predict_fn: 0%, scorers: 100%]
+Evaluating: 100%|██████████| 8/8 [Elapsed: 25:38, Remaining: 00:00] [predict_fn: 0%, scorers: 100%]
+2026/12/15 15:58:38 WARNING mlflow.genai.evaluation.harness: Some scorer invocations failed during evaluation. Failure summary: 'dedup_rationale_groundedness': 2/8 failed. Check individual trace assessments for detailed error messages.
+
+✨ Evaluation completed.
+
+Metrics and evaluation results are logged to the MLflow run:
+  Run name: [94mdedup_heuristic_baseline[0m
+  Run ID: [94m4771805f5d95424abdb92f5a353890a6[0m
+View the evaluation results at [93mhttp://127.0.0.1:5000/#/experiments/2/evaluation-runs?selectedRunUuid=4771805f5d95424abdb92f5a353890a6[0m
+
+{"run_id": "4771805f5d95424abdb92f5a353890a6", "run_name": "dedup_heuristic_baseline", "metrics": {"duplicate_decision_exact/mean": 0.75, "short_circuit_strategy/mean": 0.0, "dedup_rationale_groundedness/mean": 0.6666666666666666}, "judge_model": "gemini-3.7-flash", "predictions_source_run": "5c36f882f1df45b787a1d8be4f002b28", "predictions": "reports/4771805f5d95424abdb92f5a353890a6_predictions.json", "results": "reports/4771805f5d95424abdb92f5a353890a6_results.json", "judge_measured": 7, "judge_skipped": false}
+
+Evaluating:   0%|          | 0/8 [Elapsed: 00:00, Remaining: ?]
+Evaluating:  12%|█▎        | 1/8 [Elapsed: 03:20, Remaining: 23:24]
+Evaluating:  25%|██▌       | 2/8 [Elapsed: 07:35, Remaining: 22:46]
+Evaluating:  38%|███▊      | 3/8 [Elapsed: 08:49, Remaining: 14:42]
+Evaluating:  50%|█████     | 4/8 [Elapsed: 11:56, Remaining: 11:56]
+Evaluating:  62%|██████▎   | 5/8 [Elapsed: 16:20, Remaining: 09:48]
+Evaluating:  75%|███████▌  | 6/8 [Elapsed: 19:26, Remaining: 06:28]
+Evaluating:  88%|████████▊ | 7/8 [Elapsed: 22:32, Remaining: 03:13]
+Evaluating: 100%|██████████| 8/8 [Elapsed: 26:56, Remaining: 00:00]
+Evaluating: 100%|██████████| 8/8 [Elapsed: 26:56, Remaining: 00:00] [predict_fn: 0%, scorers: 100%]
+Evaluating: 100%|██████████| 8/8 [Elapsed: 26:56, Remaining: 00:00] [predict_fn: 0%, scorers: 100%]
+2026/12/15 16:25:38 WARNING mlflow.genai.evaluation.harness: Some scorer invocations failed during evaluation. Failure summary: 'dedup_rationale_groundedness': 5/8 failed. Check individual trace assessments for detailed error messages.
+
+✨ Evaluation completed.
+
+Metrics and evaluation results are logged to the MLflow run:
+  Run name: [94mdedup_langgraph_agent[0m
+  Run ID: [94m515d04ff2166464995faccaa07f32000[0m
+View the evaluation results at [93mhttp://127.0.0.1:5000/#/experiments/2/evaluation-runs?selectedRunUuid=515d04ff2166464995faccaa07f32000[0m
+
+{"run_id": "515d04ff2166464995faccaa07f32000", "run_name": "dedup_langgraph_agent", "metrics": {"duplicate_decision_exact/mean": 1.0, "short_circuit_strategy/mean": 1.0, "dedup_rationale_groundedness/mean": 1.0}, "judge_model": "gemini-3.7-flash", "predictions_source_run": "833e87b9d006432aa3678380c6deeb7b", "predictions": "reports/515d04ff2166464995faccaa07f32000_predictions.json", "results": "reports/515d04ff2166464995faccaa07f32000_results.json", "judge_measured": 3, "judge_skipped": false}

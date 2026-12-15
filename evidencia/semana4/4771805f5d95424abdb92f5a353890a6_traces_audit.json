@@ -1,0 +1,1480 @@
+[
+  {
+    "info": {
+      "trace_id": "tr-6e3b3dc6f2fdb0053ea6481b1ba46650",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T20:52:43.158Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 2968, \"num_spans\": 1, \"max\": 1021, \"p25\": 1021, \"p50\": 1021, \"p75\": 1021}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-08\", \"incident_id\": \"DEDUP-08\", \"raw_text\": \"El PostgreSQL primario tiene el pool al 95% y consultas con timeout.\"}",
+        "mlflow.sourceRun": "4771805f5d95424abdb92f5a353890a6",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave database-cluster:connection_saturation; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rational...",
+        "mlflow.trace.sizeBytes": "2968",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-9ee39378bac94cc2976e8d0a5454567e",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-6e3b3dc6f2fdb0053ea6481b1ba46650",
+          "span_id": "75d55b650a818c39",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:53:37.285Z",
+          "last_update_time": "2026-12-15T20:53:37.285Z",
+          "feedback": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-5a3b1c7bac344ad99592ce552d50c5ca",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-6e3b3dc6f2fdb0053ea6481b1ba46650",
+          "span_id": "75d55b650a818c39",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:53:37.291Z",
+          "last_update_time": "2026-12-15T20:53:37.291Z",
+          "feedback": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-97fd116e1b074f809491f495b479db7e",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-6e3b3dc6f2fdb0053ea6481b1ba46650",
+          "span_id": "75d55b650a818c39",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "dedup_rationale_groundedness"
+          },
+          "create_time": "2026-12-15T20:58:37.306Z",
+          "last_update_time": "2026-12-15T20:58:37.306Z",
+          "feedback": {
+            "value": null,
+            "error": {
+              "error_code": "SCORER_ERROR",
+              "error_message": "Scorer 'dedup_rationale_groundedness' timed out after 300 seconds. Set a longer timeout with `@scorer(timeout=...)`, or `timeout=0` to disable the timeout.",
+              "stack_trace": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 996, in run_scorer\n    value = call_with_retry(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py\", line 248, in call_with_retry\n    result = fn()\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 966, in _invoke_scorer\n    return scorer_func(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 989, in run\n    return self._run_with_timeout(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1089, in _run_with_timeout\n    raise MlflowTimeoutError(\nmlflow.utils.timeout.MlflowTimeoutError: Scorer 'dedup_rationale_groundedness' timed out after 300 seconds. Set a longer timeout with `@scorer(timeout=...)`, or `timeout=0` to disable the timeout.\n"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-c81aab5a89294447832c9cbb3af86e2c",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-6e3b3dc6f2fdb0053ea6481b1ba46650",
+          "span_id": "75d55b650a818c39",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:58:37.344Z",
+          "last_update_time": "2026-12-15T20:58:37.344Z",
+          "expectation": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-3213bb999a2d418ca7283da8b9d94c48",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-6e3b3dc6f2fdb0053ea6481b1ba46650",
+          "span_id": "75d55b650a818c39",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:58:37.344Z",
+          "last_update_time": "2026-12-15T20:58:37.344Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[\"EVAL-SEED-DB\"]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-5072fd052b884cc59e50ec18dbbd452a",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-6e3b3dc6f2fdb0053ea6481b1ba46650",
+          "span_id": "75d55b650a818c39",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:58:37.344Z",
+          "last_update_time": "2026-12-15T20:58:37.344Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "7f03fcb67720db74f85595e34d45bbf27a0c92bf512d9b34f82d106d213c0c45",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-6e3b3dc6f2fdb0053ea6481b1ba46650/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-08\", \"incident_id\": \"DEDUP-08\", \"raw_text\": \"El PostgreSQL primario tiene el pool al 95% y consultas con timeout.\"}",
+      "response_preview": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave database-cluster:connection_saturation; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.0470000000204891}",
+      "execution_duration_ms": 2
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "bjs9xvL9sAU+pkgbG6RmUA==",
+          "span_id": "ddVbZQqBjDk=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797367963158667600,
+          "end_time_unix_nano": 1797367963161384800,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-6e3b3dc6f2fdb0053ea6481b1ba46650\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-08\", \"incident_id\": \"DEDUP-08\", \"raw_text\": \"El PostgreSQL primario tiene el pool al 95% y consultas con timeout.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave database-cluster:connection_saturation; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.0470000000204891}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-5e87f43eeae15a00ac0f6cb2c345bf95",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T20:48:33.612Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 2942, \"num_spans\": 1, \"max\": 1008, \"p25\": 1008, \"p50\": 1008, \"p75\": 1008}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-07\", \"incident_id\": \"DEDUP-07\", \"raw_text\": \"Ingress de producción tiene timeouts en el 35% de peticiones.\"}",
+        "mlflow.sourceRun": "4771805f5d95424abdb92f5a353890a6",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave reporting-api:unclassified; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"...",
+        "mlflow.trace.sizeBytes": "2942",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-8d379cdcdb4745dcbbd6632025bd775b",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-5e87f43eeae15a00ac0f6cb2c345bf95",
+          "span_id": "a20ec8e4813e08a4",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:52:43.138Z",
+          "last_update_time": "2026-12-15T20:52:43.138Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-1b8cfeda006440e3a0de3cb01b41852c",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-5e87f43eeae15a00ac0f6cb2c345bf95",
+          "span_id": "a20ec8e4813e08a4",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:52:43.140Z",
+          "last_update_time": "2026-12-15T20:52:43.140Z",
+          "feedback": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-4315e774c99643239b0a704a6c7a5f96",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-5e87f43eeae15a00ac0f6cb2c345bf95",
+          "span_id": "a20ec8e4813e08a4",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:53:36.907Z",
+          "last_update_time": "2026-12-15T20:53:36.907Z",
+          "feedback": {
+            "value": 1.0
+          },
+          "rationale": "La decisión de no duplicidad se fundamenta correctamente en la ausencia de candidatos abiertos (coincidencias abiertas: []), lo cual justifica el cortocircuito sin invocar modelos adicionales. No se inventan causas ni identificadores y la explicación es coherente con el resultado y la estrategia heurística empleada.",
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "verdict": "yes",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-acdc6f7f7e8c48af9511a636a107b1db",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-5e87f43eeae15a00ac0f6cb2c345bf95",
+          "span_id": "a20ec8e4813e08a4",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:53:36.911Z",
+          "last_update_time": "2026-12-15T20:53:36.911Z",
+          "expectation": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-24828951d47b4625a95d88be70ec2314",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-5e87f43eeae15a00ac0f6cb2c345bf95",
+          "span_id": "a20ec8e4813e08a4",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:53:36.911Z",
+          "last_update_time": "2026-12-15T20:53:36.911Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-86cc2563ca824ecd8aea2f161e7e94f7",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-5e87f43eeae15a00ac0f6cb2c345bf95",
+          "span_id": "a20ec8e4813e08a4",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:53:36.911Z",
+          "last_update_time": "2026-12-15T20:53:36.911Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "d894cd82fc67bb56d52c680b39bd5a5d8cf2af3d45417d1165e2bf155cbe9e2a",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-5e87f43eeae15a00ac0f6cb2c345bf95/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-07\", \"incident_id\": \"DEDUP-07\", \"raw_text\": \"Ingress de producción tiene timeouts en el 35% de peticiones.\"}",
+      "response_preview": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave reporting-api:unclassified; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.01600000000325963}",
+      "execution_duration_ms": 4
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "Xof0PurhWgCsD2yyw0W/lQ==",
+          "span_id": "og7I5IE+CKQ=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797367713612606400,
+          "end_time_unix_nano": 1797367713617551200,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-5e87f43eeae15a00ac0f6cb2c345bf95\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-07\", \"incident_id\": \"DEDUP-07\", \"raw_text\": \"Ingress de producción tiene timeouts en el 35% de peticiones.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave reporting-api:unclassified; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.01600000000325963}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-24555e87839696b7062dc01e870f5a9c",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T20:46:08.562Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 2900, \"num_spans\": 1, \"max\": 995, \"p25\": 995, \"p50\": 995, \"p75\": 995}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-06\", \"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas.\"}",
+        "mlflow.sourceRun": "4771805f5d95424abdb92f5a353890a6",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave payments-gateway:gateway_502; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\":...",
+        "mlflow.trace.sizeBytes": "2900",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-6845b962bdfc400394132d040fa87ef7",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-24555e87839696b7062dc01e870f5a9c",
+          "span_id": "30a42d0bdb99b46b",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:48:33.621Z",
+          "last_update_time": "2026-12-15T20:48:33.621Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-10f1d42dfdbf462e81229dadc03eeaeb",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-24555e87839696b7062dc01e870f5a9c",
+          "span_id": "30a42d0bdb99b46b",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:48:33.644Z",
+          "last_update_time": "2026-12-15T20:48:33.644Z",
+          "feedback": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-92bd8e9a643e4cf48eaad8beed9b589f",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-24555e87839696b7062dc01e870f5a9c",
+          "span_id": "30a42d0bdb99b46b",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:52:42.456Z",
+          "last_update_time": "2026-12-15T20:52:42.456Z",
+          "feedback": {
+            "value": 1.0
+          },
+          "rationale": "El sistema determina correctamente que no es duplicado al no existir incidentes candidatos recuperados (coincidencias abiertas vacías). La instrucción especifica que ante la ausencia de candidatos es válido no invocar al verificador y documentar dicho cortocircuito heurístico sin inventar datos.",
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "verdict": "yes",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-d5e6778a650f4b40951132f6b59a5eb8",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-24555e87839696b7062dc01e870f5a9c",
+          "span_id": "30a42d0bdb99b46b",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:52:42.469Z",
+          "last_update_time": "2026-12-15T20:52:42.469Z",
+          "expectation": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-cb651a1050814aa8b22c6db0233371af",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-24555e87839696b7062dc01e870f5a9c",
+          "span_id": "30a42d0bdb99b46b",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:52:42.469Z",
+          "last_update_time": "2026-12-15T20:52:42.469Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-fb04a697adc4455caab4392c816ceb50",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-24555e87839696b7062dc01e870f5a9c",
+          "span_id": "30a42d0bdb99b46b",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:52:42.469Z",
+          "last_update_time": "2026-12-15T20:52:42.469Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "b5c952c893ca4f44ba045439baf1f5f1695ba604b31065338961882482350134",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-24555e87839696b7062dc01e870f5a9c/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-06\", \"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas.\"}",
+      "response_preview": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave payments-gateway:gateway_502; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.01600000000325963}",
+      "execution_duration_ms": 8
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "JFVeh4OWlrcGLcAehw9anA==",
+          "span_id": "MKQtC9uZtGs=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797367568562470200,
+          "end_time_unix_nano": 1797367568571383900,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-24555e87839696b7062dc01e870f5a9c\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-06\", \"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave payments-gateway:gateway_502; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.01600000000325963}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-a276b1c0867b420340c57c57213b4d4c",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T20:41:07.786Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 2897, \"num_spans\": 1, \"max\": 993, \"p25\": 993, \"p50\": 993, \"p75\": 993}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-05\", \"incident_id\": \"DEDUP-05\", \"raw_text\": \"Solicito cambiar el botón CSV de gris a verde.\"}",
+        "mlflow.sourceRun": "4771805f5d95424abdb92f5a353890a6",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave frontend-ui:visual_change; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"d...",
+        "mlflow.trace.sizeBytes": "2897",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-222904d674bd46238f73e35e2295388b",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-a276b1c0867b420340c57c57213b4d4c",
+          "span_id": "5b26fb757f7bb16b",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:46:08.574Z",
+          "last_update_time": "2026-12-15T20:46:08.574Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-a5077183be9040049219c22d0c6e3b77",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-a276b1c0867b420340c57c57213b4d4c",
+          "span_id": "5b26fb757f7bb16b",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:46:08.580Z",
+          "last_update_time": "2026-12-15T20:46:08.580Z",
+          "feedback": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-e0a4d03489a8411182f5d8abc5fcac3e",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-a276b1c0867b420340c57c57213b4d4c",
+          "span_id": "5b26fb757f7bb16b",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:48:31.584Z",
+          "last_update_time": "2026-12-15T20:48:31.584Z",
+          "feedback": {
+            "value": 1.0
+          },
+          "rationale": "La decisión de no duplicado se fundamenta correctamente en la ausencia de candidatos abiertos (coincidencias abiertas: []). El sistema operó mediante una regla heurística determinista sin invocar al verificador debido a este cortocircuito válido, sin inventar IDs ni causas.",
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "verdict": "yes",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-2f8c0ec662464761833647ca1136226d",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-a276b1c0867b420340c57c57213b4d4c",
+          "span_id": "5b26fb757f7bb16b",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:48:31.611Z",
+          "last_update_time": "2026-12-15T20:48:31.611Z",
+          "expectation": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-8f78c1d0c7ce4f249f1d1da53a1e9d4b",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-a276b1c0867b420340c57c57213b4d4c",
+          "span_id": "5b26fb757f7bb16b",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:48:31.611Z",
+          "last_update_time": "2026-12-15T20:48:31.611Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-8d4f82015afc48978c25b0de834f0b19",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-a276b1c0867b420340c57c57213b4d4c",
+          "span_id": "5b26fb757f7bb16b",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:48:31.611Z",
+          "last_update_time": "2026-12-15T20:48:31.611Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "aef9deed7f8b5c7a5a41ca5ac5f1116f4b328344bcbe26b3a2707dfa6b9a0cec",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-a276b1c0867b420340c57c57213b4d4c/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-05\", \"incident_id\": \"DEDUP-05\", \"raw_text\": \"Solicito cambiar el botón CSV de gris a verde.\"}",
+      "response_preview": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave frontend-ui:visual_change; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.030999999959021807}",
+      "execution_duration_ms": 3
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "onaxwIZ7QgNAxXxXITtNTA==",
+          "span_id": "Wyb7dX97sWs=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797367267786227900,
+          "end_time_unix_nano": 1797367267790217000,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-a276b1c0867b420340c57c57213b4d4c\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-05\", \"incident_id\": \"DEDUP-05\", \"raw_text\": \"Solicito cambiar el botón CSV de gris a verde.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave frontend-ui:visual_change; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.030999999959021807}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-a8458cd4948f59520169db5c2169cc3d",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T20:37:09.728Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 2948, \"num_spans\": 1, \"max\": 1014, \"p25\": 1014, \"p50\": 1014, \"p75\": 1014}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-04\", \"incident_id\": \"DEDUP-04\", \"raw_text\": \"Los reportes históricos otra vez demoran varios segundos.\"}",
+        "mlflow.sourceRun": "4771805f5d95424abdb92f5a353890a6",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave reporting-api:large_dataset_latency; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_o...",
+        "mlflow.trace.sizeBytes": "2948",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-88e71ba22b33429aa0af27eb6e145277",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-a8458cd4948f59520169db5c2169cc3d",
+          "span_id": "690f5b2ee5ebeeb1",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:41:07.774Z",
+          "last_update_time": "2026-12-15T20:41:07.774Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-09109c32b35e443f91ea300f6fe22ee4",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-a8458cd4948f59520169db5c2169cc3d",
+          "span_id": "690f5b2ee5ebeeb1",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:41:07.775Z",
+          "last_update_time": "2026-12-15T20:41:07.775Z",
+          "feedback": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-7a9279dc55664eacb95af79cf3c2d6c6",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-a8458cd4948f59520169db5c2169cc3d",
+          "span_id": "690f5b2ee5ebeeb1",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "dedup_rationale_groundedness"
+          },
+          "create_time": "2026-12-15T20:46:07.793Z",
+          "last_update_time": "2026-12-15T20:46:07.793Z",
+          "feedback": {
+            "value": null,
+            "error": {
+              "error_code": "SCORER_ERROR",
+              "error_message": "Scorer 'dedup_rationale_groundedness' timed out after 300 seconds. Set a longer timeout with `@scorer(timeout=...)`, or `timeout=0` to disable the timeout.",
+              "stack_trace": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 996, in run_scorer\n    value = call_with_retry(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py\", line 248, in call_with_retry\n    result = fn()\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 966, in _invoke_scorer\n    return scorer_func(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 989, in run\n    return self._run_with_timeout(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1089, in _run_with_timeout\n    raise MlflowTimeoutError(\nmlflow.utils.timeout.MlflowTimeoutError: Scorer 'dedup_rationale_groundedness' timed out after 300 seconds. Set a longer timeout with `@scorer(timeout=...)`, or `timeout=0` to disable the timeout.\n"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-bb22bade92ce447f8587cec91671ec35",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-a8458cd4948f59520169db5c2169cc3d",
+          "span_id": "690f5b2ee5ebeeb1",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:46:07.815Z",
+          "last_update_time": "2026-12-15T20:46:07.815Z",
+          "expectation": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-66e80a734623473f88cf8774087acac4",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-a8458cd4948f59520169db5c2169cc3d",
+          "span_id": "690f5b2ee5ebeeb1",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:46:07.815Z",
+          "last_update_time": "2026-12-15T20:46:07.815Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-d9b0124159154568b3afd54904d69264",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-a8458cd4948f59520169db5c2169cc3d",
+          "span_id": "690f5b2ee5ebeeb1",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:46:07.815Z",
+          "last_update_time": "2026-12-15T20:46:07.815Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "6cf228f4d953c180afec92e156208620fae4f8ef7c4ceaf78e454b1428956a80",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-a8458cd4948f59520169db5c2169cc3d/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-04\", \"incident_id\": \"DEDUP-04\", \"raw_text\": \"Los reportes históricos otra vez demoran varios segundos.\"}",
+      "response_preview": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave reporting-api:large_dataset_latency; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.015000000013969839}",
+      "execution_duration_ms": 3
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "qEWM1JSPWVIBadtcIWnMPQ==",
+          "span_id": "aQ9bLuXr7rE=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797367029728004900,
+          "end_time_unix_nano": 1797367029731513500,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-a8458cd4948f59520169db5c2169cc3d\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-04\", \"incident_id\": \"DEDUP-04\", \"raw_text\": \"Los reportes históricos otra vez demoran varios segundos.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave reporting-api:large_dataset_latency; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.015000000013969839}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-26fad9f3e3c29a1f3fc83b35baee6b55",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T20:34:13.010Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 3031, \"num_spans\": 1, \"max\": 1050, \"p25\": 1050, \"p50\": 1050, \"p75\": 1050}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-03\", \"incident_id\": \"DEDUP-03\", \"raw_text\": \"Mi cuenta está bloqueada por intentos de contraseña incorrecta.\"}",
+        "mlflow.sourceRun": "4771805f5d95424abdb92f5a353890a6",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-AUTH\"], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave auth-identity:account_access; coincidencias abiertas: ['EVAL-SEED-AUTH'].\", \"retrieved_incidents\": [], \"model...",
+        "mlflow.trace.sizeBytes": "3031",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-24f8daacbe7848558e2c97cd74c99e54",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-26fad9f3e3c29a1f3fc83b35baee6b55",
+          "span_id": "aad8055cd3289cde",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:37:09.734Z",
+          "last_update_time": "2026-12-15T20:37:09.734Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-f45d1015583844d4a4b81ef74a0c0ad0",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-26fad9f3e3c29a1f3fc83b35baee6b55",
+          "span_id": "aad8055cd3289cde",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:37:09.736Z",
+          "last_update_time": "2026-12-15T20:37:09.736Z",
+          "feedback": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-110d4f99fb2b40dc9f9a813fdeb90a9a",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-26fad9f3e3c29a1f3fc83b35baee6b55",
+          "span_id": "aad8055cd3289cde",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:41:07.030Z",
+          "last_update_time": "2026-12-15T20:41:07.030Z",
+          "feedback": {
+            "value": 0.0
+          },
+          "rationale": "La decisión marca duplicidad basándose únicamente en una coincidencia heurística de clave ('auth-identity:account_access'), sin candidatos recuperados ni análisis semántico que distinga si se trata del mismo incidente o de un simple tema recurrente/similar.",
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "verdict": "no",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-8756ca4ad54b4f4d90e83681276283ee",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-26fad9f3e3c29a1f3fc83b35baee6b55",
+          "span_id": "aad8055cd3289cde",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:41:07.043Z",
+          "last_update_time": "2026-12-15T20:41:07.043Z",
+          "expectation": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-7679ff0dbc2542b89c09dfe487599fe3",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-26fad9f3e3c29a1f3fc83b35baee6b55",
+          "span_id": "aad8055cd3289cde",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:41:07.043Z",
+          "last_update_time": "2026-12-15T20:41:07.043Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[\"EVAL-SEED-AUTH\"]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-d8b237a928c74f3eb8078d0e8c60fad9",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-26fad9f3e3c29a1f3fc83b35baee6b55",
+          "span_id": "aad8055cd3289cde",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:41:07.043Z",
+          "last_update_time": "2026-12-15T20:41:07.043Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "d6a8e161ba17dd67daf3e708416665a1d192257ea70d3ecdd0db5032478ce2a5",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-26fad9f3e3c29a1f3fc83b35baee6b55/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-03\", \"incident_id\": \"DEDUP-03\", \"raw_text\": \"Mi cuenta está bloqueada por intentos de contraseña incorrecta.\"}",
+      "response_preview": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-AUTH\"], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave auth-identity:account_access; coincidencias abiertas: ['EVAL-SEED-AUTH'].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.01600000000325963}",
+      "execution_duration_ms": 0
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "JvrZ8+PCmh8/yDs1uu5rVQ==",
+          "span_id": "qtgFXNMonN4=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797366853010231400,
+          "end_time_unix_nano": 1797366853010231400,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-26fad9f3e3c29a1f3fc83b35baee6b55\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-03\", \"incident_id\": \"DEDUP-03\", \"raw_text\": \"Mi cuenta está bloqueada por intentos de contraseña incorrecta.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-AUTH\"], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave auth-identity:account_access; coincidencias abiertas: ['EVAL-SEED-AUTH'].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.01600000000325963}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-bd1dc5eac1d511e3d5b7f75c9269fa5c",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T20:33:17.969Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 3072, \"num_spans\": 1, \"max\": 1054, \"p25\": 1054, \"p50\": 1054, \"p75\": 1054}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-02\", \"incident_id\": \"DEDUP-02\", \"raw_text\": \"El checkout sigue sin cobrar tarjetas a los comercios; es la interrupción de pagos que ya reportaron.\"}",
+        "mlflow.sourceRun": "4771805f5d95424abdb92f5a353890a6",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave payments-gateway:payment_failure; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_orig...",
+        "mlflow.trace.sizeBytes": "3072",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-46e98c56a8ab45f2b1869d8e6af54572",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-bd1dc5eac1d511e3d5b7f75c9269fa5c",
+          "span_id": "8272e9a7f540754a",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:34:13.007Z",
+          "last_update_time": "2026-12-15T20:34:13.007Z",
+          "feedback": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-394ced0d69684d908cb09c46871a23e7",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-bd1dc5eac1d511e3d5b7f75c9269fa5c",
+          "span_id": "8272e9a7f540754a",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:34:13.009Z",
+          "last_update_time": "2026-12-15T20:34:13.009Z",
+          "feedback": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-ebbe671db082432bbc9d149c8805d929",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-bd1dc5eac1d511e3d5b7f75c9269fa5c",
+          "span_id": "8272e9a7f540754a",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:37:08.989Z",
+          "last_update_time": "2026-12-15T20:37:08.989Z",
+          "feedback": {
+            "value": 1.0
+          },
+          "rationale": "Al no haber candidatos abiertos recuperados ([]), la decisión de no duplicidad y el cortocircuito heurístico son válidos y están explicados de forma consistente sin inventar identificadores ni causas ajenas.",
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "verdict": "yes",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-5a60dec4f921410595ff1acd5e3d8f88",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-bd1dc5eac1d511e3d5b7f75c9269fa5c",
+          "span_id": "8272e9a7f540754a",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:37:09.014Z",
+          "last_update_time": "2026-12-15T20:37:09.014Z",
+          "expectation": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-d5074f73c047480a8e8abf1b4f37f9ad",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-bd1dc5eac1d511e3d5b7f75c9269fa5c",
+          "span_id": "8272e9a7f540754a",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:37:09.014Z",
+          "last_update_time": "2026-12-15T20:37:09.014Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[\"EVAL-SEED-PAY\"]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-edcec1ffb5c148e1a6aa3cec8233d98e",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-bd1dc5eac1d511e3d5b7f75c9269fa5c",
+          "span_id": "8272e9a7f540754a",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:37:09.014Z",
+          "last_update_time": "2026-12-15T20:37:09.014Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "2c87d578380c8071beebe77dcbfbe25eee7247f8c0278cfa3343e82db48773e5",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-bd1dc5eac1d511e3d5b7f75c9269fa5c/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-02\", \"incident_id\": \"DEDUP-02\", \"raw_text\": \"El checkout sigue sin cobrar tarjetas a los comercios; es la interrupción de pagos que ya reportaron.\"}",
+      "response_preview": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave payments-gateway:payment_failure; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.01600000000325963}",
+      "execution_duration_ms": 1
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "vR3F6sHVEePVt/dckmn6XA==",
+          "span_id": "gnLpp/VAdUo=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797366797969723500,
+          "end_time_unix_nano": 1797366797971245800,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-bd1dc5eac1d511e3d5b7f75c9269fa5c\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-02\", \"incident_id\": \"DEDUP-02\", \"raw_text\": \"El checkout sigue sin cobrar tarjetas a los comercios; es la interrupción de pagos que ya reportaron.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave payments-gateway:payment_failure; coincidencias abiertas: [].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.01600000000325963}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-0b61ebf9ae0cc0a75ca84e9bb98c51fd",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T20:33:17.360Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 3086, \"num_spans\": 1, \"max\": 1068, \"p25\": 1068, \"p50\": 1068, \"p75\": 1068}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-01\", \"incident_id\": \"DEDUP-01\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\"}",
+        "mlflow.sourceRun": "4771805f5d95424abdb92f5a353890a6",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-PAY\"], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave payments-gateway:gateway_502; coincidencias abiertas: ['EVAL-SEED-PAY'].\", \"retrieved_incidents\": [], \"model_c...",
+        "mlflow.trace.sizeBytes": "3086",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-54ac9312248f42618f41fe7c105fdb2f",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-0b61ebf9ae0cc0a75ca84e9bb98c51fd",
+          "span_id": "9bfe281277bcc752",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:33:18.009Z",
+          "last_update_time": "2026-12-15T20:33:18.009Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-a750796fbbfd4992be7a0de93c5f078b",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-0b61ebf9ae0cc0a75ca84e9bb98c51fd",
+          "span_id": "9bfe281277bcc752",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:33:18.009Z",
+          "last_update_time": "2026-12-15T20:33:18.009Z",
+          "feedback": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-b91d64aa0f3c4049a3053de1cfde9626",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-0b61ebf9ae0cc0a75ca84e9bb98c51fd",
+          "span_id": "9bfe281277bcc752",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:34:12.400Z",
+          "last_update_time": "2026-12-15T20:34:12.400Z",
+          "feedback": {
+            "value": 0.0
+          },
+          "rationale": "La decisión marca duplicidad basándose únicamente en una coincidencia heurística de clave ('payments-gateway:gateway_502') sin candidatos recuperados en 'retrieved_incidents' ni análisis semántico que distinga si se trata del mismo incidente específico o solo un tema similar, contradiciendo el criterio de que una clave exacta no demuestra equivalencia semántica.",
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "verdict": "no",
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-dc73e762e7964f91906da40a1036a48a",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-0b61ebf9ae0cc0a75ca84e9bb98c51fd",
+          "span_id": "9bfe281277bcc752",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:34:12.409Z",
+          "last_update_time": "2026-12-15T20:34:12.409Z",
+          "expectation": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-74bdd85e48bc4d5e871cb93804f32e7d",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-0b61ebf9ae0cc0a75ca84e9bb98c51fd",
+          "span_id": "9bfe281277bcc752",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:34:12.409Z",
+          "last_update_time": "2026-12-15T20:34:12.409Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[\"EVAL-SEED-PAY\"]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        },
+        {
+          "assessment_id": "a-a3d4b2480400441cb91455c5fbfc5847",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-0b61ebf9ae0cc0a75ca84e9bb98c51fd",
+          "span_id": "9bfe281277bcc752",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T20:34:12.409Z",
+          "last_update_time": "2026-12-15T20:34:12.409Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "4771805f5d95424abdb92f5a353890a6"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "9d9a6212d723616f64b41518743b11665827a6b9a8db5556484a3b2a0a8e376e",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-0b61ebf9ae0cc0a75ca84e9bb98c51fd/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-01\", \"incident_id\": \"DEDUP-01\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\"}",
+      "response_preview": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-PAY\"], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave payments-gateway:gateway_502; coincidencias abiertas: ['EVAL-SEED-PAY'].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.061999999976251274}",
+      "execution_duration_ms": 0
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "C2Hr+a4MwKdcqE6buYxR/Q==",
+          "span_id": "m/4oEne8x1I=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797366797360356000,
+          "end_time_unix_nano": 1797366797361354100,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-0b61ebf9ae0cc0a75ca84e9bb98c51fd\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-01\", \"incident_id\": \"DEDUP-01\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-PAY\"], \"strategy\": \"heuristic_baseline\", \"rationale\": \"Comparación exacta de la clave payments-gateway:gateway_502; coincidencias abiertas: ['EVAL-SEED-PAY'].\", \"retrieved_incidents\": [], \"model_calls\": 0, \"rationale_origin\": \"deterministic_rule\", \"model_error\": null, \"duration_seconds\": 0.061999999976251274}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  }
+]

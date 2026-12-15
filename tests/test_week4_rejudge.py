@@ -24,7 +24,7 @@ def test_rejudge_preserves_frozen_predictions_and_records_model(monkeypatch, tmp
         evaluated.append(data)
         return SimpleNamespace(metrics={})
     monkeypatch.setattr(rejudge_dedup.mlflow.genai, "evaluate", evaluate)
-    judge = SimpleNamespace(inference_params={})
+    judge = SimpleNamespace(inference_params={}, name="dedup_rationale_groundedness")
     monkeypatch.setattr(rejudge_dedup, "build_dedup_rationale_judge", lambda model: judge)
     monkeypatch.setattr(rejudge_dedup, "numeric_judge", lambda *args: None)
     result = rejudge_dedup.rejudge_comparison("baseline-source", "agent-source", "alternate-model")

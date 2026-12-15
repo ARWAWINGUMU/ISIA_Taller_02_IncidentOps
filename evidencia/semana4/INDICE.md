@@ -24,6 +24,10 @@ Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo. Fecha: 2026-12-15.
   [procedencia sintética del payload](./procedencia_payload_reevaluacion.json)
   y [consola de reevaluación dedup](./reevaluacion_dedup.txt).
 - [Alcance real de los reintentos de MLflow](./limites_reintentos.md).
+- [Corrección de cobertura y conservación de originales](./reconciliacion_cobertura.md),
+  [conteos contrastados](./reconciliacion_cobertura.json),
+  [pytest ampliado: 45 pruebas](./pytest_cobertura.txt) y [Ruff](./ruff_cobertura.txt).
+- [Valoraciones de apoyo recibidas, pendientes de adopción personal](./valoraciones_apoyo_recibidas.json).
 - [Ruff tras añadir la reevaluación](./ruff_rejudge.txt) y
   [suite ampliada completa: 44 pruebas y 17 subpruebas](./pytest_rejudge.txt).
 

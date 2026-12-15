@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 from evals.common import numeric_judge
+from evals.judge_reporting import judgments_from_result
 import mlflow
 from evals.scorers.dedup_scorers import (
     duplicate_decision_exact, short_circuit_strategy, build_dedup_rationale_judge,
@@ -23,7 +24,6 @@ def rejudge_comparison(baseline_run, agent_run, judge_model):
         if len(rows) != 8 or len({r["inputs"]["case_id"] for r in rows}) != 8:
             raise ValueError("Se requieren ocho predicciones originales distintas")
         judge = build_dedup_rationale_judge(judge_model)
-        observed = []
         with mlflow.start_run(run_name=name) as run:
             mlflow.log_params({"dataset_size": 8, "skip_judge": False,
                 "agent_model": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
@@ -35,7 +35,8 @@ def rejudge_comparison(baseline_run, agent_run, judge_model):
             snapshot.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
             mlflow.log_artifact(str(snapshot))
             result = mlflow.genai.evaluate(data=rows, scorers=[duplicate_decision_exact,
-                short_circuit_strategy, numeric_judge(judge, observed)])
+                short_circuit_strategy, numeric_judge(judge)])
+            observed = judgments_from_result(result, judge.name)
             coverage = sum(r["judge_verdict"] in {"yes", "no"} for r in observed)
             mlflow.log_metrics({"rows_total": 8, "judge_rows_measured": coverage})
             judgments = {r["case_id"]: r for r in observed}

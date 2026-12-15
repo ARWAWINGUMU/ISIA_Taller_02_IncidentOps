@@ -1,6 +1,39 @@
 {
   "started_at": "2026-12-15T20:46:12.477512+00:00",
-  "status": "waiting_for_rejudge",
+  "status": "evaluations_finished_human_pending",
   "human_verdicts_generated": false,
-  "published": false
+  "published": false,
+  "comparisons": [
+    {
+      "run_id": "4771805f5d95424abdb92f5a353890a6",
+      "run_name": "dedup_heuristic_baseline",
+      "metrics": {
+        "duplicate_decision_exact/mean": 0.75,
+        "short_circuit_strategy/mean": 0.0,
+        "dedup_rationale_groundedness/mean": 0.6666666666666666
+      },
+      "judge_model": "gemini-3.7-flash",
+      "predictions_source_run": "5c36f882f1df45b787a1d8be4f002b28",
+      "predictions": "reports/4771805f5d95424abdb92f5a353890a6_predictions.json",
+      "results": "reports/4771805f5d95424abdb92f5a353890a6_results.json",
+      "judge_measured": 7,
+      "judge_skipped": false
+    },
+    {
+      "run_id": "515d04ff2166464995faccaa07f32000",
+      "run_name": "dedup_langgraph_agent",
+      "metrics": {
+        "duplicate_decision_exact/mean": 1.0,
+        "short_circuit_strategy/mean": 1.0,
+        "dedup_rationale_groundedness/mean": 1.0
+      },
+      "judge_model": "gemini-3.7-flash",
+      "predictions_source_run": "833e87b9d006432aa3678380c6deeb7b",
+      "predictions": "reports/515d04ff2166464995faccaa07f32000_predictions.json",
+      "results": "reports/515d04ff2166464995faccaa07f32000_results.json",
+      "judge_measured": 3,
+      "judge_skipped": false
+    }
+  ],
+  "finished_at": "2026-12-15T21:25:59.894312+00:00"
 }

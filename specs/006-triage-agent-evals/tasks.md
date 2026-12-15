@@ -183,3 +183,9 @@ A1: T018 prepara diez registros con human_verdict=null; exclusivamente el estudi
 ## Estado verificable — 2026-12-15
 Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo.
 T001–T021: infraestructura, código, plantillas de calibración y pruebas implementados. T018 prepara registros sin etiquetar; no acredita diez juicios humanos recibidos. T022 permanece abierto hasta completar las corridas reales y la calibración humana. Las pruebas offline ya registran 43 aprobadas y 17 subpruebas. Los módulos comunes y de instrumentación están en evals/common.py y evals/instrumentation.py; no se crearon subcarpetas runners/judges innecesarias. Los contratos JSON implementados usan inputs/expectations según la aclaración previa a implementar.
+
+Actualización posterior: las comparaciones reales terminaron con cobertura parcial
+del juez explícita y reconciliada contra MLflow. La suite ampliada registra 45
+pruebas y 17 subpruebas aprobadas; las salidas 43/44 se conservan como históricas.
+T022 sigue pendiente de la confirmación de adopción personal de las diez
+valoraciones presentadas por el usuario como sugerencias de apoyo.

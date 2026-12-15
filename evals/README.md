@@ -92,3 +92,14 @@ inicial `judge_retries=0` solo se refería al harness; se corrigió el nombre de
 parámetro para evitar una interpretación falsa. Los snapshots quedan intactos. El triaje y
 su calibración conservan el juez Gemini 3.5 Flash y su corrida original;
 no mezclar veredictos de modelos distintos en una misma matriz.
+
+## Auditoría posterior de cobertura
+
+Un timeout de MLflow puede ocurrir antes de que finalice el hilo del proveedor.
+El observador inicial llegó a registrar una respuesta tardía como válida: indicó
+7/8 para el baseline dedup, aunque la media de MLflow se sustentaba en 6/8.
+Se conservaron los originales y se añadieron artefactos `_reconciled_results.json`,
+`_reconciled_summary.json` y `judge_rows_measured_authoritative`. La cobertura
+aceptada es baseline 6/8 y agente 3/8. Los runners utilizan ahora `result_df`
+para exportar juicios y cobertura; los callbacks del proveedor no son su fuente
+de verdad. El inspector prefiere el artefacto reconciliado cuando existe.

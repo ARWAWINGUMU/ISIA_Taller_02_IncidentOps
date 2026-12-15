@@ -1,0 +1,1489 @@
+[
+  {
+    "info": {
+      "trace_id": "tr-50726150bafdd7737445997faab89ef5",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T21:18:07.215Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 4741, \"num_spans\": 1, \"max\": 2091, \"p25\": 2091, \"p50\": 2091, \"p75\": 2091}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-08\", \"incident_id\": \"DEDUP-08\", \"raw_text\": \"El PostgreSQL primario tiene el pool al 95% y consultas con timeout.\"}",
+        "mlflow.sourceRun": "515d04ff2166464995faccaa07f32000",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-DB\"], \"strategy\": \"semantic\", \"rationale\": \"El candidato EVAL-SEED-DB describe exactamente el mismo incidente operativo: el pool de PostgreSQL al 95% y problemas de timeout en las consultas.\", \"ra...",
+        "mlflow.trace.sizeBytes": "4741",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-32e49e62080845b9bdfd460e9ce8dad9",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-50726150bafdd7737445997faab89ef5",
+          "span_id": "8423a1a12ad4b389",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:21:12.779Z",
+          "last_update_time": "2026-12-15T21:21:12.779Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-ce805aeaf11b4e5bbc513fb27b2defd4",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-50726150bafdd7737445997faab89ef5",
+          "span_id": "8423a1a12ad4b389",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:21:12.780Z",
+          "last_update_time": "2026-12-15T21:21:12.780Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-7f2aa0ab4630474eb38d93cc0abafe68",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-50726150bafdd7737445997faab89ef5",
+          "span_id": "8423a1a12ad4b389",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "dedup_rationale_groundedness"
+          },
+          "create_time": "2026-12-15T21:25:36.543Z",
+          "last_update_time": "2026-12-15T21:25:36.543Z",
+          "feedback": {
+            "value": null,
+            "error": {
+              "error_code": "SCORER_ERROR",
+              "error_message": "Failed to invoke judge model: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h34m23.702476535s.",
+              "stack_trace": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py\", line 117, in send_chat_request\n    raise last_exception\nmlflow.genai.judges.adapters.utils.ChatCompletionError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h34m23.702476535s.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 996, in run_scorer\n    value = call_with_retry(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py\", line 248, in call_with_retry\n    result = fn()\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 966, in _invoke_scorer\n    return scorer_func(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 989, in run\n    return self._run_with_timeout(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1094, in _run_with_timeout\n    raise outcome[\"error\"]\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1068, in _target\n    outcome[\"value\"] = self.run(**kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1010, in run\n    result = _to_python_scalar(self(**filtered))\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\telemetry\\track.py\", line 26, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1929, in __call__\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\common.py\", line 33, in quality\n    answer = judge(inputs=inputs, outputs=outputs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 341, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py\", line 758, in __call__\n    feedback = _invoke_chat()\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py\", line 678, in _invoke_chat\n    return invoke_judge_model(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\telemetry\\track.py\", line 26, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py\", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py\", line 131, in invoke\n    output = self._invoke(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h34m23.702476535s.\n"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-22fbcb2b24004a468563f80c7ee300ee",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-50726150bafdd7737445997faab89ef5",
+          "span_id": "8423a1a12ad4b389",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:25:36.561Z",
+          "last_update_time": "2026-12-15T21:25:36.561Z",
+          "expectation": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-b6e0c0bffe6c49d49c4b8b2df391cd64",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-50726150bafdd7737445997faab89ef5",
+          "span_id": "8423a1a12ad4b389",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:25:36.561Z",
+          "last_update_time": "2026-12-15T21:25:36.561Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[\"EVAL-SEED-DB\"]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-d92c90dfc48042a390448976a9e51183",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-50726150bafdd7737445997faab89ef5",
+          "span_id": "8423a1a12ad4b389",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:25:36.561Z",
+          "last_update_time": "2026-12-15T21:25:36.561Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "7f03fcb67720db74f85595e34d45bbf27a0c92bf512d9b34f82d106d213c0c45",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-50726150bafdd7737445997faab89ef5/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-08\", \"incident_id\": \"DEDUP-08\", \"raw_text\": \"El PostgreSQL primario tiene el pool al 95% y consultas con timeout.\"}",
+      "response_preview": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-DB\"], \"strategy\": \"semantic\", \"rationale\": \"El candidato EVAL-SEED-DB describe exactamente el mismo incidente operativo: el pool de PostgreSQL al 95% y problemas de timeout en las consultas.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.9748724159723593}, {\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core\", \"duplicate_group_key\": \"payments-gateway:gateway_502\", \"similarity\": 0.6350994128406864}, {\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una cuent...",
+      "execution_duration_ms": 4
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "UHJhULr913N0RZl/qrie9Q==",
+          "span_id": "hCOhoSrUs4k=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797369487215819900,
+          "end_time_unix_nano": 1797369487220349900,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-50726150bafdd7737445997faab89ef5\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-08\", \"incident_id\": \"DEDUP-08\", \"raw_text\": \"El PostgreSQL primario tiene el pool al 95% y consultas con timeout.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-DB\"], \"strategy\": \"semantic\", \"rationale\": \"El candidato EVAL-SEED-DB describe exactamente el mismo incidente operativo: el pool de PostgreSQL al 95% y problemas de timeout en las consultas.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.9748724159723593}, {\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core\", \"duplicate_group_key\": \"payments-gateway:gateway_502\", \"similarity\": 0.6350994128406864}, {\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una cuenta de usuario se bloqueó después de intentos de contraseña incorrecta.\", \"component\": \"auth-identity\", \"status\": \"OPEN\", \"recommended_team\": \"Security-IAM\", \"duplicate_group_key\": \"auth-identity:account_access\", \"similarity\": 0.5584926138215959}], \"model_calls\": 1, \"model_error\": null, \"duration_seconds\": 7.48399999999674}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-9776caf84f84ceab8d14a5b94f5f6a1e",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T21:15:01.125Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 4823, \"num_spans\": 1, \"max\": 2175, \"p25\": 2175, \"p50\": 2175, \"p75\": 2175}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-07\", \"incident_id\": \"DEDUP-07\", \"raw_text\": \"Ingress de producción tiene timeouts en el 35% de peticiones.\"}",
+        "mlflow.sourceRun": "515d04ff2166464995faccaa07f32000",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"semantic\", \"rationale\": \"No hay incidentes duplicados. El texto de entrada trata sobre timeouts en el Ingress de producción, mientras que los candidatos corresponden a problemas en el cluste...",
+        "mlflow.trace.sizeBytes": "4823",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-b4a7a305361c4e1a8fd4f84bfb264a3a",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-9776caf84f84ceab8d14a5b94f5f6a1e",
+          "span_id": "409203c8f4c1c1b8",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:18:07.222Z",
+          "last_update_time": "2026-12-15T21:18:07.222Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-deac17f17b3d454180a1f17c1909250c",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-9776caf84f84ceab8d14a5b94f5f6a1e",
+          "span_id": "409203c8f4c1c1b8",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:18:07.228Z",
+          "last_update_time": "2026-12-15T21:18:07.228Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-eda8ed59f81f4beebc0ca5d80158fe96",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-9776caf84f84ceab8d14a5b94f5f6a1e",
+          "span_id": "409203c8f4c1c1b8",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "dedup_rationale_groundedness"
+          },
+          "create_time": "2026-12-15T21:21:11.951Z",
+          "last_update_time": "2026-12-15T21:21:11.951Z",
+          "feedback": {
+            "value": null,
+            "error": {
+              "error_code": "SCORER_ERROR",
+              "error_message": "Failed to invoke judge model: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h38m48.281860688s.",
+              "stack_trace": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py\", line 117, in send_chat_request\n    raise last_exception\nmlflow.genai.judges.adapters.utils.ChatCompletionError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h38m48.281860688s.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 996, in run_scorer\n    value = call_with_retry(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py\", line 248, in call_with_retry\n    result = fn()\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 966, in _invoke_scorer\n    return scorer_func(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 989, in run\n    return self._run_with_timeout(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1094, in _run_with_timeout\n    raise outcome[\"error\"]\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1068, in _target\n    outcome[\"value\"] = self.run(**kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1010, in run\n    result = _to_python_scalar(self(**filtered))\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\telemetry\\track.py\", line 26, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1929, in __call__\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\common.py\", line 33, in quality\n    answer = judge(inputs=inputs, outputs=outputs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 341, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py\", line 758, in __call__\n    feedback = _invoke_chat()\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py\", line 678, in _invoke_chat\n    return invoke_judge_model(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\telemetry\\track.py\", line 26, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py\", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py\", line 131, in invoke\n    output = self._invoke(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h38m48.281860688s.\n"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-d3a33603b3414268a6920e745ac97e52",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-9776caf84f84ceab8d14a5b94f5f6a1e",
+          "span_id": "409203c8f4c1c1b8",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:21:11.972Z",
+          "last_update_time": "2026-12-15T21:21:11.972Z",
+          "expectation": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-d16989ef7d404219910122bdceb26d30",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-9776caf84f84ceab8d14a5b94f5f6a1e",
+          "span_id": "409203c8f4c1c1b8",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:21:11.972Z",
+          "last_update_time": "2026-12-15T21:21:11.972Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-f16eedf485f74277aff41f8f5a061f9d",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-9776caf84f84ceab8d14a5b94f5f6a1e",
+          "span_id": "409203c8f4c1c1b8",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:21:11.972Z",
+          "last_update_time": "2026-12-15T21:21:11.972Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "d894cd82fc67bb56d52c680b39bd5a5d8cf2af3d45417d1165e2bf155cbe9e2a",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-9776caf84f84ceab8d14a5b94f5f6a1e/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-07\", \"incident_id\": \"DEDUP-07\", \"raw_text\": \"Ingress de producción tiene timeouts en el 35% de peticiones.\"}",
+      "response_preview": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"semantic\", \"rationale\": \"No hay incidentes duplicados. El texto de entrada trata sobre timeouts en el Ingress de producción, mientras que los candidatos corresponden a problemas en el cluster de base de datos, la pasarela de pagos y el servicio de autenticación.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.695882045827897}, {\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core\", \"duplicate_group_key\": \"payments-gateway:gateway_502\", \"similarity\": ...",
+      "execution_duration_ms": 9
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "l3bK+E+EzquNFKW5T19qHg==",
+          "span_id": "QJIDyPTBwbg=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797369301125943000,
+          "end_time_unix_nano": 1797369301135427500,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-9776caf84f84ceab8d14a5b94f5f6a1e\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-07\", \"incident_id\": \"DEDUP-07\", \"raw_text\": \"Ingress de producción tiene timeouts en el 35% de peticiones.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"semantic\", \"rationale\": \"No hay incidentes duplicados. El texto de entrada trata sobre timeouts en el Ingress de producción, mientras que los candidatos corresponden a problemas en el cluster de base de datos, la pasarela de pagos y el servicio de autenticación.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.695882045827897}, {\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core\", \"duplicate_group_key\": \"payments-gateway:gateway_502\", \"similarity\": 0.6518117628994354}, {\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una cuenta de usuario se bloqueó después de intentos de contraseña incorrecta.\", \"component\": \"auth-identity\", \"status\": \"OPEN\", \"recommended_team\": \"Security-IAM\", \"duplicate_group_key\": \"auth-identity:account_access\", \"similarity\": 0.5597232472590952}], \"model_calls\": 1, \"model_error\": null, \"duration_seconds\": 1.952999999979511}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-a7168b5fa95bcffe42f140431d5447b2",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T21:10:37.657Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 4401, \"num_spans\": 1, \"max\": 1776, \"p25\": 1776, \"p50\": 1776, \"p75\": 1776}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-06\", \"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas.\"}",
+        "mlflow.sourceRun": "515d04ff2166464995faccaa07f32000",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"semantic\", \"rationale\": \"Ninguno de los candidatos describe el incidente de cobros con error 502. El candidato EVAL-SEED-DB habla de timeouts en PostgreSQL y EVAL-SEED-AUTH de bloqueo de cue...",
+        "mlflow.trace.sizeBytes": "4401",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-a651f1a9de3249069f91e030bf83b69a",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-a7168b5fa95bcffe42f140431d5447b2",
+          "span_id": "d07528f92109ce09",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:15:01.143Z",
+          "last_update_time": "2026-12-15T21:15:01.143Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-9d0c60a6ffe7456aad1c9c6f3c046906",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-a7168b5fa95bcffe42f140431d5447b2",
+          "span_id": "d07528f92109ce09",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:15:01.151Z",
+          "last_update_time": "2026-12-15T21:15:01.151Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-94762224ec314f788144072fc9f9a5b2",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-a7168b5fa95bcffe42f140431d5447b2",
+          "span_id": "d07528f92109ce09",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "dedup_rationale_groundedness"
+          },
+          "create_time": "2026-12-15T21:18:06.185Z",
+          "last_update_time": "2026-12-15T21:18:06.185Z",
+          "feedback": {
+            "value": null,
+            "error": {
+              "error_code": "SCORER_ERROR",
+              "error_message": "Failed to invoke judge model: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h41m54.072078957s.",
+              "stack_trace": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py\", line 117, in send_chat_request\n    raise last_exception\nmlflow.genai.judges.adapters.utils.ChatCompletionError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h41m54.072078957s.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 996, in run_scorer\n    value = call_with_retry(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py\", line 248, in call_with_retry\n    result = fn()\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 966, in _invoke_scorer\n    return scorer_func(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 989, in run\n    return self._run_with_timeout(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1094, in _run_with_timeout\n    raise outcome[\"error\"]\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1068, in _target\n    outcome[\"value\"] = self.run(**kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1010, in run\n    result = _to_python_scalar(self(**filtered))\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\telemetry\\track.py\", line 26, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1929, in __call__\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\common.py\", line 33, in quality\n    answer = judge(inputs=inputs, outputs=outputs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 341, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py\", line 758, in __call__\n    feedback = _invoke_chat()\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py\", line 678, in _invoke_chat\n    return invoke_judge_model(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\telemetry\\track.py\", line 26, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py\", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py\", line 131, in invoke\n    output = self._invoke(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h41m54.072078957s.\n"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-a928986f74164422bef09651a5fcd16f",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-a7168b5fa95bcffe42f140431d5447b2",
+          "span_id": "d07528f92109ce09",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:18:06.199Z",
+          "last_update_time": "2026-12-15T21:18:06.199Z",
+          "expectation": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-b7761bb6aaef41a7b7a514bfc2db7388",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-a7168b5fa95bcffe42f140431d5447b2",
+          "span_id": "d07528f92109ce09",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:18:06.199Z",
+          "last_update_time": "2026-12-15T21:18:06.199Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-dc7494a3d0954c9c867830edf15cdbe1",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-a7168b5fa95bcffe42f140431d5447b2",
+          "span_id": "d07528f92109ce09",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:18:06.199Z",
+          "last_update_time": "2026-12-15T21:18:06.199Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "b5c952c893ca4f44ba045439baf1f5f1695ba604b31065338961882482350134",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-a7168b5fa95bcffe42f140431d5447b2/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-06\", \"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas.\"}",
+      "response_preview": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"semantic\", \"rationale\": \"Ninguno de los candidatos describe el incidente de cobros con error 502. El candidato EVAL-SEED-DB habla de timeouts en PostgreSQL y EVAL-SEED-AUTH de bloqueo de cuentas por contraseña, por lo que no son duplicados.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.6148000936405146}, {\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una cuenta de usuario se bloqueó después de intentos de contraseña incorrecta.\", \"component\": \"auth-identity\", \"status\": \"OPEN\", \"recommended_team\": \"Security-IAM\", \"duplicate_group_key\": \"auth-identity:account_access\", \"similarity\": 0.5581849637272986}], \"model_calls\": ...",
+      "execution_duration_ms": 2
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "pxaLX6lbz/5C8UBDHVRHsg==",
+          "span_id": "0HUo+SEJzgk=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797369037657200800,
+          "end_time_unix_nano": 1797369037660117100,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-a7168b5fa95bcffe42f140431d5447b2\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-06\", \"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"semantic\", \"rationale\": \"Ninguno de los candidatos describe el incidente de cobros con error 502. El candidato EVAL-SEED-DB habla de timeouts en PostgreSQL y EVAL-SEED-AUTH de bloqueo de cuentas por contraseña, por lo que no son duplicados.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.6148000936405146}, {\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una cuenta de usuario se bloqueó después de intentos de contraseña incorrecta.\", \"component\": \"auth-identity\", \"status\": \"OPEN\", \"recommended_team\": \"Security-IAM\", \"duplicate_group_key\": \"auth-identity:account_access\", \"similarity\": 0.5581849637272986}], \"model_calls\": 1, \"model_error\": null, \"duration_seconds\": 1.5}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-90410f7341b31abcbe35ec0c23b6df0d",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T21:07:30.039Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 4779, \"num_spans\": 1, \"max\": 2146, \"p25\": 2146, \"p50\": 2146, \"p75\": 2146}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-05\", \"incident_id\": \"DEDUP-05\", \"raw_text\": \"Solicito cambiar el botón CSV de gris a verde.\"}",
+        "mlflow.sourceRun": "515d04ff2166464995faccaa07f32000",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"semantic\", \"rationale\": \"Ninguno de los candidatos describe una solicitud para cambiar el color del botón CSV de gris a verde. Todos tratan sobre temas completamente distintos (bloqueo de cu...",
+        "mlflow.trace.sizeBytes": "4779",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-33a4ec644f16421db076d57ff242c817",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-90410f7341b31abcbe35ec0c23b6df0d",
+          "span_id": "c57f369dfbc49ff7",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:10:37.660Z",
+          "last_update_time": "2026-12-15T21:10:37.660Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-586d17188c7e4b269c2af290fa085e6c",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-90410f7341b31abcbe35ec0c23b6df0d",
+          "span_id": "c57f369dfbc49ff7",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:10:37.664Z",
+          "last_update_time": "2026-12-15T21:10:37.664Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-e103bbe28fc84da089688931d49b31bc",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-90410f7341b31abcbe35ec0c23b6df0d",
+          "span_id": "c57f369dfbc49ff7",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:15:00.423Z",
+          "last_update_time": "2026-12-15T21:15:00.423Z",
+          "feedback": {
+            "value": 1.0
+          },
+          "rationale": "La fundamentación se basa fielmente en el texto del reporte entrante y en los candidatos recuperados. Contrasta de forma correcta y sin inventar datos que los incidentes analizados corresponden a temas completamente diferentes (bloqueo de cuentas, error 502 en pagos y saturación de BD), concluyendo adecuadamente la no duplicidad.",
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "verdict": "yes",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-33a9d500ceff48198d853a52a9b60ab5",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-90410f7341b31abcbe35ec0c23b6df0d",
+          "span_id": "c57f369dfbc49ff7",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:15:00.431Z",
+          "last_update_time": "2026-12-15T21:15:00.431Z",
+          "expectation": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-d2666ba1d28442afb05b1e5555547703",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-90410f7341b31abcbe35ec0c23b6df0d",
+          "span_id": "c57f369dfbc49ff7",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:15:00.431Z",
+          "last_update_time": "2026-12-15T21:15:00.431Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-1c55d33178684adb8beb9225e0cefeae",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-90410f7341b31abcbe35ec0c23b6df0d",
+          "span_id": "c57f369dfbc49ff7",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:15:00.431Z",
+          "last_update_time": "2026-12-15T21:15:00.431Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "aef9deed7f8b5c7a5a41ca5ac5f1116f4b328344bcbe26b3a2707dfa6b9a0cec",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-90410f7341b31abcbe35ec0c23b6df0d/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-05\", \"incident_id\": \"DEDUP-05\", \"raw_text\": \"Solicito cambiar el botón CSV de gris a verde.\"}",
+      "response_preview": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"semantic\", \"rationale\": \"Ninguno de los candidatos describe una solicitud para cambiar el color del botón CSV de gris a verde. Todos tratan sobre temas completamente distintos (bloqueo de cuentas, errores 502 en pagos y saturación de base de datos).\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una cuenta de usuario se bloqueó después de intentos de contraseña incorrecta.\", \"component\": \"auth-identity\", \"status\": \"OPEN\", \"recommended_team\": \"Security-IAM\", \"duplicate_group_key\": \"auth-identity:account_access\", \"similarity\": 0.531408503946034}, {\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core\", \"duplicate_group_key\": \"payments-gateway:gateway_502\", \"similarity\": 0.5157322405689876}, ...",
+      "execution_duration_ms": 3
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "kEEPc0GzGry+NewMI7bfDQ==",
+          "span_id": "xX82nfvEn/c=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797368850039243800,
+          "end_time_unix_nano": 1797368850042836500,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-90410f7341b31abcbe35ec0c23b6df0d\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-05\", \"incident_id\": \"DEDUP-05\", \"raw_text\": \"Solicito cambiar el botón CSV de gris a verde.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"semantic\", \"rationale\": \"Ninguno de los candidatos describe una solicitud para cambiar el color del botón CSV de gris a verde. Todos tratan sobre temas completamente distintos (bloqueo de cuentas, errores 502 en pagos y saturación de base de datos).\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una cuenta de usuario se bloqueó después de intentos de contraseña incorrecta.\", \"component\": \"auth-identity\", \"status\": \"OPEN\", \"recommended_team\": \"Security-IAM\", \"duplicate_group_key\": \"auth-identity:account_access\", \"similarity\": 0.531408503946034}, {\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core\", \"duplicate_group_key\": \"payments-gateway:gateway_502\", \"similarity\": 0.5157322405689876}, {\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.5085751750366492}], \"model_calls\": 1, \"model_error\": null, \"duration_seconds\": 4.89100000000326}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-ba5279d892928cc08045ed682cb5618d",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T21:06:16.313Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 4866, \"num_spans\": 1, \"max\": 2238, \"p25\": 2238, \"p50\": 2238, \"p75\": 2238}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-04\", \"incident_id\": \"DEDUP-04\", \"raw_text\": \"Los reportes históricos otra vez demoran varios segundos.\"}",
+        "mlflow.sourceRun": "515d04ff2166464995faccaa07f32000",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"semantic\", \"rationale\": \"Ninguno de los candidatos representa el mismo incidente reportado sobre la demora en los reportes históricos. El candidato EVAL-SEED-DB habla de timeouts en PostgreS...",
+        "mlflow.trace.sizeBytes": "4866",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-b37fc3900e104e22bac76e9abe037398",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-ba5279d892928cc08045ed682cb5618d",
+          "span_id": "a30632d018055992",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:07:30.022Z",
+          "last_update_time": "2026-12-15T21:07:30.022Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-673b3d8e24cd41ac9027f419a63d5cc6",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-ba5279d892928cc08045ed682cb5618d",
+          "span_id": "a30632d018055992",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:07:30.023Z",
+          "last_update_time": "2026-12-15T21:07:30.023Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-2a28b334de434bd9abc72b1f80b0653d",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-ba5279d892928cc08045ed682cb5618d",
+          "span_id": "a30632d018055992",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "dedup_rationale_groundedness"
+          },
+          "create_time": "2026-12-15T21:10:37.144Z",
+          "last_update_time": "2026-12-15T21:10:37.144Z",
+          "feedback": {
+            "value": null,
+            "error": {
+              "error_code": "SCORER_ERROR",
+              "error_message": "Failed to invoke judge model: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h49m23.107765045s.",
+              "stack_trace": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py\", line 117, in send_chat_request\n    raise last_exception\nmlflow.genai.judges.adapters.utils.ChatCompletionError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h49m23.107765045s.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 996, in run_scorer\n    value = call_with_retry(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py\", line 248, in call_with_retry\n    result = fn()\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 966, in _invoke_scorer\n    return scorer_func(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 989, in run\n    return self._run_with_timeout(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1094, in _run_with_timeout\n    raise outcome[\"error\"]\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1068, in _target\n    outcome[\"value\"] = self.run(**kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1010, in run\n    result = _to_python_scalar(self(**filtered))\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\telemetry\\track.py\", line 26, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1929, in __call__\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\common.py\", line 33, in quality\n    answer = judge(inputs=inputs, outputs=outputs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 341, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py\", line 758, in __call__\n    feedback = _invoke_chat()\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py\", line 678, in _invoke_chat\n    return invoke_judge_model(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\telemetry\\track.py\", line 26, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py\", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py\", line 131, in invoke\n    output = self._invoke(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h49m23.107765045s.\n"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-f408b1eaf244409a8ab2d1c3a6136b7b",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-ba5279d892928cc08045ed682cb5618d",
+          "span_id": "a30632d018055992",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:10:37.159Z",
+          "last_update_time": "2026-12-15T21:10:37.159Z",
+          "expectation": {
+            "value": false
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-4c6d445b5ec74dc385a632c1746e182e",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-ba5279d892928cc08045ed682cb5618d",
+          "span_id": "a30632d018055992",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:10:37.159Z",
+          "last_update_time": "2026-12-15T21:10:37.159Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-6543126ce42e48fcab2f9e21739e760a",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-ba5279d892928cc08045ed682cb5618d",
+          "span_id": "a30632d018055992",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:10:37.159Z",
+          "last_update_time": "2026-12-15T21:10:37.159Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "6cf228f4d953c180afec92e156208620fae4f8ef7c4ceaf78e454b1428956a80",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-ba5279d892928cc08045ed682cb5618d/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-04\", \"incident_id\": \"DEDUP-04\", \"raw_text\": \"Los reportes históricos otra vez demoran varios segundos.\"}",
+      "response_preview": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"semantic\", \"rationale\": \"Ninguno de los candidatos representa el mismo incidente reportado sobre la demora en los reportes históricos. El candidato EVAL-SEED-DB habla de timeouts en PostgreSQL, EVAL-SEED-PAY de errores 502 en pagos y EVAL-SEED-AUTH de bloqueo de cuentas de usuario, los cuales son incidentes completamente distintos.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.6537053323157755}, {\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core...",
+      "execution_duration_ms": 1
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "ulJ52JKSjMCARe1oLLVhjQ==",
+          "span_id": "owYy0BgFWZI=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797368776313488600,
+          "end_time_unix_nano": 1797368776315020200,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-ba5279d892928cc08045ed682cb5618d\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-04\", \"incident_id\": \"DEDUP-04\", \"raw_text\": \"Los reportes históricos otra vez demoran varios segundos.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": false, \"duplicate_of\": [], \"strategy\": \"semantic\", \"rationale\": \"Ninguno de los candidatos representa el mismo incidente reportado sobre la demora en los reportes históricos. El candidato EVAL-SEED-DB habla de timeouts en PostgreSQL, EVAL-SEED-PAY de errores 502 en pagos y EVAL-SEED-AUTH de bloqueo de cuentas de usuario, los cuales son incidentes completamente distintos.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.6537053323157755}, {\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core\", \"duplicate_group_key\": \"payments-gateway:gateway_502\", \"similarity\": 0.6064622986597179}, {\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una cuenta de usuario se bloqueó después de intentos de contraseña incorrecta.\", \"component\": \"auth-identity\", \"status\": \"OPEN\", \"recommended_team\": \"Security-IAM\", \"duplicate_group_key\": \"auth-identity:account_access\", \"similarity\": 0.5944585556253996}], \"model_calls\": 1, \"model_error\": null, \"duration_seconds\": 5.889999999955762}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-cc8fa2804bf0f29c772b99e04bc28765",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T21:02:01.355Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 4823, \"num_spans\": 1, \"max\": 2130, \"p25\": 2130, \"p50\": 2130, \"p75\": 2130}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-03\", \"incident_id\": \"DEDUP-03\", \"raw_text\": \"Mi cuenta está bloqueada por intentos de contraseña incorrecta.\"}",
+        "mlflow.sourceRun": "515d04ff2166464995faccaa07f32000",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-AUTH\"], \"strategy\": \"semantic\", \"rationale\": \"El texto del usuario describe una cuenta bloqueada por intentos de contraseña incorrecta, lo cual coincide exactamente con la descripción del incident...",
+        "mlflow.trace.sizeBytes": "4823",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-0e25723c2dcd45c983453303f3118532",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-cc8fa2804bf0f29c772b99e04bc28765",
+          "span_id": "ee907e9f57246d21",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:06:16.309Z",
+          "last_update_time": "2026-12-15T21:06:16.309Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-7ad7f5c463ad4e0a88a7192585889ac0",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-cc8fa2804bf0f29c772b99e04bc28765",
+          "span_id": "ee907e9f57246d21",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:06:16.321Z",
+          "last_update_time": "2026-12-15T21:06:16.321Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-52627bb4e63543e3bcfc14049fd3f1d4",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-cc8fa2804bf0f29c772b99e04bc28765",
+          "span_id": "ee907e9f57246d21",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "dedup_rationale_groundedness"
+          },
+          "create_time": "2026-12-15T21:07:29.384Z",
+          "last_update_time": "2026-12-15T21:07:29.384Z",
+          "feedback": {
+            "value": null,
+            "error": {
+              "error_code": "SCORER_ERROR",
+              "error_message": "Failed to parse response from judge model. Response: {\n  \"rationale\": \"La explicación no distingue entre el mismo incidente y un tema similar recurrente. El bloqueo de una cuenta individual por intentos fallidos de contraseña es un evento puntual por usuario; asumir que es",
+              "stack_trace": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 478, in _invoke_with_tools\n    response_dict = json.loads(cleaned_response, strict=False)\n  File \"C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\json\\__init__.py\", line 359, in loads\n    return cls(**kw).decode(s)\n  File \"C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\json\\decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n  File \"C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\json\\decoder.py\", line 353, in raw_decode\n    obj, end = self.scan_once(s, idx)\njson.decoder.JSONDecodeError: Unterminated string starting at: line 2 column 16 (char 17)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 996, in run_scorer\n    value = call_with_retry(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py\", line 248, in call_with_retry\n    result = fn()\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py\", line 966, in _invoke_scorer\n    return scorer_func(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 989, in run\n    return self._run_with_timeout(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1094, in _run_with_timeout\n    raise outcome[\"error\"]\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1068, in _target\n    outcome[\"value\"] = self.run(**kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1010, in run\n    result = _to_python_scalar(self(**filtered))\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\telemetry\\track.py\", line 26, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 1929, in __call__\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\common.py\", line 33, in quality\n    answer = judge(inputs=inputs, outputs=outputs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\scorers\\base.py\", line 341, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py\", line 758, in __call__\n    feedback = _invoke_chat()\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py\", line 678, in _invoke_chat\n    return invoke_judge_model(\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\telemetry\\track.py\", line 26, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py\", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py\", line 131, in invoke\n    output = self._invoke(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n  File \"C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\.venv\\lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py\", line 480, in _invoke_with_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to parse response from judge model. Response: {\n  \"rationale\": \"La explicación no distingue entre el mismo incidente y un tema similar recurrente. El bloqueo de una cuenta individual por intentos fallidos de contraseña es un evento puntual por usuario; asumir que es\n"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-b92895ce0341423d8ef14d383c5da7be",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-cc8fa2804bf0f29c772b99e04bc28765",
+          "span_id": "ee907e9f57246d21",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:07:29.395Z",
+          "last_update_time": "2026-12-15T21:07:29.395Z",
+          "expectation": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-217a24b31bfc4f1291c2e81899fdbb70",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-cc8fa2804bf0f29c772b99e04bc28765",
+          "span_id": "ee907e9f57246d21",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:07:29.395Z",
+          "last_update_time": "2026-12-15T21:07:29.395Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[\"EVAL-SEED-AUTH\"]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-1c2afc392cc2457f94bd3d74a474e18a",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-cc8fa2804bf0f29c772b99e04bc28765",
+          "span_id": "ee907e9f57246d21",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:07:29.395Z",
+          "last_update_time": "2026-12-15T21:07:29.395Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "d6a8e161ba17dd67daf3e708416665a1d192257ea70d3ecdd0db5032478ce2a5",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-cc8fa2804bf0f29c772b99e04bc28765/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-03\", \"incident_id\": \"DEDUP-03\", \"raw_text\": \"Mi cuenta está bloqueada por intentos de contraseña incorrecta.\"}",
+      "response_preview": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-AUTH\"], \"strategy\": \"semantic\", \"rationale\": \"El texto del usuario describe una cuenta bloqueada por intentos de contraseña incorrecta, lo cual coincide exactamente con la descripción del incidente EVAL-SEED-AUTH.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una cuenta de usuario se bloqueó después de intentos de contraseña incorrecta.\", \"component\": \"auth-identity\", \"status\": \"OPEN\", \"recommended_team\": \"Security-IAM\", \"duplicate_group_key\": \"auth-identity:account_access\", \"similarity\": 0.9138484631160987}, {\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.5568272832129247}, {\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El ...",
+      "execution_duration_ms": 7
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "zI+igEvw8px3K5ngS8KHZQ==",
+          "span_id": "7pB+n1ckbSE=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797368521355487800,
+          "end_time_unix_nano": 1797368521363157000,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-cc8fa2804bf0f29c772b99e04bc28765\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-03\", \"incident_id\": \"DEDUP-03\", \"raw_text\": \"Mi cuenta está bloqueada por intentos de contraseña incorrecta.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-AUTH\"], \"strategy\": \"semantic\", \"rationale\": \"El texto del usuario describe una cuenta bloqueada por intentos de contraseña incorrecta, lo cual coincide exactamente con la descripción del incidente EVAL-SEED-AUTH.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una cuenta de usuario se bloqueó después de intentos de contraseña incorrecta.\", \"component\": \"auth-identity\", \"status\": \"OPEN\", \"recommended_team\": \"Security-IAM\", \"duplicate_group_key\": \"auth-identity:account_access\", \"similarity\": 0.9138484631160987}, {\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.5568272832129247}, {\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core\", \"duplicate_group_key\": \"payments-gateway:gateway_502\", \"similarity\": 0.546996805681174}], \"model_calls\": 1, \"model_error\": null, \"duration_seconds\": 1.8900000000139698}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-7d96011c8b7427ae12f99f90ce9d1f1e",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T20:58:40.944Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 4964, \"num_spans\": 1, \"max\": 2240, \"p25\": 2240, \"p50\": 2240, \"p75\": 2240}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-02\", \"incident_id\": \"DEDUP-02\", \"raw_text\": \"El checkout sigue sin cobrar tarjetas a los comercios; es la interrupción de pagos que ya reportaron.\"}",
+        "mlflow.sourceRun": "515d04ff2166464995faccaa07f32000",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-PAY\"], \"strategy\": \"semantic\", \"rationale\": \"El texto del usuario describe una interrupción en el cobro con tarjetas a los comercios en el checkout, lo cual coincide directamente con el reporte EV...",
+        "mlflow.trace.sizeBytes": "4964",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-7e51c48e560f400991ea32d6908d9b2a",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-7d96011c8b7427ae12f99f90ce9d1f1e",
+          "span_id": "68b6e78ac7a4c186",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:02:01.365Z",
+          "last_update_time": "2026-12-15T21:02:01.365Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-93b2dcdf8f494ff1bda5de1bad3f05a4",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-7d96011c8b7427ae12f99f90ce9d1f1e",
+          "span_id": "68b6e78ac7a4c186",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:02:01.371Z",
+          "last_update_time": "2026-12-15T21:02:01.371Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-3f3c3d2e0988459ca32ee24ad04b93f5",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-7d96011c8b7427ae12f99f90ce9d1f1e",
+          "span_id": "68b6e78ac7a4c186",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:06:15.513Z",
+          "last_update_time": "2026-12-15T21:06:15.513Z",
+          "feedback": {
+            "value": 1.0
+          },
+          "rationale": "La explicación se fundamenta con precisión en el texto del nuevo reporte y en el incidente candidato abierto EVAL-SEED-PAY. Identifica correctamente la equivalencia semántica entre ambos reportes (fallo en el cobro con tarjetas afectando a los comercios) sin inventar causas, detalles ni identificadores.",
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "verdict": "yes",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-489922a8175a4ab5b5d897133a1d9e47",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-7d96011c8b7427ae12f99f90ce9d1f1e",
+          "span_id": "68b6e78ac7a4c186",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:06:15.534Z",
+          "last_update_time": "2026-12-15T21:06:15.534Z",
+          "expectation": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-33c84579cee54134a59a7e457ca7eecd",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-7d96011c8b7427ae12f99f90ce9d1f1e",
+          "span_id": "68b6e78ac7a4c186",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:06:15.534Z",
+          "last_update_time": "2026-12-15T21:06:15.534Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[\"EVAL-SEED-PAY\"]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-58d2d9af772e4a4694e53f0cfb287b16",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-7d96011c8b7427ae12f99f90ce9d1f1e",
+          "span_id": "68b6e78ac7a4c186",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:06:15.534Z",
+          "last_update_time": "2026-12-15T21:06:15.534Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "2c87d578380c8071beebe77dcbfbe25eee7247f8c0278cfa3343e82db48773e5",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-7d96011c8b7427ae12f99f90ce9d1f1e/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-02\", \"incident_id\": \"DEDUP-02\", \"raw_text\": \"El checkout sigue sin cobrar tarjetas a los comercios; es la interrupción de pagos que ya reportaron.\"}",
+      "response_preview": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-PAY\"], \"strategy\": \"semantic\", \"rationale\": \"El texto del usuario describe una interrupción en el cobro con tarjetas a los comercios en el checkout, lo cual coincide directamente con el reporte EVAL-SEED-PAY que indica que el procesador devuelve 502 y los comercios han dejado de recibir pagos.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core\", \"duplicate_group_key\": \"payments-gateway:gateway_502\", \"similarity\": 0.7781354761691331}, {\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:conne...",
+      "execution_duration_ms": 0
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "fZYBHIt0J64S+Z+Qzp0fHg==",
+          "span_id": "aLbnisekwYY=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797368320944971100,
+          "end_time_unix_nano": 1797368320945631400,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-7d96011c8b7427ae12f99f90ce9d1f1e\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-02\", \"incident_id\": \"DEDUP-02\", \"raw_text\": \"El checkout sigue sin cobrar tarjetas a los comercios; es la interrupción de pagos que ya reportaron.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-PAY\"], \"strategy\": \"semantic\", \"rationale\": \"El texto del usuario describe una interrupción en el cobro con tarjetas a los comercios en el checkout, lo cual coincide directamente con el reporte EVAL-SEED-PAY que indica que el procesador devuelve 502 y los comercios han dejado de recibir pagos.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core\", \"duplicate_group_key\": \"payments-gateway:gateway_502\", \"similarity\": 0.7781354761691331}, {\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.5685620410111272}, {\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una cuenta de usuario se bloqueó después de intentos de contraseña incorrecta.\", \"component\": \"auth-identity\", \"status\": \"OPEN\", \"recommended_team\": \"Security-IAM\", \"duplicate_group_key\": \"auth-identity:account_access\", \"similarity\": 0.5486827679760781}], \"model_calls\": 1, \"model_error\": null, \"duration_seconds\": 1.2189999999827705}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  },
+  {
+    "info": {
+      "trace_id": "tr-1cb3ba9b512cb0e17a99da51f7895f18",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "2"
+        }
+      },
+      "request_time": "2026-12-15T20:58:40.686Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.source.git.commit": "52ffb6805f4464430272c8c809eb036eb2add17c",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 4804, \"num_spans\": 1, \"max\": 2108, \"p25\": 2108, \"p50\": 2108, \"p75\": 2108}",
+        "mlflow.source.name": "C:\\Users\\USER\\Documents\\2026-2\\POSGRADO UNAL\\ISIA\\incidentops-semana3\\evals\\rejudge_dedup.py",
+        "mlflow.traceInputs": "{\"case_id\": \"DEDUP-01\", \"incident_id\": \"DEDUP-01\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\"}",
+        "mlflow.sourceRun": "515d04ff2166464995faccaa07f32000",
+        "mlflow.source.git.repoURL": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps.git",
+        "mlflow.source.git.branch": "006-triage-agent-evals",
+        "mlflow.user": "USER",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.traceOutputs": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-PAY\"], \"strategy\": \"semantic\", \"rationale\": \"El candidato EVAL-SEED-PAY tiene un texto identico al incidente descrito, refiriendose al mismo error 502 al cobrar tarjetas y afectando los pagos de l...",
+        "mlflow.trace.sizeBytes": "4804",
+        "mlflow.trace.infoFinalized": "true"
+      },
+      "assessments": [
+        {
+          "assessment_id": "a-b834da7182cf4ce0a647d9503ea82116",
+          "assessment_name": "duplicate_decision_exact",
+          "trace_id": "tr-1cb3ba9b512cb0e17a99da51f7895f18",
+          "span_id": "298922d256b2ae45",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:58:40.949Z",
+          "last_update_time": "2026-12-15T20:58:40.949Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:6e6b4c0f0858b1ba9d282a59735ca8c7310611848130daffb9433572abe71ad5",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-333f9aab63384c4dba76e99e3c9256bc",
+          "assessment_name": "short_circuit_strategy",
+          "trace_id": "tr-1cb3ba9b512cb0e17a99da51f7895f18",
+          "span_id": "298922d256b2ae45",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T20:58:40.949Z",
+          "last_update_time": "2026-12-15T20:58:40.949Z",
+          "feedback": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:d18a9321f9bcfb17c50577086a9e4ff83c4e6eb2d86095e4050d78495fdecdf7",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-737925f35473427ebcdaa5bd9f172673",
+          "assessment_name": "dedup_rationale_groundedness",
+          "trace_id": "tr-1cb3ba9b512cb0e17a99da51f7895f18",
+          "span_id": "298922d256b2ae45",
+          "source": {
+            "source_type": "CODE",
+            "source_id": "default"
+          },
+          "create_time": "2026-12-15T21:02:00.720Z",
+          "last_update_time": "2026-12-15T21:02:00.720Z",
+          "feedback": {
+            "value": 1.0
+          },
+          "rationale": "La justificación se basa fielmente en el texto de entrada y en el candidato abierto recuperado (EVAL-SEED-PAY), cuyo texto es idéntico al reporte evaluado. La explicación describe con precisión el error y el impacto sin inventar identificadores ni causas ajenas.",
+          "metadata": {
+            "mlflow.assessment.scorerDigest": "sha256:f673df9532f8aab7f57cbfdd57fdbe46088ff55577b309ffd9cad47220879cff",
+            "verdict": "yes",
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          },
+          "valid": true
+        },
+        {
+          "assessment_id": "a-93c553be95e7453eb0441bc4fb23a036",
+          "assessment_name": "is_duplicate",
+          "trace_id": "tr-1cb3ba9b512cb0e17a99da51f7895f18",
+          "span_id": "298922d256b2ae45",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:02:00.739Z",
+          "last_update_time": "2026-12-15T21:02:00.739Z",
+          "expectation": {
+            "value": true
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-7f995079a4cb46fa9f7a2367d46072e1",
+          "assessment_name": "duplicate_of",
+          "trace_id": "tr-1cb3ba9b512cb0e17a99da51f7895f18",
+          "span_id": "298922d256b2ae45",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:02:00.739Z",
+          "last_update_time": "2026-12-15T21:02:00.739Z",
+          "expectation": {
+            "serialized_value": {
+              "serialization_format": "JSON_FORMAT",
+              "value": "[\"EVAL-SEED-PAY\"]"
+            }
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        },
+        {
+          "assessment_id": "a-2c9187f8f62d48cf8b85c178a09f68c6",
+          "assessment_name": "expected_agent_strategy",
+          "trace_id": "tr-1cb3ba9b512cb0e17a99da51f7895f18",
+          "span_id": "298922d256b2ae45",
+          "source": {
+            "source_type": "HUMAN",
+            "source_id": "USER"
+          },
+          "create_time": "2026-12-15T21:02:00.739Z",
+          "last_update_time": "2026-12-15T21:02:00.739Z",
+          "expectation": {
+            "value": "semantic"
+          },
+          "metadata": {
+            "mlflow.assessment.sourceRunId": "515d04ff2166464995faccaa07f32000"
+          }
+        }
+      ],
+      "tags": {
+        "mlflow.eval.requestId": "9d9a6212d723616f64b41518743b11665827a6b9a8db5556484a3b2a0a8e376e",
+        "mlflow.traceName": "root_span",
+        "mlflow.trace.spansLocation": "TRACKING_STORE",
+        "mlflow.artifactLocation": "mlflow-artifacts:/2/traces/tr-1cb3ba9b512cb0e17a99da51f7895f18/artifacts"
+      },
+      "request_preview": "{\"case_id\": \"DEDUP-01\", \"incident_id\": \"DEDUP-01\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\"}",
+      "response_preview": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-PAY\"], \"strategy\": \"semantic\", \"rationale\": \"El candidato EVAL-SEED-PAY tiene un texto identico al incidente descrito, refiriendose al mismo error 502 al cobrar tarjetas y afectando los pagos de los comercios.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core\", \"duplicate_group_key\": \"payments-gateway:gateway_502\", \"similarity\": 1.0}, {\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.6266604219039562}, {\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una c...",
+      "execution_duration_ms": 2
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "HLO6m1EssOF6mdpR94lfGA==",
+          "span_id": "KYki0layrkU=",
+          "parent_span_id": null,
+          "name": "root_span",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1797368320686449200,
+          "end_time_unix_nano": 1797368320688549800,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-1cb3ba9b512cb0e17a99da51f7895f18\"",
+            "mlflow.spanType": "\"CHAIN\"",
+            "mlflow.spanInputs": "{\"case_id\": \"DEDUP-01\", \"incident_id\": \"DEDUP-01\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\"}",
+            "mlflow.spanOutputs": "{\"is_duplicate\": true, \"duplicate_of\": [\"EVAL-SEED-PAY\"], \"strategy\": \"semantic\", \"rationale\": \"El candidato EVAL-SEED-PAY tiene un texto identico al incidente descrito, refiriendose al mismo error 502 al cobrar tarjetas y afectando los pagos de los comercios.\", \"rationale_origin\": \"instrumented_verifier\", \"retrieved_incidents\": [{\"incident_id\": \"EVAL-SEED-PAY\", \"raw_text\": \"El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos.\", \"component\": \"payments-gateway\", \"status\": \"OPEN\", \"recommended_team\": \"Backend-Core\", \"duplicate_group_key\": \"payments-gateway:gateway_502\", \"similarity\": 1.0}, {\"incident_id\": \"EVAL-SEED-DB\", \"raw_text\": \"PostgreSQL primario tiene 95% del pool ocupado y timeouts intermitentes en consultas.\", \"component\": \"database-cluster\", \"status\": \"OPEN\", \"recommended_team\": \"Data-DBA\", \"duplicate_group_key\": \"database-cluster:connection_pool\", \"similarity\": 0.6266604219039562}, {\"incident_id\": \"EVAL-SEED-AUTH\", \"raw_text\": \"Una cuenta de usuario se bloqueó después de intentos de contraseña incorrecta.\", \"component\": \"auth-identity\", \"status\": \"OPEN\", \"recommended_team\": \"Security-IAM\", \"duplicate_group_key\": \"auth-identity:account_access\", \"similarity\": 0.5272722296475266}], \"model_calls\": 1, \"model_error\": null, \"duration_seconds\": 4.625}",
+            "mlflow.spanLogLevel": "10"
+          },
+          "links": []
+        }
+      ]
+    }
+  }
+]

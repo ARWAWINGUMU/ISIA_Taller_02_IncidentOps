@@ -8,8 +8,9 @@ ocho de deduplicación, scorers exactos, jueces reales y pruebas offline.
 Consultar [EVALS_LOG](./EVALS_LOG.md), [reproducción](./evals/README.md) y
 [evidencias](./evidencia/semana4/INDICE.md).
 
-La comparación de triaje ya se exportó; la de deduplicación continúa en esta
-sesión. El pendiente humano obligatorio son diez juicios sobre las
+Las comparaciones de triaje y deduplicación están exportadas con sus
+coberturas y las limitaciones del proveedor. Se conservan también los intentos
+interrumpidos por cuota y el cambio de juez en deduplicación. El pendiente humano obligatorio son diez juicios sobre las
 [justificaciones reales](./evals/REVISION_HUMANA.md). No se inventa esa revisión
 ni se considera completa la entrega sin ella. No se publica una release semana-4
 mientras permanezca ese pendiente.
