@@ -71,3 +71,21 @@ FN=yes/no (humano/juez). Con marginales degeneradas, kappa se informa indefinido
 `uv run ruff check src/ evals/ tests/` y `uv run pytest -v`.
 Los tests usan dobles y no requieren Docker, Gemini ni un servidor MLflow.
 Ruff TID251 prohíbe MLflow en dominio, aplicación y adaptadores de entrada.
+
+## Repetir solo el juicio ante agotamiento de cuota
+
+La primera comparación dedup agotó la cuota diaria de Gemini 3.5 Flash: el
+baseline tuvo cobertura 4/8; la corrida agente se detuvo después de guardar
+sus ocho predicciones. Ambas evidencias se conservan. Se verificó disponibilidad
+de Gemini 3.7 Flash y se inició una comparación adicional con ese mismo juez
+para ambas salidas congeladas, sin reclasificar:
+
+```bash
+uv run --env-file .env python -m evals.rejudge_dedup --baseline-run 5c36f882f1df45b787a1d8be4f002b28 --agent-run 833e87b9d006432aa3678380c6deeb7b --judge-model gemini-3.7-flash
+```
+
+Cada nueva corrida registra `predictions_source_run`, `classification_reexecuted=false`
+y `judge_model`. Se limitan a cero los reintentos para no insistir contra una
+cuota diaria agotada. Los snapshots originales quedan intactos. El triaje y
+su calibración conservan el juez Gemini 3.5 Flash y su corrida original;
+no mezclar veredictos de modelos distintos en una misma matriz.
