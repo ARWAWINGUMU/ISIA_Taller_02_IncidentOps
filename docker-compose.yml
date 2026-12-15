@@ -14,6 +14,37 @@ services:
       interval: 5s
       timeout: 3s
       retries: 12
+  db-eval:
+    image: pgvector/pgvector:pg16
+    profiles:
+      - eval
+    environment:
+      POSTGRES_DB: incidentops_eval
+      POSTGRES_USER: incidentops
+      POSTGRES_PASSWORD: incidentops
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_eval_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U incidentops -d incidentops_eval"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0
+    profiles:
+      - eval
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    command: mlflow server --backend-store-uri sqlite:////mlflow/mlflow.db --artifacts-destination /mlflow/artifacts --serve-artifacts --host 0.0.0.0 --port 5000 --workers 1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
   api:
     build: .
     environment:
@@ -33,3 +64,5 @@ services:
       retries: 5
 volumes:
   postgres_data:
+  postgres_eval_data:
+  mlflow_data:

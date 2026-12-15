@@ -1,0 +1,106 @@
+[
+  {
+    "inputs": {
+      "case_id": "DEDUP-01",
+      "incident_id": "DEDUP-01",
+      "raw_text": "El procesador devuelve 502 al cobrar tarjetas. Varios comercios han dejado de recibir pagos."
+    },
+    "expectations": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-PAY"
+      ],
+      "expected_agent_strategy": "semantic"
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-02",
+      "incident_id": "DEDUP-02",
+      "raw_text": "El checkout sigue sin cobrar tarjetas a los comercios; es la interrupción de pagos que ya reportaron."
+    },
+    "expectations": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-PAY"
+      ],
+      "expected_agent_strategy": "semantic"
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-03",
+      "incident_id": "DEDUP-03",
+      "raw_text": "Mi cuenta está bloqueada por intentos de contraseña incorrecta."
+    },
+    "expectations": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-AUTH"
+      ],
+      "expected_agent_strategy": "semantic"
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-04",
+      "incident_id": "DEDUP-04",
+      "raw_text": "Los reportes históricos otra vez demoran varios segundos."
+    },
+    "expectations": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "expected_agent_strategy": "semantic"
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-05",
+      "incident_id": "DEDUP-05",
+      "raw_text": "Solicito cambiar el botón CSV de gris a verde."
+    },
+    "expectations": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "expected_agent_strategy": "semantic"
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-06",
+      "incident_id": "EVAL-SEED-PAY",
+      "raw_text": "El procesador devuelve 502 al cobrar tarjetas."
+    },
+    "expectations": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "expected_agent_strategy": "semantic"
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-07",
+      "incident_id": "DEDUP-07",
+      "raw_text": "Ingress de producción tiene timeouts en el 35% de peticiones."
+    },
+    "expectations": {
+      "is_duplicate": false,
+      "duplicate_of": [],
+      "expected_agent_strategy": "semantic"
+    }
+  },
+  {
+    "inputs": {
+      "case_id": "DEDUP-08",
+      "incident_id": "DEDUP-08",
+      "raw_text": "El PostgreSQL primario tiene el pool al 95% y consultas con timeout."
+    },
+    "expectations": {
+      "is_duplicate": true,
+      "duplicate_of": [
+        "EVAL-SEED-DB"
+      ],
+      "expected_agent_strategy": "semantic"
+    }
+  }
+]

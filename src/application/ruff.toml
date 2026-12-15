@@ -1,6 +1,7 @@
 ﻿extend = "../../pyproject.toml"
 
 [lint.flake8-tidy-imports.banned-api]
+"mlflow" = { msg = "La evaluación reside fuera de aplicación, en evals/." }
 "fastapi" = { msg = "Aplicación no depende de HTTP." }
 "typer" = { msg = "Aplicación no depende de CLI." }
 "sqlite3" = { msg = "Aplicación depende de puertos." }

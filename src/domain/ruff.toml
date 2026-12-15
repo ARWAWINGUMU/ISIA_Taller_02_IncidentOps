@@ -1,6 +1,7 @@
 ﻿extend = "../../pyproject.toml"
 
 [lint.flake8-tidy-imports.banned-api]
+"mlflow" = { msg = "La evaluación reside fuera del dominio, en evals/." }
 "fastapi" = { msg = "El dominio no depende de FastAPI." }
 "typer" = { msg = "El dominio no depende de Typer." }
 "sqlite3" = { msg = "El dominio no depende de persistencia." }
