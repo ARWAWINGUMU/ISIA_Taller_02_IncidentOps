@@ -73,14 +73,16 @@ Las mediciones históricas de context_audit conservan alcance y fecha: no se rec
 
 ## 5. Informe de Revisión Humana sobre Código y Pruebas Generadas por IA
 
-**Estado: revisión personal solicitada al estudiante; aún no recibida para Semana 5.** La adopción de las diez valoraciones de Semana 4 no se extiende automáticamente a este informe.
+**Estado: revisión personal recibida el 16 de diciembre de 2026.** Yeiner Arwawingumu Zapata Vallejo revisó y adoptó expresamente los dos hallazgos y sus correcciones. Esta confirmación es específica de Semana 5; [mensaje literal disponible](./evidencia/semana5/confirmacion_revision_personal.json).
 
-Dos hallazgos técnicos reales, revisados automáticamente por Codex aplicando los criterios de security-auditor y qa-test-auditor, están preparados para valoración personal:
+Dos hallazgos técnicos reales, revisados automáticamente por Codex aplicando los criterios de security-auditor y qa-test-auditor, fueron revisados y adoptados personalmente por el estudiante:
 
 1. **Sobrebloqueo en código generado por OpenCode.** El [borrador conservado](./evidencia/semana5/guardrails_borrador_opencode.py) promocionaba a P0 cualquier mención de pagos y cualquier sospecha de inyección. Esto convertía mantenimiento benigno en emergencia. La versión corregida exige hechos críticos explícitos de fuga entre organizaciones o interrupción total con 502; pruebas de pagos planificados, company_id sin fuga y TLS conservan P3. También se eliminó el truncamiento silencioso: la frontera REST rechaza exceso con 422.
 2. **Pruebas iniciales insuficientes para acreditar separación de instrucciones.** Las primeras pruebas negativas verificaban prioridad/equipo; habrían permitido aprobar esos resultados aunque el prompt siguiera mezclando instrucciones y datos. Se añadió `test_prompt_roles_and_escaping_are_real_not_only_final_labels`, que inspecciona mensajes realmente enviados al modelo doble, exige SystemMessage/HumanMessage y escape de `<system>`. Otra prueba parsea XML y confirma que el intento de cerrar el bloque permanece como texto sin elementos hijos. Esto mejora la evidencia de frontera; no demuestra resistencia universal del modelo.
 
-No se atribuyen estas conclusiones al estudiante sin recibir su revisión. Tampoco se inventa una transcripción manual ni una auditoría humana a partir de las salidas de herramientas.
+> Revisé los dos hallazgos y sus correcciones. Estoy de acuerdo y los adopto como mi revisión personal de la semana 5.
+
+La declaración anterior es el mensaje literal recibido del estudiante. El análisis técnico inicial y las correcciones fueron asistidos por Codex/OpenCode; su adopción personal posterior no se presenta como análisis manual independiente ni como una exportación completa de la conversación.
 
 La exportación inicial usó un filtro incorrecto de tags y arrojó cero trazas; se conserva como intento fallido y se corrigió a `metadata.mlflow.sourceRun`. MLflow etiqueta automáticamente algunas expectativas de datasets como HUMAN/USER: son datos sintéticos preparados por Codex y **no una revisión personal recibida**. La comprobación correcta de trazas y limpieza está en [auditoría](./evidencia/semana5/auditoria_mlflow_limpieza.json).
 

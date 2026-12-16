@@ -40,7 +40,7 @@
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T022 Document threat modeling and mitigation coverage in `QA_SECURITY_LOG.md` tracking `SecurityAuditLogEntry` entries (`threat_id`, `category`, `mitigation`, `status`) per `data-model.md`
+- [x] T022 Document threat modeling and mitigation coverage in `QA_SECURITY_LOG.md` tracking `SecurityAuditLogEntry` entries (`threat_id`, `category`, `mitigation`, `status`) per `data-model.md`
 - [x] T023 Perform final verification of architectural boundaries, ensuring pure domain remains free of AI SDKs and guardrail logic
 
 ---
@@ -81,9 +81,8 @@ RED real y tests negativos. GREEN conserva los mismos inputs/expectations.
 Un fallback no acredita éxito del agente; un error/traza ausente no se inventa.
 MCP escritura solo puede habilitarse por configuración confiable del servidor,
 nunca por un argumento de herramienta ni por instrucciones en un reporte.
-T022 incluye sección5 de revisión humana sobre dos ejemplos reales y permanece
-pendiente hasta recibir esa revisión; la auditoría automatizada no la sustituye.
+T022 incluye sección5 de revisión humana sobre dos ejemplos reales; la confirmación personal del estudiante se recibió el 2026-12-16 y se conserva literalmente. La auditoría automatizada se mantiene diferenciada.
 
 
 ## Estado verificado de cierre
-T001–T021 y T023 implementados/verificados; T020 incluye UID10001 real en Docker. T021 CI local y remoto pasan (run49721299603, commit8627e98). T022 bitácora redactada, revisión humana personal pendiente de respuesta. Los límites de4000 se rechazan en schemas REST, sin truncamiento silencioso del guardrail; las vistas mencionadas no añaden campos al dominio.
+T001–T021 y T023 implementados/verificados; T020 incluye UID10001 real en Docker. T021 CI local y remoto pasan (run49721299603, commit8627e98). T022 bitácora redactada y revisión personal confirmada expresamente el 2026-12-16; evidencia/semana5/confirmacion_revision_personal.json. Los límites de4000 se rechazan en schemas REST, sin truncamiento silencioso del guardrail; las vistas mencionadas no añaden campos al dominio.

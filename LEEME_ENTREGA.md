@@ -1,4 +1,4 @@
-# Entrega acumulada IncidentOps — Semana 5 en revisión
+# Entrega acumulada IncidentOps — Semana 5
 
 **Estudiante y autor:** Yeiner Arwawingumu Zapata Vallejo.
 
@@ -7,9 +7,9 @@ La semana 5 implementa seguridad V1–V4, ADR-007, trazas opcionales, EDD real a
 
 Verificación local: 73 pruebas y 17 subpruebas, cobertura conjunta 81,95 %, Ruff normal/S sin hallazgos y Compose válido. En ambos agentes GREEN obtuvo 6/6 resultados esperados, cuatro ataques y dos benignos; cero llamadas a juez. Los registros poison temporales se limpiaron; se verifican tablas de incidentes y embeddings. Estos resultados de corpus pequeño no acreditan seguridad universal.
 
-Código y evidencias publicados para revisión: [Pull request Semana 5](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/pull/1). Permanece borrador hasta recibir la revisión personal solicitada; no se confunde con la entrega final de Semana 4.
+Enlace de entrega: [Release Semana 5 y ZIP](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-5). Código y evidencias: [Pull request Semana 5](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/pull/1). La Semana 4 conserva su versión independiente.
 
-Pendiente real: respuesta del estudiante a la revisión personal de dos hallazgos de Semana 5. GitHub Actions remoto aprobó todos los gates en [la corrida del commit 8627e98](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/actions/runs/49721299603). La revisión personal confirmada de Semana 4 permanece válida solo para esa semana. La bitácora distingue revisión automatizada y humana; no se atribuyen al estudiante conclusiones aún no adoptadas.
+Revisión personal completada: el estudiante adoptó expresamente los dos hallazgos y sus correcciones el 16 de diciembre de 2026; [confirmación](./evidencia/semana5/confirmacion_revision_personal.json). No quedan actividades académicas pendientes identificadas; se conserva la limitación de una traza ausente descrita abajo. GitHub Actions remoto aprobó todos los gates en [la corrida del commit 8627e98](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/actions/runs/49721299603). La revisión personal confirmada de Semana 4 permanece válida solo para esa semana. La bitácora distingue revisión automatizada y humana; no se atribuyen al estudiante conclusiones aún no adoptadas.
 
 Docker final construido y ejecutado: appuser, UID10001. Trazas GREEN: dedup12/12 y triage11/12 esperadas; falta un span de ejecución de triage por fallo de exportación, sin pérdida de las seis predicciones ni sus métricas. Esta limitación queda documentada y no se presenta como cobertura completa de tracing.
 

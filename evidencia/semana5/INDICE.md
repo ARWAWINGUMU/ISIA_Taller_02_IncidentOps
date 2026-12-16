@@ -10,6 +10,6 @@ Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo.
 - [RED triage](./RED_triage_live.txt), [RED dedup reintento](./RED_dedup_live_reintento.txt), [GREEN triage](./GREEN_triage_live.txt), [GREEN dedup reintento](./GREEN_dedup_live_reintento.txt). Intentos iniciales fallidos conservados.
 - [Ruff normal](./ruff_final.txt), [Ruff S](./ruff_security_final.txt), [Compose](./compose_config.txt).
 - [Construcción Docker final](./docker_build_final.txt); se conservan fallo de CA e intento de permisos sustituido.
-- [Bitácora e informe de revisión](../../QA_SECURITY_LOG.md): valoración personal aún pendiente.
+- [Bitácora e informe de revisión](../../QA_SECURITY_LOG.md): [valoración personal confirmada](./confirmacion_revision_personal.json) el 2026-12-16.
 
 Las expectativas HUMAN/USER creadas automáticamente por MLflow proceden del dataset sintético; no acreditan evaluación personal del estudiante. La primera auditoría con filtro incorrecto se conserva y no se usa para afirmar ausencia de trazas.
