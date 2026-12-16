@@ -1,0 +1,21 @@
+## Completion Report
+
+- **Generated tasks.md path**: `specs/007-security-hardening-gates/tasks.md`
+- **Total Task Count**: 23 tasks
+- **Task Count per User Story / Phase**:
+  - Phase 1 (Setup): 2 tasks
+  - Phase 2 (Foundational): 2 tasks
+  - Phase 3 (User Story 1 - P1): 8 tasks (`[US1]`)
+  - Phase 4 (User Story 2 - P2): 5 tasks (`[US2]`)
+  - Phase 5 (User Story 3 - P3): 4 tasks (`[US3]`)
+  - Phase 6 (Polish & Cross-Cutting): 2 tasks
+- **Parallel Opportunities Identified**:
+  - API Key Auth middleware (`T010`) in parallel with XML sanitization (`T005`/`T006`).
+  - Isolated database evaluation `db-eval` (`T016`) in parallel with V2 duplicate detector test harness (`T014`).
+  - Non-root Docker `appuser` configuration (`T020`) in parallel with Ruff security linting configuration (`T018`).
+- **Independent Test Criteria**:
+  - **US1**: Tested via adversarial XML reports, IDOR test vectors, malformed API payloads, and API key authentication checks.
+  - **US2**: Tested via 6-case V2 duplicate detection evaluation suite, telemetry attribute inspection, and V3 MCP read-only write rejection.
+  - **US3**: Tested via Ruff static security analysis (`--select S`) and pytest-cov (`--cov-fail-under=80`).
+- **Suggested MVP Scope**: User Story 1 (Phase 3) covering boundary sanitization, XML wrapping, deterministic security floors, API validation size limits, optional API key authentication, and safe 500 error handling.
+- **Format Validation**: All tasks strictly follow the required checklist format (`- [ ] [TaskID] [P?] [Story?] Description with file path`) and explicitly cite canonical fields from `data-model.md`.

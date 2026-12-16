@@ -21,13 +21,20 @@ El sistema implementa una estricta Arquitectura Hexagonal (`src/domain`, `src/ap
 La clasificación de incidentes mediante agentes reside en un adaptador externo detrás de `TriageClassifierPort`. Dicho adaptador tolera fallos de red, ausencia de credenciales, timeouts y salidas inválidas mediante fallback determinista. Se aplican políticas de mínimo privilegio y delimitación estricta de datos externos en fronteras (V1–V4).
 
 ### IV. Pruebas BDD, Cobertura y Test-First (>=80%)
-Los cambios de comportamiento se especifican mediante escenarios BDD (`specs/007-security-hardening-gates`) y se verifican rigurosamente con pytest (exigiendo cobertura >=80%) y Ruff. El ciclo Red-Green-Refactor se aplica a nivel de contrato y aceptación, precedido por la gobernanza causal obligatoria.
+Los cambios de comportamiento se especifican mediante escenarios BDD (`specs/007-security-hardening-gates`) y se verifican con pytest (cobertura combinada >=80% sobre `src/domain` y `src/application`) y Ruff. El ciclo Red-Green-Refactor se aplica a nivel de contrato y aceptación, precedido por la gobernanza causal obligatoria. La cobertura de líneas no equivale a seguridad.
 
-### V. Seguridad, Delimitación y Autenticación API Opcional (ADR-007)
-Se implementa hardening de seguridad: delimitación de datos externos, principio de mínimo privilegio en adaptadores y bases de datos, autenticación API opcional en adaptadores de entrada y verificación de seguridad estática mediante Ruff S (`security` linter) en CI.
+### V. Persistencia Intercambiable y Simplicity (ADR-004)
+La persistencia mantiene SQLite y PostgreSQL sin ORM, configurada mediante DATABASE_URL y puertos de repositorio. Se conserva el principio previo de simplicidad, contratos intercambiables y trazabilidad de decisiones; el hardening no lo reemplaza.
 
 ### VI. Evals, Observability y MLflow (ADR-006, ADR-007)
 Las evaluaciones y datasets de validación residen estrictamente fuera de `src/` (`evals/`). Se prohíbe MLflow en dominio, aplicación y adaptadores de entrada. Se contempla una excepción limitada y estrictamente controlada para tracing de MLflow opcional y desactivado por defecto en `src/adapters/outbound/observability.py`.
+
+### VII. Seguridad, Delimitación y Autenticación API Opcional (ADR-007)
+Se aplican delimitación de datos externos, mínimo privilegio en adaptadores,
+autenticación API opcional y análisis estático Ruff S en CI. El servidor MCP es
+un adaptador primario; los agentes, guardrails y observabilidad son secundarios.
+La comparación de API keys es constante en tiempo, sin afirmar autenticación
+HMAC, autorización por tenant ni inmunidad universal frente a prompt injection.
 
 ## Directrices Técnicas y Tecnológicas
 - **Stack tecnológico**: Python, pytest, Ruff (con reglas de seguridad Ruff S activas), LangGraph, FastAPI / CLI nativo, PostgreSQL / SQLite, MLflow (exclusivo en `evals/`, con excepción limitada de tracing opcional en `src/adapters/outbound/observability.py`).

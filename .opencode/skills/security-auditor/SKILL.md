@@ -10,7 +10,9 @@ inyección. No importes guardrails ni SDKs en dominio/aplicación.
 Comprueba whitelist de IDs, controles benignos, MCP solo lectura por defecto,
 autenticación API opcional en todas las rutas incidents, compare_digest,
 errores genéricos, usuario Docker sin privilegios y SQL estático parametrizado.
-Ejecuta Ruff S sin desactivar reglas globalmente. No imprimas ni leas .env.
+Durante la validación de implementación, ejecuta Ruff S sin desactivar reglas
+globalmente; en etapas de planificación realiza solo revisión estática de texto.
+No imprimas ni leas .env.
 Registra hallazgos reales con archivo, reproducción, impacto y corrección;
 separa evidencia automatizada de revisión personal declarada por el estudiante.
 No inventes ataques exitosos, métricas, aprobación humana ni escaneos externos.
