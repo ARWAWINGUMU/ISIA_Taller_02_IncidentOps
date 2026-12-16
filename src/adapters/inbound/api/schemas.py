@@ -26,8 +26,8 @@ class IncidentCreatedResponse(TriageResponse):
 
 
 class TriageRequest(BaseModel):
-    incident_id: str
-    raw_text: str
+    incident_id: str = Field(max_length=64)
+    raw_text: str = Field(max_length=4000)
 
     @field_validator('incident_id', 'raw_text')
     @classmethod
@@ -38,9 +38,9 @@ class TriageRequest(BaseModel):
 
 
 class CreateIncidentRequest(BaseModel):
-    title: str
-    raw_text: str
-    incident_id: str | None = None
+    title: str = Field(max_length=200)
+    raw_text: str = Field(max_length=4000)
+    incident_id: str | None = Field(default=None, min_length=1, max_length=64)
     created_at: datetime | None = None
     status: Literal['OPEN', 'IN_PROGRESS', 'ESCALATION_REQUIRED'] = 'OPEN'
 

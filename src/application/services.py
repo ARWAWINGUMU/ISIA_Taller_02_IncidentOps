@@ -1,6 +1,7 @@
 from dataclasses import asdict
 from datetime import datetime
 from uuid import uuid4
+import logging
 from src.domain.models import Incident
 from src.domain.sla_calculator import evaluate_sla_status
 from src.domain.triage_rules import classify_incident_report
@@ -37,14 +38,14 @@ class IncidentService:
                 semantic = self.duplicate_detector.detect(incident_id, raw_text)
                 matches = sorted(set(matches).union(semantic.duplicate_of))
             except Exception:
-                pass  # Coincidencia exacta sigue disponible.
+                logging.getLogger(__name__).warning('Verificación semántica no disponible; se conservan coincidencias exactas')
         incident = Incident(incident_id, title.strip(), triage.component, triage.severity, status, created_at or datetime.now(), None, triage.recommended_team, triage.duplicate_group_key)
         self.repository.save_incident(incident)
         if self.semantic_store is not None:
             try:
                 self.semantic_store.index(incident_id, raw_text)
             except Exception:
-                pass  # El índice es opcional; la persistencia no se revierte.
+                logging.getLogger(__name__).warning('Índice semántico no disponible; el incidente permanece guardado')
         return {**asdict(incident), **asdict(triage), 'is_duplicate': bool(matches), 'duplicate_of': matches, 'triage_strategy': triage.strategy}
 
     def evaluate_incident_sla(self, incident_id, reference_time=None):

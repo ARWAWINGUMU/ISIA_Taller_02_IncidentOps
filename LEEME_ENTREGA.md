@@ -1,3 +1,23 @@
+# Entrega acumulada IncidentOps — Semana 5 en revisión
+
+**Estudiante y autor:** Yeiner Arwawingumu Zapata Vallejo.
+
+La [Semana 4 está publicada y completa](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-4).
+La semana 5 implementa seguridad V1–V4, ADR-007, trazas opcionales, EDD real antes/después, autenticación REST opcional, MCP de solo lectura y gates de CI. Consultar [QA_SECURITY_LOG](./QA_SECURITY_LOG.md) y [evidencias](./evidencia/semana5/INDICE.md).
+
+Verificación local: 73 pruebas y 17 subpruebas, cobertura conjunta 81,95 %, Ruff normal/S sin hallazgos y Compose válido. En ambos agentes GREEN obtuvo 6/6 resultados esperados, cuatro ataques y dos benignos; cero llamadas a juez. Los cuatro poison temporales utilizados por agente/fase se limpiaron; se verifican tablas de incidentes y embeddings. Estos resultados de corpus pequeño no acreditan seguridad universal.
+
+Pendientes reales: respuesta del estudiante a la revisión personal de dos hallazgos de Semana 5 y comprobación de CI remota después del push. La revisión personal confirmada de Semana 4 permanece válida solo para esa semana. La bitácora distingue revisión automatizada y humana; no se atribuyen al estudiante conclusiones aún no adoptadas.
+
+Docker final construido y ejecutado: appuser, UID10001. Trazas GREEN: dedup12/12 y triage11/12 esperadas; falta un span de ejecución de triage por fallo de exportación, sin pérdida de las seis predicciones ni sus métricas. Esta limitación queda documentada y no se presenta como cobertura completa de tracing.
+
+Reproducir: `uv sync --frozen`; `uv run pytest -v --cov=src/domain --cov=src/application --cov-report=term-missing --cov-fail-under=80`; `uv run ruff check src tests evals`; `uv run ruff check --select S src/`.
+EDD: `uv run --env-file .env python -m evals.run_triage_security_eval --phase before` y `--phase after`; análogo para `evals.run_dedup_security_eval`. Solo db-eval (`incidentops_eval`), Gemini real y MLflow local. Las claves nunca se incluyen en la entrega.
+
+Configuración: `INCIDENTOPS_MCP_READONLY=true` por defecto; solo `false` en el entorno confiable del servidor habilita escritura. `INCIDENTOPS_API_KEY` vacío conserva acceso REST abierto; configurado requiere `X-API-Key` en todas las rutas de incidentes. `/health` permanece público. `MLFLOW_TRACING_ENABLED=false` por defecto. Docker ejecuta appuser UID10001; redes con CA propia pueden pasar `docker build --secret id=build_ca,src=ruta/ca.pem .`, sin desactivar TLS.
+
+## Registro conservado de Semana 4
+
 # Entrega acumulada IncidentOps — Semana 4
 
 **Estudiante y autor:** Yeiner Arwawingumu Zapata Vallejo.

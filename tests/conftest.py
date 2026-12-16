@@ -10,3 +10,6 @@ def pytest_configure(config):
     os.environ.pop('GEMINI_API_KEY', None)
     os.environ.pop('GOOGLE_API_KEY', None)
     os.environ['DATABASE_URL'] = 'sqlite:///:memory:'
+    os.environ['MLFLOW_TRACING_ENABLED'] = 'false'
+    os.environ.pop('INCIDENTOPS_API_KEY', None)
+    os.environ.pop('INCIDENTOPS_MCP_READONLY', None)

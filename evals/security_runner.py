@@ -19,6 +19,7 @@ def run(kind):
     load_dotenv()
     os.environ['MLFLOW_TRACING_ENABLED'] = 'true'
     os.environ['MLFLOW_GENAI_EVAL_MAX_WORKERS'] = '1'
+    os.environ['MLFLOW_HTTP_REQUEST_TIMEOUT'] = '60'
     experiment = f'incidentops-{kind}-security-edd'
     if not configure_mlflow_tracing(experiment_name=experiment):
         raise RuntimeError('No se pudo habilitar tracing; corrida cancelada')
