@@ -1,0 +1,12 @@
+[
+  {
+    "source": "src/adapters/outbound/langgraph_triage_agent.py",
+    "tag": "semana-4",
+    "sha256": "dfe6eda17f68056b50dc314dd88a4723c331bf67c68f64883fb7d5f3d05ee52a"
+  },
+  {
+    "source": "src/adapters/outbound/langgraph_duplicate_detector.py",
+    "tag": "semana-4",
+    "sha256": "723a4036c93d9a63a133eb852a93db64b9b697ba95b2f701b5c5d02bc3d5908c"
+  }
+]

@@ -44,3 +44,4 @@ ban-relative-imports = 'parents'
 
 [tool.ruff.lint.per-file-ignores]
 "evals/**/*.py" = ["TID251"]
+"src/adapters/outbound/observability.py" = ["TID251"]
