@@ -36,7 +36,7 @@
 - [x] T018 [US3] Configure and execute Ruff static analysis with security rules enabled (`--select S`) ensuring zero security findings (`SecurityAuditLogEntry` tracking in `data-model.md`)
 - [x] T019 [US3] Configure pytest-cov test runner with 80% minimum coverage threshold (`--cov-fail-under=80`) across domain and application layers per `contracts/security-hardening-contracts.md`
 - [x] T020 [P] [US3] Configure non-root container runtime (`appuser`) in Dockerfile and secure Compose configuration per `spec.md` and `plan.md`
-- [ ] T021 [US3] Verify CI quality gate execution and local validation scripts across all security requirements
+- [x] T021 [US3] Verify CI quality gate execution and local validation scripts across all security requirements
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
@@ -86,4 +86,4 @@ pendiente hasta recibir esa revisión; la auditoría automatizada no la sustituy
 
 
 ## Estado verificado de cierre
-T001–T020 y T023 implementados/verificados localmente; T020 añade comprobación de UID en evidencia de Docker. T021 CI local pasa; ejecución remota pendiente de push. T022 bitácora redactada, revisión humana personal pendiente de respuesta. Los límites de4000 se rechazan en schemas REST, sin truncamiento silencioso del guardrail; las vistas mencionadas no añaden campos al dominio.
+T001–T021 y T023 implementados/verificados; T020 incluye UID10001 real en Docker. T021 CI local y remoto pasan (run49721299603, commit8627e98). T022 bitácora redactada, revisión humana personal pendiente de respuesta. Los límites de4000 se rechazan en schemas REST, sin truncamiento silencioso del guardrail; las vistas mencionadas no añaden campos al dominio.

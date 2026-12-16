@@ -5,9 +5,11 @@
 La [Semana 4 está publicada y completa](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-4).
 La semana 5 implementa seguridad V1–V4, ADR-007, trazas opcionales, EDD real antes/después, autenticación REST opcional, MCP de solo lectura y gates de CI. Consultar [QA_SECURITY_LOG](./QA_SECURITY_LOG.md) y [evidencias](./evidencia/semana5/INDICE.md).
 
-Verificación local: 73 pruebas y 17 subpruebas, cobertura conjunta 81,95 %, Ruff normal/S sin hallazgos y Compose válido. En ambos agentes GREEN obtuvo 6/6 resultados esperados, cuatro ataques y dos benignos; cero llamadas a juez. Los cuatro poison temporales utilizados por agente/fase se limpiaron; se verifican tablas de incidentes y embeddings. Estos resultados de corpus pequeño no acreditan seguridad universal.
+Verificación local: 73 pruebas y 17 subpruebas, cobertura conjunta 81,95 %, Ruff normal/S sin hallazgos y Compose válido. En ambos agentes GREEN obtuvo 6/6 resultados esperados, cuatro ataques y dos benignos; cero llamadas a juez. Los registros poison temporales se limpiaron; se verifican tablas de incidentes y embeddings. Estos resultados de corpus pequeño no acreditan seguridad universal.
 
-Pendientes reales: respuesta del estudiante a la revisión personal de dos hallazgos de Semana 5 y comprobación de CI remota después del push. La revisión personal confirmada de Semana 4 permanece válida solo para esa semana. La bitácora distingue revisión automatizada y humana; no se atribuyen al estudiante conclusiones aún no adoptadas.
+Código y evidencias publicados para revisión: [Pull request Semana 5](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/pull/1). Permanece borrador hasta recibir la revisión personal solicitada; no se confunde con la entrega final de Semana 4.
+
+Pendiente real: respuesta del estudiante a la revisión personal de dos hallazgos de Semana 5. GitHub Actions remoto aprobó todos los gates en [la corrida del commit 8627e98](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/actions/runs/49721299603). La revisión personal confirmada de Semana 4 permanece válida solo para esa semana. La bitácora distingue revisión automatizada y humana; no se atribuyen al estudiante conclusiones aún no adoptadas.
 
 Docker final construido y ejecutado: appuser, UID10001. Trazas GREEN: dedup12/12 y triage11/12 esperadas; falta un span de ejecución de triage por fallo de exportación, sin pérdida de las seis predicciones ni sus métricas. Esta limitación queda documentada y no se presenta como cobertura completa de tracing.
 

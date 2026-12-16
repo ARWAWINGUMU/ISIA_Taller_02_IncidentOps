@@ -67,7 +67,7 @@ El comportamiento previo de FastAPI ya ocultaba el detalle interno; el fallo RED
 
 Ruff normal y `ruff check --select S src/` pasan. Los hallazgos reales fueron tres S110 (`except/pass`) en servicios y context_audit; ahora hay mensajes genéricos sin secretos. No se encontró S608 en el SQL parametrizado existente y no se inventa una corrección de esa regla. No se añadieron supresiones globales. La excepción TID251 de MLflow se restringe al único adaptador de observabilidad.
 
-[CI](./.github/workflows/ci.yml) ejecuta instalación frozen, Ruff normal y S, cobertura mínima 80 % y Compose config. La validación local no se presenta como una ejecución remota de GitHub Actions todavía no realizada. Docker usa appuser UID10001. La primera construcción falló por certificado de red; el reintento usa CA temporal como secreto BuildKit, sin desactivar TLS ni copiar certificados a la imagen. Su resultado final se conserva por separado.
+[CI](./.github/workflows/ci.yml) ejecuta instalación frozen, Ruff normal y S, cobertura mínima 80 % y Compose config. La [corrida remota 49721299603](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/actions/runs/49721299603) del commit8627e98 terminó en success, incluidos todos esos gates; [evidencia](./evidencia/semana5/github_actions_8627e98.json). Docker usa appuser UID10001. La primera construcción falló por certificado de red; el reintento usa CA temporal como secreto BuildKit, sin desactivar TLS ni copiar certificados a la imagen. Su resultado final se conserva por separado.
 
 Las mediciones históricas de context_audit conservan alcance y fecha: no se recalcularon ni sobrescribieron para esta entrega.
 
