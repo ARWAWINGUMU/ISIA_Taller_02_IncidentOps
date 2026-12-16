@@ -1,3 +1,12 @@
+# IncidentOps — Semana 5: seguridad y calidad
+
+Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo.
+La [entrega completa de Semana 4](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-4) conserva su etiqueta y ZIP.
+La semana 5 se trabaja en `007-security-hardening-gates`: [bitácora de seguridad](./QA_SECURITY_LOG.md), [estado y reproducción](./LEEME_ENTREGA.md), [ADR-007](./docs/adr/007-estrategia-seguridad-y-guardrails-en-adaptadores.md) y [evidencias](./evidencia/semana5/INDICE.md).
+La revisión personal de dos hallazgos fue confirmada expresamente por el estudiante el 16 de diciembre de 2026. [Entrega Semana 5 y ZIP](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-5).
+
+## Historial de entregas
+
 # IncidentOps — Semana 4
 
 Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo.

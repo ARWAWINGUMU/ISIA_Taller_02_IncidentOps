@@ -13,6 +13,8 @@ def create_repository(database_url=None):
 
 
 def create_incident_service(database_url=None):
+    from src.adapters.outbound.observability import configure_mlflow_tracing
+    configure_mlflow_tracing()
     from src.adapters.outbound.langgraph_triage_agent import LangGraphTriageAgent, RuleBasedTriageClassifier
     from src.application.services import IncidentService
     repo = create_repository(database_url)

@@ -34,6 +34,7 @@ def test_model_failure_falls_back():
 
 
 def test_factory_fallback_and_mcp(monkeypatch):
+    monkeypatch.setenv('INCIDENTOPS_MCP_READONLY', 'false')
     from src.adapters.inbound import mcp_server
     from src.adapters.outbound.factory import create_incident_service
     monkeypatch.delenv('GEMINI_API_KEY', raising=False)
@@ -77,6 +78,7 @@ def test_blank_input_does_not_call_classifier():
 
 
 def test_agent_contract_parity_rest_cli_mcp(monkeypatch):
+    monkeypatch.setenv('INCIDENTOPS_MCP_READONLY', 'false')
     import importlib
     import json
     from fastapi.testclient import TestClient
@@ -96,6 +98,7 @@ def test_agent_contract_parity_rest_cli_mcp(monkeypatch):
     command = CliRunner().invoke(cli.app, ['triage', '--incident-id', 'PARITY', '--raw-text', text])
     assert command.exit_code == 0
     mcp = json.loads(json.dumps(mcp_server.triage_incident('PARITY', text)))
+    assert mcp.pop('untrusted_content_warning')
     assert response.json() == json.loads(command.output) == mcp
     assert mcp['strategy'] == 'langgraph_agent'
     assert mcp['similar_incident_ids'] == ['H1']

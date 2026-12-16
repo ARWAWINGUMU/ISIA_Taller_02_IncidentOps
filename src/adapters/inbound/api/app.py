@@ -1,6 +1,8 @@
 from dataclasses import asdict
 from datetime import datetime
-from fastapi import FastAPI, HTTPException
+import hmac
+import os
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from src.adapters.inbound.api.schemas import CreateIncidentRequest, TriageRequest, TriageResponse, IncidentCreatedResponse
 from src.adapters.outbound.factory import create_incident_service
@@ -10,6 +12,19 @@ from src.application.services import IncidentNotFoundError, IncidentService
 def create_app(repository=None):
     app = FastAPI(title='IncidentOps')
     service = IncidentService(repository) if repository is not None else create_incident_service()
+
+    @app.middleware('http')
+    async def optional_api_key(request: Request, call_next):
+        expected = os.getenv('INCIDENTOPS_API_KEY', '')
+        if expected and (request.url.path == '/api/v1/incidents' or request.url.path.startswith('/api/v1/incidents/')):
+            supplied = request.headers.get('X-API-Key', '')
+            if not hmac.compare_digest(supplied.encode('utf-8'), expected.encode('utf-8')):
+                return JSONResponse(status_code=401, content={'detail': 'Clave de API inválida o ausente.'})
+        return await call_next(request)
+
+    @app.exception_handler(Exception)
+    async def unexpected_error(request: Request, exc: Exception):
+        return JSONResponse(status_code=500, content={'detail': 'Error interno inesperado al procesar la solicitud.'})
 
     @app.post('/api/v1/incidents/triage', response_model=TriageResponse)
     def triage(request: TriageRequest):

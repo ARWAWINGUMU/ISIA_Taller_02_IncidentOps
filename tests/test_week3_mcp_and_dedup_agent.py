@@ -9,6 +9,7 @@ from mcp.client.stdio import StdioServerParameters, stdio_client
 def test_mcp_stdio_lists_and_triages_without_key():
     async def run():
         env = dict(os.environ)
+        env['INCIDENTOPS_MCP_READONLY'] = 'false'
         env.pop('GEMINI_API_KEY', None)
         env.pop('DATABASE_URL', None)
         params = StdioServerParameters(command=sys.executable, args=['-m', 'src.adapters.inbound.mcp_server'], env=env)

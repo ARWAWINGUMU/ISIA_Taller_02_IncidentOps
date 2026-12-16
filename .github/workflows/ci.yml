@@ -1,0 +1,20 @@
+name: Quality and security gates
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.10'
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests evals
+      - run: uv run ruff check --select S src/
+      - run: uv run pytest -v --cov=src/domain --cov=src/application --cov-report=term-missing --cov-fail-under=80
+      - run: docker compose --profile eval config --quiet

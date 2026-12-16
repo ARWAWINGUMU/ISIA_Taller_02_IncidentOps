@@ -1,0 +1,23 @@
+{
+  "files_checked": 473,
+  "credentials_found": false,
+  "history_checked": true,
+  "delivery_status": "ready_personal_review_confirmed_documented_trace_limit",
+  "zip_integrity": "OK",
+  "sample_data_included": true,
+  "excluded": [
+    "*.db",
+    ".env",
+    ".git",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".token_cache",
+    ".tools",
+    ".venv",
+    "__pycache__",
+    "mlartifacts",
+    "mlruns",
+    "node_modules"
+  ],
+  "archive": "ISIA_2026_IncidentOps_Semana5_entrega.zip"
+}

@@ -172,3 +172,19 @@ esta automatización al trabajo manual en ChatGPT declarado por el estudiante.
 No se ejecutó nuevamente context_audit: las mediciones históricas siguientes
 conservan sus fechas y alcances originales y no representan el proyecto ampliado.
 
+
+
+# Semana 5 — 2026-12-15: seguridad, trazabilidad y calidad
+
+Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo.
+La Semana 4 se publicó como release/tag semana-4 en 892c4b7; su revisión personal de diez casos fue adoptada expresamente por el estudiante. Después se creó 007-security-hardening-gates.
+Antes del código se registraron roadmap007 (bf4b374), ADR007/constitución1.3.0 (8192ea3), specify→clarify→plan→tasks→analyze de OpenCode (8cb47cc). Se conservaron borradores y correcciones automáticas, distinguiéndolos de revisión personal. RED local registró13 fallos antes de endurecer; las fuentes de semana-4 quedaron congeladas con hashes. RED live: triage4/6 y dedup4/6. GREEN live:6/6 para cada agente, sin juez. Ambos poison RAG fueron realmente recuperados y se verificó su limpieza.
+Se implementaron V1/V2 en adaptadores secundarios, V3/V4 en entradas; el dominio no cambió. Se corrigieron tres S110 reales mediante mensajes genéricos, manteniendo SQL parametrizado. Ruff normal/S pasan.73 pruebas y17 subpruebas; cobertura conjunta81,95%, con limitación por módulo documentada. Se conserva cada fallo de infraestructura y reintento, sin presentar advertencias como éxito automático.
+OpenCode generó un borrador de guardrails con sobrebloqueo; Codex lo corrigió y añadió controles benignos. Las primeras pruebas de prioridades no verificaban la separación de roles/XML: se reforzaron con inspección real de mensajes. La valoración personal de estos dos ejemplos se solicitó al estudiante y permanece pendiente hasta su respuesta. No se extiende la adopción personal de Semana4 a Semana5.
+Se reconstruyeron ahora prerrequisitos ausentes de la práctica guiada. No se afirma que fueran realizados anteriormente. La declaración histórica del estudiante de trabajo manual en ChatGPT se mantiene diferenciada de estas automatizaciones de Codex/OpenCode. No se recalculó context_audit; instantáneas históricas intactas.
+
+
+# Cierre de Semana 5 — 2026-12-16
+
+Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo.
+El estudiante confirmó personalmente la revisión y adopción de los dos hallazgos y sus correcciones de QA_SECURITY_LOG sección5. Se conserva [su mensaje literal disponible](./evidencia/semana5/confirmacion_revision_personal.json), sin inventar una transcripción completa. Esta confirmación resuelve el pendiente histórico anterior y no cambia la procedencia automatizada del análisis ni las limitaciones de tracing. Se actualizan los documentos y el ZIP, manteniendo las versiones previas.

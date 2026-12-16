@@ -30,6 +30,7 @@ pythonpath = ["."]
 dev = [
     "httpx>=0.28.1",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
 ]
 
@@ -44,3 +45,4 @@ ban-relative-imports = 'parents'
 
 [tool.ruff.lint.per-file-ignores]
 "evals/**/*.py" = ["TID251"]
+"src/adapters/outbound/observability.py" = ["TID251"]
