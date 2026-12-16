@@ -1,8 +1,8 @@
 {
-  "files_checked": 369,
+  "files_checked": 373,
   "credentials_found": false,
   "history_checked": true,
-  "delivery_status": "pending_human_calibration",
+  "delivery_status": "ready_with_documented_judge_limits",
   "zip_integrity": "OK",
   "sample_data_included": true,
   "excluded": [

@@ -1,0 +1,14 @@
+{
+  "reviewer": "Yeiner Arwawingumu Zapata Vallejo",
+  "run_id": "269a43d524074d3088f5c33d16c47cdf",
+  "n": 10,
+  "metrics": {
+    "TP": 5,
+    "TN": 4,
+    "FP": 1,
+    "FN": 0,
+    "agreement": 0.9,
+    "cohen_kappa": 0.8
+  },
+  "source": "evals/datasets/human_calibration.json"
+}

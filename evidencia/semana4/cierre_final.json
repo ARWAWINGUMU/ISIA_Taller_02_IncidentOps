@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-15",
+  "student_and_reviewer": "Yeiner Arwawingumu Zapata Vallejo",
+  "status": "ready_for_publication_with_documented_judge_limits",
+  "personal_review_confirmed": true,
+  "confirmation": "confirmacion_revision_personal.json",
+  "human_calibration": {"n":10,"TP":5,"TN":4,"FP":1,"FN":0,"agreement":0.9,"cohen_kappa":0.8},
+  "offline_verification": {"tests_passed":45,"subtests_passed":17,"ruff":"passed"},
+  "dedup_judge_accepted_coverage": {"baseline":"6/8","agent":"3/8"},
+  "originals_preserved": true,
+  "delivery_url": "https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-4",
+  "historical_status_note": "Los registros anteriores de espera o ausencia de confirmación describen sus fechas de captura. El cierre técnico automático precedió a la confirmación personal. Este documento registra el estado posterior."
+}

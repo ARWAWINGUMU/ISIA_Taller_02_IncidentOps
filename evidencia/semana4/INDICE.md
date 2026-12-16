@@ -28,6 +28,10 @@ Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo. Fecha: 2026-12-15.
   [conteos contrastados](./reconciliacion_cobertura.json),
   [pytest ampliado: 45 pruebas](./pytest_cobertura.txt) y [Ruff](./ruff_cobertura.txt).
 - [Valoraciones de apoyo recibidas, pendientes de adopción personal](./valoraciones_apoyo_recibidas.json).
+- [Confirmación posterior de revisión y adopción personal](./confirmacion_revision_personal.json)
+  y [matriz calculada](./calibracion_personal_resultado.json).
+  La descripción «pendientes» del registro previo corresponde al estado de recepción.
+- [Cierre final posterior a la confirmación personal](./cierre_final.json).
 - [Ruff tras añadir la reevaluación](./ruff_rejudge.txt) y
   [suite ampliada completa: 44 pruebas y 17 subpruebas](./pytest_rejudge.txt).
 

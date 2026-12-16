@@ -125,6 +125,17 @@ autoritativa. La suite ampliada pasó 45 pruebas y 17 subpruebas. Las diez
 valoraciones de apoyo enviadas por el usuario se conservaron con esa condición,
 pendientes de confirmar su adopción personal antes de calcular la matriz humana.
 
+### Cierre de calibración personal — 2026-12-15
+
+El estudiante confirmó: «Sí, las revisé y las adopto como mi evaluación
+personal». Se incorporaron sus diez veredictos y motivos como valoración
+personal de Yeiner Arwawingumu Zapata Vallejo. Se conservaron la vista sin
+diligenciar, las sugerencias iniciales y la confirmación literal; no se afirma
+una revisión sin apoyo. Resultado: TP=5, TN=4, FP=1, FN=0, acuerdo 90 % y
+kappa 0,8. El falso positivo corresponde a TRIAGE-09: el juez aceptó una
+generalización de alcance que el estudiante rechazó. Se cierra el pendiente
+humano de Semana 4 y se prepara su release independiente con ZIP auditado.
+
 Se solicitó al estudiante valorar diez justificaciones reales del agente,
 ocultando el juicio del modelo en el documento de revisión. No se inventan
 etiquetas humanas ni acuerdo. Las ejecuciones automatizadas de Codex/OpenCode

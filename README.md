@@ -1,13 +1,14 @@
-# IncidentOps — Semana 4 en preparación
+# IncidentOps — Semana 4
 
 Estudiante y autor: Yeiner Arwawingumu Zapata Vallejo.
 El hito 006 incorpora evaluación aislada de triaje y deduplicación con MLflow.
 Ver [bitácora de Semana 4](./EVALS_LOG.md), [instrucciones de evaluación](./evals/README.md)
 y [ADR-006](./docs/adr/006-plataforma-evaluacion-agentes-mlflow.md).
-La calibración humana exige diez veredictos reales del estudiante sobre
-[estas justificaciones](./evals/REVISION_HUMANA.md); no se sustituye por IA.
-Las versiones publicadas de Semana 2 y 3 conservan sus etiquetas; no hay todavía
-una release de Semana 4 completa.
+La [revisión personal confirmada](./evals/REVISION_HUMANA.md) contiene diez
+valoraciones del estudiante: acuerdo humano–juez 90 %, kappa 0,8.
+Se conservan el apoyo previo y su adopción personal explícita. Ver
+[Release Semana 4](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-4).
+Las versiones de Semana 2 y 3 conservan sus etiquetas.
 
 ## Entregas por semana
 
@@ -15,6 +16,7 @@ una release de Semana 4 completa.
 |---|---|---|
 | Semana 2 — SDD y arquitectura hexagonal | [Etiqueta semana-2](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/tree/semana-2) | [Release Semana 2](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-2) |
 | Semana 3 — MCP, LangGraph y recuperación semántica | [Etiqueta semana-3](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/tree/semana-3) | [Release Semana 3 y ZIP](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-3) |
+| Semana 4 — Evaluaciones, MLflow y calibración personal | [Etiqueta semana-4](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/tree/semana-4) | [Release Semana 4 y ZIP](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-4) |
 
 Cada etiqueta identifica un commit distinto de la entrega acumulada. Para evaluar
 una semana, usar su enlace de versión; `main` contiene el estado más reciente.

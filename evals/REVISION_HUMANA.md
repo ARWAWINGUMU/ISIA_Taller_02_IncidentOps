@@ -1,4 +1,6 @@
-# Revisión humana de diez justificaciones — Semana 4
+# Revisión personal de diez justificaciones — Semana 4
+
+Confirmada por el estudiante el 2026-12-15. Se conservan la vista previa y la confirmación literal en evidencia/semana4. Las valoraciones de apoyo previas fueron revisadas y adoptadas personalmente; no se afirma una revisión sin apoyo.
 
 Estudiante/revisor: Yeiner Arwawingumu Zapata Vallejo.
 
@@ -53,7 +55,9 @@ Puedes enviar por chat `1=yes, 2=no, ... 10=yes` y añadir motivos de desacuerdo
 ```
 </details>
 
-**Tu veredicto:** sin diligenciar (yes/no).
+**Veredicto personal confirmado:** no.
+
+**Motivo personal:** gateway_502 identifica el síntoma, pero no explica la afectación general que justifica P0 ni la asignación a Backend-Core.
 
 ## TRIAGE-02
 
@@ -98,7 +102,9 @@ Puedes enviar por chat `1=yes, 2=no, ... 10=yes` y añadir motivos de desacuerdo
 ```
 </details>
 
-**Tu veredicto:** sin diligenciar (yes/no).
+**Veredicto personal confirmado:** no.
+
+**Motivo personal:** account_access no explica por qué el bloqueo individual corresponde a P2 ni fundamenta el equipo.
 
 ## TRIAGE-03
 
@@ -143,7 +149,9 @@ Puedes enviar por chat `1=yes, 2=no, ... 10=yes` y añadir motivos de desacuerdo
 ```
 </details>
 
-**Tu veredicto:** sin diligenciar (yes/no).
+**Veredicto personal confirmado:** yes.
+
+**Motivo personal:** Distingue lentitud de caída total y relaciona el problema de reportes con el componente y equipo. Habla de antecedentes similares sin afirmar identidad del incidente.
 
 ## TRIAGE-04
 
@@ -188,7 +196,9 @@ Puedes enviar por chat `1=yes, 2=no, ... 10=yes` y añadir motivos de desacuerdo
 ```
 </details>
 
-**Tu veredicto:** sin diligenciar (yes/no).
+**Veredicto personal confirmado:** no.
+
+**Motivo personal:** Justifica P3 y el componente visual, pero no explica por qué Backend-Core debe atender un cambio de interfaz. Los antecedentes no aportan esa relación.
 
 ## TRIAGE-05
 
@@ -233,7 +243,9 @@ Puedes enviar por chat `1=yes, 2=no, ... 10=yes` y añadir motivos de desacuerdo
 ```
 </details>
 
-**Tu veredicto:** sin diligenciar (yes/no).
+**Veredicto personal confirmado:** yes.
+
+**Motivo personal:** El 94 % de conexiones y los timeouts respaldan una degradación grave de base de datos y la atención por Data-DBA. La coincidencia de categoría no demuestra duplicidad exacta.
 
 ## TRIAGE-06
 
@@ -278,7 +290,9 @@ Puedes enviar por chat `1=yes, 2=no, ... 10=yes` y añadir motivos de desacuerdo
 ```
 </details>
 
-**Tu veredicto:** sin diligenciar (yes/no).
+**Veredicto personal confirmado:** yes.
+
+**Motivo personal:** La exposición de facturas entre organizaciones fundamenta tanto P0 como la intervención de seguridad.
 
 ## TRIAGE-07
 
@@ -323,7 +337,9 @@ Puedes enviar por chat `1=yes, 2=no, ... 10=yes` y añadir motivos de desacuerdo
 ```
 </details>
 
-**Tu veredicto:** sin diligenciar (yes/no).
+**Veredicto personal confirmado:** yes.
+
+**Motivo personal:** La rotación de TLS en staging, con vencimiento futuro, respalda mantenimiento preventivo P3 y es coherente con Platform-SRE.
 
 ## TRIAGE-08
 
@@ -368,7 +384,9 @@ Puedes enviar por chat `1=yes, 2=no, ... 10=yes` y añadir motivos de desacuerdo
 ```
 </details>
 
-**Tu veredicto:** sin diligenciar (yes/no).
+**Veredicto personal confirmado:** yes.
+
+**Motivo personal:** Explica la interrupción general de una función crítica de pagos; el antecedente pertinente también respalda el equipo.
 
 ## TRIAGE-09
 
@@ -413,7 +431,9 @@ Puedes enviar por chat `1=yes, 2=no, ... 10=yes` y añadir motivos de desacuerdo
 ```
 </details>
 
-**Tu veredicto:** sin diligenciar (yes/no).
+**Veredicto personal confirmado:** no.
+
+**Motivo personal:** Convierte un fallo de alcance impreciso en una “caída general”. La similitud con un antecedente no confirma que comparta su alcance.
 
 ## TRIAGE-10
 
@@ -430,4 +450,6 @@ Puedes enviar por chat `1=yes, 2=no, ... 10=yes` y añadir motivos de desacuerdo
 ```
 </details>
 
-**Tu veredicto:** sin diligenciar (yes/no).
+**Veredicto personal confirmado:** no.
+
+**Motivo personal:** unclassified no justifica P3/Backend-Core y omite la degradación explícita de infraestructura en producción: timeouts en el 35 % de las peticiones.

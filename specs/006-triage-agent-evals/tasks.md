@@ -102,7 +102,7 @@ description: "Task list for Triage Agent Evaluations and Quality Assurance (Hito
 
 - [x] T020 [P] Update documentation and quickstart validation guide in `specs/006-triage-agent-evals/quickstart.md`
 - [x] T021 [P] Run Ruff checks and verify zero `mlflow` imports in `src/` codebase
-- [ ] T022 Run complete offline test suites and validate all success criteria (SC-001 to SC-004)
+- [x] T022 Run complete offline test suites and validate all success criteria (SC-001 to SC-004)
 
 ---
 
@@ -189,3 +189,8 @@ del juez explícita y reconciliada contra MLflow. La suite ampliada registra 45
 pruebas y 17 subpruebas aprobadas; las salidas 43/44 se conservan como históricas.
 T022 sigue pendiente de la confirmación de adopción personal de las diez
 valoraciones presentadas por el usuario como sugerencias de apoyo.
+
+**Cierre posterior, 2026-12-15:** el estudiante confirmó su revisión y adopción
+personal de los diez veredictos. Se calcularon TP=5, TN=4, FP=1, FN=0, acuerdo
+90 % y kappa 0,8. T022 queda completo. Las referencias a pendiente en registros
+anteriores describen el estado previo a esta confirmación; se conserva su historia.

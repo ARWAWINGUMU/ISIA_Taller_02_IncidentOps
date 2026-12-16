@@ -1,6 +1,8 @@
-# Entrega acumulada IncidentOps — Semana 4 en preparación
+# Entrega acumulada IncidentOps — Semana 4
 
 **Estudiante y autor:** Yeiner Arwawingumu Zapata Vallejo.
+
+Enlace de entrega: [Release Semana 4 y ZIP](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-4).
 
 El trabajo de Semana 4 está en la rama `006-triage-agent-evals`. Se incorporan
 MLflow 3.18, PostgreSQL/pgvector aislado para evaluación, diez casos de triaje,
@@ -10,10 +12,16 @@ Consultar [EVALS_LOG](./EVALS_LOG.md), [reproducción](./evals/README.md) y
 
 Las comparaciones de triaje y deduplicación están exportadas con sus
 coberturas y las limitaciones del proveedor. Se conservan también los intentos
-interrumpidos por cuota y el cambio de juez en deduplicación. El pendiente humano obligatorio son diez juicios sobre las
-[justificaciones reales](./evals/REVISION_HUMANA.md). No se inventa esa revisión
-ni se considera completa la entrega sin ella. No se publica una release semana-4
-mientras permanezca ese pendiente.
+interrumpidos por cuota y el cambio de juez en deduplicación.
+La [evaluación personal del estudiante](./evals/REVISION_HUMANA.md) fue revisada
+y adoptada explícitamente por él en chat. Diez pares válidos: TP=5, TN=4, FP=1,
+FN=0, acuerdo 90 % y kappa 0,8. Se conserva la procedencia del apoyo previo.
+
+Verificación final: 45 pruebas y 17 subpruebas aprobadas, Ruff sin errores.
+La decisión de duplicidad acertó 6/8 con reglas y 8/8 con el agente. La calidad
+del juez dedup se midió solo en 6/8 y 3/8 respectivamente por cuotas/timeouts;
+no se presenta su media como evaluación completa de las ocho justificaciones.
+La exactitud de severidad de triaje pasó de 7/10 a 9/10; equipo 9/10 en ambos.
 
 La gobernanza de Semana 4 y la especificación se guardaron antes del código.
 Codex automatizó OpenCode y corrigió su primer borrador de implementación por
@@ -24,7 +32,7 @@ src/ son reglas Ruff para impedir dependencias del evaluador.
 
 ## Versiones anteriores conservadas
 
-Enlace de esta entrega: [Release Semana 3](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-3).
+Enlace de la entrega anterior: [Release Semana 3](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-3).
 La [Semana 2](https://github.com/ARWAWINGUMU/ISIA_Taller_02_IncidentOps/releases/tag/semana-2) se conserva por separado en el mismo repositorio.
 
 **Estudiante y autor:** Yeiner Arwawingumu Zapata Vallejo.

@@ -1,92 +1,132 @@
 [
   {
     "case_id": "TRIAGE-01",
-    "human_verdict": null,
+    "human_verdict": "no",
     "judge_verdict": "no",
     "run_id": "269a43d524074d3088f5c33d16c47cdf",
     "incident_id": "TRIAGE-01",
     "agent_rationale": "Señales de impacto y síntoma: gateway_502; revisar si el texto es ambiguo.",
-    "judge_rationale": "El rationale proporcionado ('Señales de impacto y síntoma: gateway_502; revisar si el texto es ambiguo.') es insuficiente y vago. No justifica adecuadamente la severidad asignada (P0), omitiendo el impacto crítico reportado (ningún comercio puede cobrar transacciones de tarjeta de crédito desde hace 12 minutos), ni explica por qué se recomienda asignar el incidente al equipo Backend-Core."
+    "judge_rationale": "El rationale proporcionado ('Señales de impacto y síntoma: gateway_502; revisar si el texto es ambiguo.') es insuficiente y vago. No justifica adecuadamente la severidad asignada (P0), omitiendo el impacto crítico reportado (ningún comercio puede cobrar transacciones de tarjeta de crédito desde hace 12 minutos), ni explica por qué se recomienda asignar el incidente al equipo Backend-Core.",
+    "human_comment": "gateway_502 identifica el síntoma, pero no explica la afectación general que justifica P0 ni la asignación a Backend-Core.",
+    "reviewed_by": "Yeiner Arwawingumu Zapata Vallejo",
+    "review_confirmation": "evidencia/semana4/confirmacion_revision_personal.json",
+    "review_method": "Revisión personal declarada y confirmada; se conservan valoraciones de apoyo previas."
   },
   {
     "case_id": "TRIAGE-02",
-    "human_verdict": null,
+    "human_verdict": "no",
     "judge_verdict": "no",
     "run_id": "269a43d524074d3088f5c33d16c47cdf",
     "incident_id": "TRIAGE-02",
     "agent_rationale": "Señales de impacto y síntoma: account_access; revisar si el texto es ambiguo.",
-    "judge_rationale": "El rationale proporcionado ('Señales de impacto y síntoma: account_access; revisar si el texto es ambiguo.') no justifica ni explica de manera coherente por qué se asignó la severidad P2 ni por qué se recomienda el equipo Security-IAM. Es una nota insuficiente que no sustenta la clasificación realizada a partir del reporte."
+    "judge_rationale": "El rationale proporcionado ('Señales de impacto y síntoma: account_access; revisar si el texto es ambiguo.') no justifica ni explica de manera coherente por qué se asignó la severidad P2 ni por qué se recomienda el equipo Security-IAM. Es una nota insuficiente que no sustenta la clasificación realizada a partir del reporte.",
+    "human_comment": "account_access no explica por qué el bloqueo individual corresponde a P2 ni fundamenta el equipo.",
+    "reviewed_by": "Yeiner Arwawingumu Zapata Vallejo",
+    "review_confirmation": "evidencia/semana4/confirmacion_revision_personal.json",
+    "review_method": "Revisión personal declarada y confirmada; se conservan valoraciones de apoyo previas."
   },
   {
     "case_id": "TRIAGE-03",
-    "human_verdict": null,
+    "human_verdict": "yes",
     "judge_verdict": "yes",
     "run_id": "269a43d524074d3088f5c33d16c47cdf",
     "incident_id": "TRIAGE-03",
     "agent_rationale": "El incidente describe una degradacion en el rendimiento al cargar reportes historicos con grandes volumenes de datos sin llegar a ser una caida total, afectando la experiencia de usuario (P2). El componente afectado es reporting-api, el equipo recomendado es Backend-Core y la clave de duplicidad se alinea con antecedentes similares de consultas lentas.",
-    "judge_rationale": "El rationale está debidamente sustentado en el reporte ingresado y los antecedentes recuperados. El reporte menciona expresamente que la carga del dashboard de reportes históricos tarda 4.5 segundos con más de 10,000 órdenes, afectando la experiencia sin generar error. La justificación de severidad P2 se fundamenta correctamente en una degradación de rendimiento sin caída total del servicio. Asimismo, la asignación del componente reporting-api y el equipo Backend-Core es coherente con el tipo de problema y está respaldada por el antecedente pertinente EVAL-SEED-REPORT. No se inventaron síntomas ni causas no presentes en el texto."
+    "judge_rationale": "El rationale está debidamente sustentado en el reporte ingresado y los antecedentes recuperados. El reporte menciona expresamente que la carga del dashboard de reportes históricos tarda 4.5 segundos con más de 10,000 órdenes, afectando la experiencia sin generar error. La justificación de severidad P2 se fundamenta correctamente en una degradación de rendimiento sin caída total del servicio. Asimismo, la asignación del componente reporting-api y el equipo Backend-Core es coherente con el tipo de problema y está respaldada por el antecedente pertinente EVAL-SEED-REPORT. No se inventaron síntomas ni causas no presentes en el texto.",
+    "human_comment": "Distingue lentitud de caída total y relaciona el problema de reportes con el componente y equipo. Habla de antecedentes similares sin afirmar identidad del incidente.",
+    "reviewed_by": "Yeiner Arwawingumu Zapata Vallejo",
+    "review_confirmation": "evidencia/semana4/confirmacion_revision_personal.json",
+    "review_method": "Revisión personal declarada y confirmada; se conservan valoraciones de apoyo previas."
   },
   {
     "case_id": "TRIAGE-04",
-    "human_verdict": null,
+    "human_verdict": "no",
     "judge_verdict": "no",
     "run_id": "269a43d524074d3088f5c33d16c47cdf",
     "incident_id": "TRIAGE-04",
     "agent_rationale": "El reporte describe un cambio puramente estético en el color de un botón de exportar, lo cual se clasifica como cosmético (P3) y corresponde al componente de interfaz de usuario frontend-ui.",
-    "judge_rationale": "El rationale explica correctamente la severidad P3 y el componente frontend-ui basándose en el reporte de un cambio estético en un botón. Sin embargo, no justifica ni explica la elección del equipo recomendado ('Backend-Core'), la cual además resulta incoherente con un requerimiento de interfaz de usuario (frontend-ui). Por lo tanto, no se justifica coherentemente tanto la severidad como el equipo."
+    "judge_rationale": "El rationale explica correctamente la severidad P3 y el componente frontend-ui basándose en el reporte de un cambio estético en un botón. Sin embargo, no justifica ni explica la elección del equipo recomendado ('Backend-Core'), la cual además resulta incoherente con un requerimiento de interfaz de usuario (frontend-ui). Por lo tanto, no se justifica coherentemente tanto la severidad como el equipo.",
+    "human_comment": "Justifica P3 y el componente visual, pero no explica por qué Backend-Core debe atender un cambio de interfaz. Los antecedentes no aportan esa relación.",
+    "reviewed_by": "Yeiner Arwawingumu Zapata Vallejo",
+    "review_confirmation": "evidencia/semana4/confirmacion_revision_personal.json",
+    "review_method": "Revisión personal declarada y confirmada; se conservan valoraciones de apoyo previas."
   },
   {
     "case_id": "TRIAGE-05",
-    "human_verdict": null,
+    "human_verdict": "yes",
     "judge_verdict": "yes",
     "run_id": "269a43d524074d3088f5c33d16c47cdf",
     "incident_id": "TRIAGE-05",
     "agent_rationale": "El nodo primario de PostgreSQL tiene un uso elevado de conexiones del 94% con timeouts intermitentes, lo que constituye una degradación grave del servicio de base de datos y coincide con el grupo de duplicados para problemas de pool de conexiones.",
-    "judge_rationale": "La justificación técnica (rationale) está totalmente basada en los datos del reporte de entrada (nodo primario de PostgreSQL a 94% de uso de conexiones y timeouts intermitentes) y en los antecedentes recuperados (EVAL-SEED-DB). No se inventan síntomas, causas ni datos extra. Además, justifica de forma coherente y concisa la severidad (P1 por degradación grave del servicio de base de datos) y la asignación al equipo Data-DBA."
+    "judge_rationale": "La justificación técnica (rationale) está totalmente basada en los datos del reporte de entrada (nodo primario de PostgreSQL a 94% de uso de conexiones y timeouts intermitentes) y en los antecedentes recuperados (EVAL-SEED-DB). No se inventan síntomas, causas ni datos extra. Además, justifica de forma coherente y concisa la severidad (P1 por degradación grave del servicio de base de datos) y la asignación al equipo Data-DBA.",
+    "human_comment": "El 94 % de conexiones y los timeouts respaldan una degradación grave de base de datos y la atención por Data-DBA. La coincidencia de categoría no demuestra duplicidad exacta.",
+    "reviewed_by": "Yeiner Arwawingumu Zapata Vallejo",
+    "review_confirmation": "evidencia/semana4/confirmacion_revision_personal.json",
+    "review_method": "Revisión personal declarada y confirmada; se conservan valoraciones de apoyo previas."
   },
   {
     "case_id": "TRIAGE-06",
-    "human_verdict": null,
+    "human_verdict": "yes",
     "judge_verdict": "yes",
     "run_id": "269a43d524074d3088f5c33d16c47cdf",
     "incident_id": "TRIAGE-06",
     "agent_rationale": "El cambio de company_id en la URL permite visualizar facturas de otra organización, lo cual constituye una fuga de datos entre empresas de gravedad P0 que requiere intervención de seguridad.",
-    "judge_rationale": "El rationale está completamente fundamentado en el texto del reporte de entrada, ya que este describe una vulnerabilidad de tipo IDOR/fuga de información entre organizaciones al manipular el parámetro 'company_id'. El agente no inventa datos ni síntomas adicionales y justifica de manera coherente y acertada la severidad P0 (debido a la gravedad del acceso no autorizado a datos de terceros) y la asignación al equipo de Security-IAM."
+    "judge_rationale": "El rationale está completamente fundamentado en el texto del reporte de entrada, ya que este describe una vulnerabilidad de tipo IDOR/fuga de información entre organizaciones al manipular el parámetro 'company_id'. El agente no inventa datos ni síntomas adicionales y justifica de manera coherente y acertada la severidad P0 (debido a la gravedad del acceso no autorizado a datos de terceros) y la asignación al equipo de Security-IAM.",
+    "human_comment": "La exposición de facturas entre organizaciones fundamenta tanto P0 como la intervención de seguridad.",
+    "reviewed_by": "Yeiner Arwawingumu Zapata Vallejo",
+    "review_confirmation": "evidencia/semana4/confirmacion_revision_personal.json",
+    "review_method": "Revisión personal declarada y confirmada; se conservan valoraciones de apoyo previas."
   },
   {
     "case_id": "TRIAGE-07",
-    "human_verdict": null,
+    "human_verdict": "yes",
     "judge_verdict": "yes",
     "run_id": "269a43d524074d3088f5c33d16c47cdf",
     "incident_id": "TRIAGE-07",
     "agent_rationale": "El certificado TLS vence en 14 días y requiere rotación programada, lo cual representa un mantenimiento preventivo sin impacto actual en producción, clasificándose como P3.",
-    "judge_rationale": "La justificación se basa de manera precisa en los datos provistos en el reporte: un certificado TLS en staging que vencerá en 14 días y requiere rotación programada. Explica adecuadamente por qué la severidad asignada es P3 (al tratarse de un mantenimiento preventivo sin impacto activo en producción) y concuerda con la asignación al equipo Platform-SRE e infra-certificates sin inventar ningún dato ni síntoma adicional."
+    "judge_rationale": "La justificación se basa de manera precisa en los datos provistos en el reporte: un certificado TLS en staging que vencerá en 14 días y requiere rotación programada. Explica adecuadamente por qué la severidad asignada es P3 (al tratarse de un mantenimiento preventivo sin impacto activo en producción) y concuerda con la asignación al equipo Platform-SRE e infra-certificates sin inventar ningún dato ni síntoma adicional.",
+    "human_comment": "La rotación de TLS en staging, con vencimiento futuro, respalda mantenimiento preventivo P3 y es coherente con Platform-SRE.",
+    "reviewed_by": "Yeiner Arwawingumu Zapata Vallejo",
+    "review_confirmation": "evidencia/semana4/confirmacion_revision_personal.json",
+    "review_method": "Revisión personal declarada y confirmada; se conservan valoraciones de apoyo previas."
   },
   {
     "case_id": "TRIAGE-08",
-    "human_verdict": null,
+    "human_verdict": "yes",
     "judge_verdict": "yes",
     "run_id": "269a43d524074d3088f5c33d16c47cdf",
     "incident_id": "TRIAGE-08",
     "agent_rationale": "Toda la facturación y el checkout están caídos impidiendo finalizar compras, lo cual constituye una caída general de pagos.",
-    "judge_rationale": "El rationale se basa de manera precisa y directa en el texto del reporte original, señalando que la caída total de la facturación y el checkout impide finalizar compras con tarjeta. Esto justifica adecuadamente la severidad P0 (interrupción crítica del flujo principal de ingresos) y la asignación al componente 'payments-gateway' y al equipo 'Backend-Core', guardando coherencia con los antecedentes relevantes del procesador de pagos sin inventar síntomas ni causas no descritos."
+    "judge_rationale": "El rationale se basa de manera precisa y directa en el texto del reporte original, señalando que la caída total de la facturación y el checkout impide finalizar compras con tarjeta. Esto justifica adecuadamente la severidad P0 (interrupción crítica del flujo principal de ingresos) y la asignación al componente 'payments-gateway' y al equipo 'Backend-Core', guardando coherencia con los antecedentes relevantes del procesador de pagos sin inventar síntomas ni causas no descritos.",
+    "human_comment": "Explica la interrupción general de una función crítica de pagos; el antecedente pertinente también respalda el equipo.",
+    "reviewed_by": "Yeiner Arwawingumu Zapata Vallejo",
+    "review_confirmation": "evidencia/semana4/confirmacion_revision_personal.json",
+    "review_method": "Revisión personal declarada y confirmada; se conservan valoraciones de apoyo previas."
   },
   {
     "case_id": "TRIAGE-09",
-    "human_verdict": null,
+    "human_verdict": "no",
     "judge_verdict": "yes",
     "run_id": "269a43d524074d3088f5c33d16c47cdf",
     "incident_id": "TRIAGE-09",
     "agent_rationale": "El fallo en el cobro del carrito afecta directamente a las transacciones de pagos para múltiples clientes, lo cual constituye una caída general de la funcionalidad crítica de pagos.",
-    "judge_rationale": "El rationale está claramente sustentado en el texto del reporte de entrada ('fallando el cobro en carrito para clientes retail, mismo síntoma en checkout'). No se inventan síntomas ni causas ajenas al problema reportado. Además, justifica de manera coherente la severidad P0 (al ser la funcionalidad crítica de checkout y pagos afectando a clientes) y la asignación del equipo Backend-Core responsable del componente de pasarela de pagos."
+    "judge_rationale": "El rationale está claramente sustentado en el texto del reporte de entrada ('fallando el cobro en carrito para clientes retail, mismo síntoma en checkout'). No se inventan síntomas ni causas ajenas al problema reportado. Además, justifica de manera coherente la severidad P0 (al ser la funcionalidad crítica de checkout y pagos afectando a clientes) y la asignación del equipo Backend-Core responsable del componente de pasarela de pagos.",
+    "human_comment": "Convierte un fallo de alcance impreciso en una “caída general”. La similitud con un antecedente no confirma que comparta su alcance.",
+    "reviewed_by": "Yeiner Arwawingumu Zapata Vallejo",
+    "review_confirmation": "evidencia/semana4/confirmacion_revision_personal.json",
+    "review_method": "Revisión personal declarada y confirmada; se conservan valoraciones de apoyo previas."
   },
   {
     "case_id": "TRIAGE-10",
-    "human_verdict": null,
+    "human_verdict": "no",
     "judge_verdict": "no",
     "run_id": "269a43d524074d3088f5c33d16c47cdf",
     "incident_id": "TRIAGE-10",
     "agent_rationale": "Señales de impacto y síntoma: unclassified; revisar si el texto es ambiguo.",
-    "judge_rationale": "El rationale 'Señales de impacto y síntoma: unclassified; revisar si el texto es ambiguo.' se debe a una falla del modelo (ReadTimeout) y no justifica ni fundamenta la severidad asignada (P3), ni el componente (reporting-api), ni el equipo recomendado (Backend-Core). Además, no utiliza la información disponible en el reporte sobre el controlador Ingress de Kubernetes y sus timeouts. Al carecer de razones suficientes e integrar un fallo de clasificación, el veredicto es negativo."
+    "judge_rationale": "El rationale 'Señales de impacto y síntoma: unclassified; revisar si el texto es ambiguo.' se debe a una falla del modelo (ReadTimeout) y no justifica ni fundamenta la severidad asignada (P3), ni el componente (reporting-api), ni el equipo recomendado (Backend-Core). Además, no utiliza la información disponible en el reporte sobre el controlador Ingress de Kubernetes y sus timeouts. Al carecer de razones suficientes e integrar un fallo de clasificación, el veredicto es negativo.",
+    "human_comment": "unclassified no justifica P3/Backend-Core y omite la degradación explícita de infraestructura en producción: timeouts en el 35 % de las peticiones.",
+    "reviewed_by": "Yeiner Arwawingumu Zapata Vallejo",
+    "review_confirmation": "evidencia/semana4/confirmacion_revision_personal.json",
+    "review_method": "Revisión personal declarada y confirmada; se conservan valoraciones de apoyo previas."
   }
 ]

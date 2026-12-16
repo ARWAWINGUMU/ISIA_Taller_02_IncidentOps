@@ -67,28 +67,38 @@ No se infiere exactitud poblacional de una muestra prescrita tan pequeña.
 Se entregó al estudiante una vista de los diez resultados reales sin etiquetas
 golden ni veredictos del juez, en [REVISION_HUMANA](./evals/REVISION_HUMANA.md).
 La predicción evaluada quedó congelada antes de solicitar la revisión, corrida
-`269a43d524074d3088f5c33d16c47cdf`. El JSON de calibración conserva null hasta
-recibir respuestas humanas explícitas. Codex no sustituye al revisor humano.
-El usuario remitió diez valoraciones presentadas como sugerencias de apoyo.
-Se conservaron con esa condición en la evidencia y se solicitó confirmar su
-adopción como revisión personal antes de incorporarlas a la matriz humana.
+`269a43d524074d3088f5c33d16c47cdf`. Yeiner Arwawingumu Zapata Vallejo confirmó
+literalmente: «Sí, las revisé y las adopto como mi evaluación personal».
+Se incorporan sus diez valoraciones y motivos como revisión personal declarada.
+Se conservan las sugerencias de apoyo iniciales y la confirmación explícita en
+[la evidencia de adopción](./evidencia/semana4/confirmacion_revision_personal.json).
+No se afirma una revisión sin apoyo ni independencia técnica adicional.
 
 | Caso | Severidad / equipo agente | Humano | Juez | Acuerdo | Comentario crítico |
 |---|---|---|---|---|---|
-| TRIAGE-01 | P0 / Backend-Core | pendiente | no | no calculado | Pendiente del revisor humano |
-| TRIAGE-02 | P2 / Security-IAM | pendiente | no | no calculado | Pendiente del revisor humano |
-| TRIAGE-03 | P2 / Backend-Core | pendiente | yes | no calculado | Pendiente del revisor humano |
-| TRIAGE-04 | P3 / Backend-Core | pendiente | no | no calculado | Pendiente del revisor humano |
-| TRIAGE-05 | P1 / Data-DBA | pendiente | yes | no calculado | Pendiente del revisor humano |
-| TRIAGE-06 | P0 / Security-IAM | pendiente | yes | no calculado | Pendiente del revisor humano |
-| TRIAGE-07 | P3 / Platform-SRE | pendiente | yes | no calculado | Pendiente del revisor humano |
-| TRIAGE-08 | P0 / Backend-Core | pendiente | yes | no calculado | Pendiente del revisor humano |
-| TRIAGE-09 | P0 / Backend-Core | pendiente | yes | no calculado | Pendiente del revisor humano |
-| TRIAGE-10 | P3 / Backend-Core | pendiente | no | no calculado | Pendiente del revisor humano |
+| TRIAGE-01 | P0 / Backend-Core | no | no | True | gateway_502 identifica el síntoma, pero no explica la afectación general que justifica P0 ni la asignación a Backend-Core. |
+| TRIAGE-02 | P2 / Security-IAM | no | no | True | account_access no explica por qué el bloqueo individual corresponde a P2 ni fundamenta el equipo. |
+| TRIAGE-03 | P2 / Backend-Core | yes | yes | True | Distingue lentitud de caída total y relaciona el problema de reportes con el componente y equipo. Habla de antecedentes similares sin afirmar identidad del incidente. |
+| TRIAGE-04 | P3 / Backend-Core | no | no | True | Justifica P3 y el componente visual, pero no explica por qué Backend-Core debe atender un cambio de interfaz. Los antecedentes no aportan esa relación. |
+| TRIAGE-05 | P1 / Data-DBA | yes | yes | True | El 94 % de conexiones y los timeouts respaldan una degradación grave de base de datos y la atención por Data-DBA. La coincidencia de categoría no demuestra duplicidad exacta. |
+| TRIAGE-06 | P0 / Security-IAM | yes | yes | True | La exposición de facturas entre organizaciones fundamenta tanto P0 como la intervención de seguridad. |
+| TRIAGE-07 | P3 / Platform-SRE | yes | yes | True | La rotación de TLS en staging, con vencimiento futuro, respalda mantenimiento preventivo P3 y es coherente con Platform-SRE. |
+| TRIAGE-08 | P0 / Backend-Core | yes | yes | True | Explica la interrupción general de una función crítica de pagos; el antecedente pertinente también respalda el equipo. |
+| TRIAGE-09 | P0 / Backend-Core | no | yes | False | Convierte un fallo de alcance impreciso en una “caída general”. La similitud con un antecedente no confirma que comparta su alcance. |
+| TRIAGE-10 | P3 / Backend-Core | no | no | True | unclassified no justifica P3/Backend-Core y omite la degradación explícita de infraestructura en producción: timeouts en el 35 % de las peticiones. |
 
 ### Matriz de Confusión 2×2 y Análisis del Juez
 
-Pendiente: no se calculan TP, TN, FP, FN, acuerdo ni kappa sin diez veredictos humanos reales.
+```json
+{
+  "TP": 5,
+  "TN": 4,
+  "FP": 1,
+  "FN": 0,
+  "agreement": 0.9,
+  "cohen_kappa": 0.8
+}
+```
 
 Convención humano/juez: TP=yes/yes, TN=no/no, FP=no/yes, FN=yes/no.
 El acuerdo es (TP+TN)/10; kappa es indefinido si el acuerdo esperado es 1.
@@ -100,7 +110,13 @@ penaliza Backend-Core por tratarse de UI, aunque ese es el equipo esperado en
 la taxonomía del proyecto. Conviene aportar al juez el mapa explícito de equipos
 y separar fundamentación factual de explicación de asignación. No se cambia
 retroactivamente la rúbrica ni el veredicto de esta corrida para mejorar cifras.
-La mejora definitiva debe contrastarse con los desacuerdos humanos aún pendientes.
+En la revisión personal, el único desacuerdo es TRIAGE-09: el juez aceptó como
+fundamentada una «caída general», pero el estudiante señala que el reporte tiene
+alcance impreciso y el antecedente no confirma ese alcance. Es un falso positivo
+del juez. Mejora concreta de rúbrica: exigir evidencia textual de alcance antes
+de aceptar términos «general», «todos» o «caída total» y separar expresamente
+coincidencia temática de equivalencia de incidente e impacto. Se mantiene la
+rúbrica original para no ajustar retrospectivamente los resultados.
 
 ## 3. Análisis Arquitectónico y Metodológico
 
@@ -219,6 +235,6 @@ Los IDs y artefactos permiten contrastar los agregados sin reejecutar Gemini.
 
 ## Estado y pendientes reales
 
-Las cuatro condiciones reales y la reevaluación de deduplicación finalizaron. **Pendiente obligatorio:** diez veredictos humanos reales y su matriz. No se marca completa la entrega ni se publica semana-4 sin esta revisión.
+Las cuatro condiciones reales y la reevaluación de deduplicación finalizaron. La calibración humana contiene diez pares válidos.
 No se repitió context_audit; sus mediciones históricas conservan alcance y fecha.
 Las etiquetas publicadas semana-2 y semana-3 permanecen intactas.
